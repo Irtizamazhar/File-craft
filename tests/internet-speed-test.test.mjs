@@ -35,7 +35,7 @@ test('state machine prevents duplicate starts, preserves partial results and res
   assert.equal(state.live,null);
   state=reduce(state,{type:'finish',error:'Interrupted',date:'2026-11-27'});
   assert.equal(state.phase,'failed');
-  assert.deepEqual(state.results,{download:25,upload:null,ping:12});
+  assert.deepEqual(state.results,{download:25,upload:null,ping:12,jitter:null});
   state=reduce(state,{type:'start'});
   assert.deepEqual(state.results,initial.results);
   assert.equal(reduce(state,{type:'cancel'}).phase,'cancelled');

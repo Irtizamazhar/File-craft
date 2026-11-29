@@ -9,7 +9,18 @@ import Header from '@/components/Header';
 import ContentAds from '@/components/ContentAds';
 import Footer from '@/components/Footer';
 import MobileToolsNav from '@/components/MobileToolsNav';
-import {adsEnabled, adsensePublisher, googleVerification, sitePublic, siteUrl} from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import {editgooOrganizationId,editgooUrl} from '@/lib/seo';
+import {adsEnabled, adsensePublisher, googleVerification, officialContactEmail, sitePublic, siteUrl} from '@/lib/site';
+
+const organization={
+  '@context':'https://schema.org','@type':'Organization','@id':editgooOrganizationId,
+  name:'Editgoo',url:editgooUrl,logo:editgooUrl+'/brand/editgoo-logo-square.png',
+  contactPoint:{
+    '@type':'ContactPoint',contactType:'customer support',url:editgooUrl+'/contact',
+    ...(officialContactEmail ? {email:officialContactEmail} : {}),
+  },
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -26,6 +37,7 @@ export const metadata: Metadata = {
 };
 export default function RootLayout({children}:{children:React.ReactNode}) {
   return <html lang="en"><head>
+    <JsonLd data={organization}/>
 
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Editgoo',url:siteUrl,description:'Online tools for PDFs, images and documents'}).replace(/</g,'\\u003c')}}/>
   </head><body><ContentAds enabled={adsEnabled} publisher={adsensePublisher}/><Header/><a className="skip-link" href="#main-content">Skip to content</a><main id="main-content">{children}</main><Footer/><MobileToolsNav/></body></html>

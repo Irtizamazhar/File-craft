@@ -25,7 +25,7 @@ export default async function ToolPage({params:pendingParams}:{params:Promise<{s
  const relatedGuides=guides.filter(g=>g.related.includes(tool.slug)).slice(0,2);
  const howTo=[`Choose ${tool.name} and select ${tool.multi?'your source files':'a source file'} from your device.`,`Check the selected names, format and processing options.`,`Select Process and let your browser complete the operation.`,`Download the result, open it and review important details before sharing.`];
  const breadcrumbSchema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:siteUrl},{'@type':'ListItem',position:2,name:'All tools',item:siteUrl+'/tools'},{'@type':'ListItem',position:3,name:tool.name,item:siteUrl+'/tools/'+tool.slug}]};
- const structured={'@context':'https://schema.org','@type':'SoftwareApplication',name:`Editgoo ${tool.name}`,applicationCategory:'UtilitiesApplication',operatingSystem:'Web browser',description:tool.description,url:`${siteUrl}/tools/${tool.slug}`,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}};
+ const structured={'@context':'https://schema.org','@type':['SoftwareApplication','WebApplication'],name:`Editgoo ${tool.name}`,applicationCategory:'UtilitiesApplication',operatingSystem:'Web browser',description:tool.description,url:`${siteUrl}/tools/${tool.slug}`,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}};
  // One-step workspace (lib/tool-workspace.ts) or the previous layout, kept unchanged as the fallback.
  const workspace=usesWorkspace(tool.slug);
  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify([structured,breadcrumbSchema]).replace(/</g,'\\u003c')}}/>

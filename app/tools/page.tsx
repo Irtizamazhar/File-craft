@@ -1,7 +1,8 @@
 import type {Metadata} from 'next';
 import AllToolsDirectory from '@/components/AllToolsDirectory';
-import {directoryCategories,directoryGroups} from '@/lib/directory';
-import {pageMetadata} from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import {directoryCategories,directoryGroups,directoryTools} from '@/lib/directory';
+import {itemList,pageMetadata} from '@/lib/seo';
 
 export const metadata:Metadata=pageMetadata({
   title:'All tools for PDF, documents and images',
@@ -13,5 +14,8 @@ export default async function Tools({searchParams}:{searchParams:Promise<{catego
   const query=await searchParams;
   const category=directoryCategories.find(value=>value===query.category)??'All Tools';
   const group=directoryGroups.find(value=>value===query.group)??'All tools';
-  return <AllToolsDirectory key={category+' '+group} initialCategory={category} initialGroup={group}/>;
+  return <>
+    {category==='All Tools'&&group==='All tools'&&<JsonLd data={itemList('All Editgoo tools',directoryTools)}/>}
+    <AllToolsDirectory key={category+' '+group} initialCategory={category} initialGroup={group}/>
+  </>;
 }

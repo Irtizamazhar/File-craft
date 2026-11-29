@@ -22,7 +22,7 @@ const faqs=[
 
 export default function InternetSpeedTestPage(){
   const schema=[
-    {'@context':'https://schema.org','@type':'SoftwareApplication',name:'Editgoo Internet Speed Test',url,description,
+    {'@context':'https://schema.org','@type':['SoftwareApplication','WebApplication'],name:'Editgoo Internet Speed Test',url,description,
       applicationCategory:'UtilitiesApplication',operatingSystem:'Any operating system with a modern web browser',
       offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}},
     {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[

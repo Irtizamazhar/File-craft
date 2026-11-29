@@ -3,6 +3,7 @@ import {siteUrl} from './site';
 
 export const editgooUrl='https://www.editgoo.com';
 export const editgooOrganizationId=editgooUrl+'/#organization';
+export const editgooWebSiteId=editgooUrl+'/#website';
 
 export function itemList(name:string,entries:readonly {name:string;path:string}[]){
   return {

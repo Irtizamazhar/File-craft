@@ -18,6 +18,20 @@ For a new database only, npm.cmd run db:init creates missing tables and plan see
 
 Production: npm.cmd run build then npm.cmd start. Development uses .next-development; production uses .next-production. Configure the real HTTPS public domain before a deployment build.
 
+## Optional public SEO settings
+
+Set these in the build environment only when the owner has verified the details for public use. Leave unavailable details unset.
+
+| Setting | Value |
+| --- | --- |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Existing public support email setting. |
+| `EDITGOO_BUSINESS_TELEPHONE` | Official business number in international E.164 format. |
+| `EDITGOO_BUSINESS_ADDRESS` | JSON object with verified `streetAddress`, `addressLocality`, `addressRegion`, `postalCode`, or `addressCountry` values. |
+| `EDITGOO_OFFICIAL_PROFILE_URLS` | JSON array of verified HTTPS URLs for official Editgoo brand profiles. |
+| `EDITGOO_CONTENT_SIGNAL_APPROVED` | Leave unset until explicit owner approval. Setting it to `true` at build time emits `Content-Signal: search=yes, ai-input=yes, ai-train=no` only when the existing public-indexing checks pass. |
+
+Use public business details and official brand profiles only. Personal numbers, residential addresses, personal profiles, and placeholder values should stay out of public configuration.
+
 ## Implemented workflows
 - 48 existing browser document/image utilities with validated selection, actual processing and downloads.
 - Homepage file selection handed directly to an explicitly chosen compatible tool in memory.

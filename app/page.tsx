@@ -11,13 +11,24 @@ import Faq from '@/components/Faq';
 import Pricing from '@/components/Pricing';
 import {directoryTools, popularSlugs} from '@/lib/directory';
 import {guides} from '@/lib/guides';
+import JsonLd from '@/components/JsonLd';
+import {editgooOrganizationId,editgooWebSiteId} from '@/lib/seo';
+import {siteUrl} from '@/lib/site';
 
 export const metadata={
   description:'Edit and organize PDFs, remove image backgrounds, compress files and convert Office documents and images with Editgoo’s free online tools. Most tools run in your browser.',
   alternates:{canonical:'/'}
 };
 
-const featured=['remove-background','edit-pdf','compress-pdf','merge-pdf'];
+const featuredTools=['remove-background','edit-pdf','compress-pdf','merge-pdf']
+  .map(slug=>directoryTools.find(tool=>tool.slug===slug)!);
+const featuredList={
+  '@context':'https://schema.org','@type':'ItemList','@id':siteUrl+'/#featured-tools',
+  name:'Featured tools',numberOfItems:featuredTools.length,
+  itemListElement:featuredTools.map(({name,path,description},index)=>({
+    '@type':'ListItem',position:index+1,name,description,url:siteUrl+path,
+  })),
+};
 const homeCategories=[
   {title:'PDF Tools', filter:'PDF', description:'Organize and edit PDFs', icon:Files},
   {title:'Image Tools', filter:'Images', description:'Clean up and convert images', icon:ImageIcon},
@@ -42,6 +53,15 @@ const homeGuides=guides.filter(guide=>['how-to-compress-pdf-without-losing-reada
 
 export default function Home(){
   return <>
+    <JsonLd data={[
+      {
+        '@context':'https://schema.org','@type':'WebPage','@id':siteUrl+'/#webpage',
+        url:siteUrl+'/',name:'Editgoo',description:metadata.description,
+        isPartOf:{'@id':editgooWebSiteId},publisher:{'@id':editgooOrganizationId},
+        mainEntity:{'@id':featuredList['@id']},
+      },
+      featuredList,
+    ]}/>
     <div className="announcement"><Sparkles size={17}/> Your documents, simplified</div>
     <section className="hero reference-hero">
       <div className="container hero-grid">
@@ -64,7 +84,7 @@ export default function Home(){
       <section className="home-section container">
         <div className="section-heading"><h2>Featured tools</h2><Link className="inline-link" href="/tools">All tools <ArrowRight size={17}/></Link></div>
         <div className="home-feature-grid">
-          {featured.map(slug=><FeaturedToolCard key={slug} tool={directoryTools.find(tool=>tool.slug===slug)!}/>)}
+          {featuredTools.map(tool=><FeaturedToolCard key={tool.slug} tool={tool}/>)}
         </div>
       </section>
 

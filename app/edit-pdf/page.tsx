@@ -25,6 +25,7 @@ export default function Page(){
         <li>Select a supported text or image object, or add new text, an image, a highlight or a shape.</li>
         <li>Review the page preview and order, then select Export edited PDF and download a copy.</li>
       </ol>
+      <p>For a worked example and a searchable-text check, see <Link href="/guides/how-to-edit-text-in-a-pdf">how to edit text in a PDF online</Link>.</p>
       <h2>When to edit the PDF or convert it to Word</h2>
       <p>Use the PDF editor for changes on the original pages. If you need to rewrite several paragraphs, use the <Link href="/tools/pdf-to-word">PDF to Word converter</Link> to extract editable text into a DOCX. If the file is a scan, learn how to <Link href="/guides/scanned-pdf-vs-searchable-pdf">tell an image-only PDF from a searchable one</Link>.</p>
     </>}>

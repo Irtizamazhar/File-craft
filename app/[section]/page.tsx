@@ -22,7 +22,7 @@ const componentMeta:Record<string,{title:string;description:string}>={
   pricing:{title:'Pricing',description:'Editgoo plans: the free plan and its limits. Paid plans are not available yet.'},
   contact:{title:'Contact us',description:'Send the Editgoo team a question, suggestion or problem report.'},
   faq:{title:'Frequently asked questions',description:'Answers about Editgoo tools, file privacy, limits, accounts and output quality.'},
-  blog:{title:'Guides',description:'Original Editgoo guides for working with PDFs, documents and images.'},
+  blog:{title:'Guides',description:'Original Editgoo guides for working with PDFs and images, checking internet speed, practising typing and making QR codes.'},
 };
 
 export function generateStaticParams(){
@@ -51,7 +51,7 @@ export default async function Section({params}:Props){
   }
   if(id==='pricing')return <Pricing/>;
   if(id==='faq')return <><section className="subpage-hero"><div className="container"><span className="eyebrow">FAQ</span><h1>Good questions. Clear answers.</h1><p>The essentials about Editgoo tools, your files and your account. For step-by-step help, see the <Link href="/help">help centre</Link>.</p></div></section><Faq items={siteQuestions}/></>;
-  if(id==='blog')return <><JsonLd data={itemList('Editgoo guides',guides.map(guide=>({name:guide.title,path:'/guides/'+guide.slug})))}/><section className="subpage-hero"><div className="container"><span className="eyebrow">EDITGOO GUIDES</span><h1>Practical file guides.</h1><p>Original walkthroughs, format choices and simple checks to make your file work easier.</p></div></section><section className="simple-section"><div className="container guide-index">{guides.map(g=><Link key={g.slug} href={'/guides/'+g.slug}><span className="eyebrow">{g.category}</span><h2>{g.title}</h2><p>{g.description}</p><span className="inline-link">Read guide →</span></Link>)}</div></section></>;
+  if(id==='blog')return <><JsonLd data={itemList('Editgoo guides',guides.map(guide=>({name:guide.title,path:'/guides/'+guide.slug})))}/><section className="subpage-hero"><div className="container"><span className="eyebrow">EDITGOO GUIDES</span><h1>Practical guides.</h1><p>Walkthroughs for working with files, testing your connection, practising typing and making QR codes.</p></div></section><section className="simple-section"><div className="container guide-index">{guides.map(g=><Link key={g.slug} href={'/guides/'+g.slug}><span className="eyebrow">{g.category}</span><h2>{g.title}</h2><p>{g.description}</p><span className="inline-link">Read guide →</span></Link>)}</div></section></>;
   if(id==='contact')return <><section className="subpage-hero"><div className="container"><span className="eyebrow">CONTACT US</span><h1>Let’s talk files.</h1><p>Questions, suggestions or a problem with a tool? Send us a message. Please do not include passwords or confidential documents.</p></div></section><div className="container simple-section narrow"><ContactForm/>{officialContactEmail&&<p><a className="inline-link" href={'mailto:'+encodeURIComponent(officialContactEmail).replace(/%40/g,'@')}>{officialContactEmail}</a></p>}</div></>;
 
   const page=contentPages[id];

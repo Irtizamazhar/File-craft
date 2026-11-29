@@ -40,6 +40,7 @@ export default function Page(){
         <li>Small text in a small image is hard to read. The tool enlarges small images automatically, but a higher-resolution original is better.</li>
         <li>Pick the right language, especially for accents and non-Latin scripts.</li>
       </ul>
+      <p>For an example of checking an extracted reference number, read <Link href="/guides/how-to-extract-text-from-an-image">how to extract text from an image using OCR</Link>.</p>
       <h2>Limitations</h2>
       <p>OCR is not perfect. Similar characters such as 0 and O or 1 and l can be confused, and layouts with columns, tables or text over pictures may come out in an unexpected order. Always proofread the result, especially names, amounts and dates. To count the words in the extracted text, paste it into the <Link href="/word-counter">word counter</Link>. For a scanned PDF, convert pages to images with <Link href="/tools/pdf-to-jpg">PDF to JPG</Link> first. If you are unsure which method to use, check the <Link href="/guides/scanned-pdf-vs-searchable-pdf">guide to scanned and searchable PDFs</Link>.</p>
     </>}

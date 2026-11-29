@@ -42,6 +42,7 @@ export default function Page(){
         <li>Download the code as PNG, SVG or JPG.</li>
         <li>Before printing many copies, test the code with the camera of one or two phones.</li>
       </ol>
+      <p>Printing a flyer? Read the <Link href="/guides/how-to-create-a-qr-code-for-a-link">guide to QR codes for website links</Link> for a destination and print checklist.</p>
       <h2>Choose a QR code format for print or screens</h2>
       <p>Use SVG when a print layout needs to scale the code, or PNG for most digital documents. The <Link href="/guides/image-formats-jpg-png-webp-explained">image format guide</Link> explains why PNG preserves sharp edges better than JPEG in graphics.</p>
       <h2>Design tips for codes that scan</h2>

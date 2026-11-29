@@ -107,6 +107,7 @@ export default function TypingTestPage(){
             <p>Net WPM = raw WPM − uncorrected mistakes per minute.</p>
             <p>The timer starts on your first character and never pauses.</p>
             <p>Practice and custom-text results never count towards your personal best.</p>
+            <Link href="/guides/what-is-a-good-typing-speed">What is a good typing speed in WPM?</Link>
             <Link href="/tools">Browse all tools →</Link>
           </aside>
         </div>

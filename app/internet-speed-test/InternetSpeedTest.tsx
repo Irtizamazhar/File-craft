@@ -109,12 +109,13 @@ export default function InternetSpeedTest({url}:{url:string}){
   }
 
   async function share(){
-    const {download,upload,ping}=state.results;
+    const {download,upload,ping,jitter}=state.results;
     const result=[
       'Editgoo Internet Speed Test',
       download===null?null:'Download: '+format(download)+' Mbps',
       upload===null?null:'Upload: '+format(upload)+' Mbps'+(state.uploadSource==='client'?' (browser measured)':''),
-      ping===null?null:'Ping (M-Lab TCP minimum RTT): '+format(ping,1)+' ms',
+      ping===null?null:'Ping: '+format(ping,1)+' ms',
+      jitter===null?null:'Jitter: '+format(jitter,1)+' ms',
       'Tested: '+new Date(state.date!).toISOString(),
       url
     ].filter(Boolean).join('\n');
@@ -130,7 +131,7 @@ export default function InternetSpeedTest({url}:{url:string}){
   const reading=busy?state.live:state.results.download??state.results.upload;
   const readingLabel=(busy?state.phase==='uploading':state.results.download===null)?'Upload':'Download';
   const disclosure=<p id="speed-privacy" className="internet-disclosure">
-    By starting, you agree to use internet data and let M-Lab collect and publish test data, including your public IP. <Link href="/privacy#internet-speed-test" prefetch={false}>Privacy details</Link>
+    By starting, you agree to use internet data and let Cloudflare and M-Lab receive test data, including your public IP. M-Lab publishes any test it runs. <Link href="/privacy#internet-speed-test" prefetch={false}>Privacy details</Link>
   </p>;
 
   return <div className="internet-tool">
@@ -153,10 +154,10 @@ export default function InternetSpeedTest({url}:{url:string}){
     </div>
     <div className="internet-results">
       <dl className="internet-metrics">{metrics.map(([key,label,unit,Icon])=>{
-        const reading=key==='jitter'?null:state.results[key];
+        const reading=state.results[key];
         return <div key={key} className="internet-metric">
           <dt><Icon size={19} aria-hidden="true"/>{label}</dt>
-          <dd><strong data-testid={'speed-'+key}>{format(reading,key==='ping'?1:2,settled?'N/A':'—')}</strong>
+          <dd><strong data-testid={'speed-'+key}>{format(reading,key==='ping'||key==='jitter'?1:2,settled?'N/A':'—')}</strong>
             {reading!==null&&<span>{unit}</span>}</dd>
         </div>;
       })}</dl>

@@ -1,5 +1,55 @@
 ﻿# Editgoo Internet Speed Test reliability
 
+## 2026-11-28: Cloudflare throughput, closest-server ping, fixed M-Lab backup
+
+**Why.** Tests intermittently failed, read low, or showed a ping far above Speedtest by Ookla. Measured from a Nayatel connection in Islamabad:
+- **Locate order.** M-Lab Locate returned four ISP-hosted "autojoin" servers, with Srinagar (India) first. Srinagar answered in 630–810 ms, while Lahore answered in about 20 ms. The worker used only the first upload endpoint and at most two download endpoints.
+- **Download watchdog.** The NDT7 download watchdog fired 11.5 s after open. Real servers closed at about 11.6–11.8 s, so a full 10 s transfer was discarded as "timed out".
+- **Upload server samples.** The Lahore server sends upload progress only in `TCPInfo.BytesReceived`/`ElapsedTime`, without `AppInfo`. Its abnormal close at the natural 10 s end was therefore reported as "interrupted".
+- **Cloudflare routing.** `speed.cloudflare.com` was served from Islamabad (ISB, about 5 ms TCP RTT) at one time and from Palermo (PMO, about 125 ms) an hour later, according to the `cf-ray` suffix and `cfL4` RTT. A Cloudflare-only ping therefore swung between 7 and 126 ms.
+- **Comparison.** Speedtest by Ookla to Nayatel's own Islamabad server read 20.56 Mbps down, 20.67 Mbps up and 10 ms ping.
+
+**What changed.**
+- **Throughput on Cloudflare.** [lib/speed-test/cloudflare.ts](../lib/speed-test/cloudflare.ts) runs throughput for both directions on Cloudflare, which has the capacity to measure consistently. The endpoints send `Access-Control-Allow-Origin: *` and `Timing-Allow-Origin: *`. The code is written in-house and adds no dependency. Results are not posted to Cloudflare.
+  - Each direction runs 6 parallel connections for 10 s.
+  - Download connections loop 25 MB requests and count streamed bytes.
+  - Upload connections loop POSTs sized to complete in about 0.75 s each (64 KB to 16 MB). Bytes count when Cloudflare responds.
+  - Cumulative bytes are sampled every 100 ms and split into 20 time slices. The slowest 30% and fastest 10% of slices are dropped, and the rest are averaged. This is the method Ookla has described.
+  - A direction with no data after 4 s, or with one failure per connection before any data, falls back to M-Lab.
+- **Ping and jitter from the closest server.** [ndt.worker.ts](../lib/speed-test/ndt.worker.ts) does two things in parallel before throughput:
+  - It measures Cloudflare latency with up to 20 zero-byte requests. Ping is the median `cfL4` TCP RTT, falling back to request latency less `cfSpeed*`/`cfReqDur` server time.
+  - It ranks the M-Lab Locate servers by HTTPS round trip, using 4 `no-cors` requests per host, with the first one excluded as connection setup. The closest host gets 12 more.
+
+  The lower of the two pings is reported. Jitter is the mean absolute change between consecutive round trips to that server.
+- **M-Lab backup fixes.**
+  - Endpoints are ordered by measured round trip, and hosts that do not answer are dropped.
+  - Upload tries a second endpoint after a socket error.
+  - A download that ran at least 8 s keeps its result when the close is late or abnormal.
+  - An upload that ran at least 9 s with server-confirmed bytes keeps its result. Server bytes come from `AppInfo` or, failing that, `TCPInfo.BytesReceived`.
+  - An M-Lab download reports its own minimum TCP RTT as ping.
+- **UI.** Jitter is shown when measured. The share text reads "Ping: x ms". The consent text, FAQ and privacy policy say that the browser contacts both Cloudflare and M-Lab, and that M-Lab publishes any test it runs.
+
+**Verification (2026-11-28).**
+- **PASSED** TypeScript, ESLint and 68 unit tests, including slice trimming and the Server-Timing parsers.
+- **PASSED** 64 Playwright cases on desktop and mobile Chromium (system Chrome) against the production build. New cases cover:
+  - closest-server ping
+  - Cloudflare plus M-Lab upload fallback
+  - a late download close
+  - an abrupt upload end after 9.7 s
+  - TCPInfo-only upload samples
+- **LIVE TEST — PASSED.**
+  - Forced Lahore M-Lab run: 17.29 down, 19.71 up, 16.1 ms ping. The upload had failed before the TCPInfo fix.
+  - Final design, two runs (the reference is the Ookla row):
+
+  | Run | Download | Upload | Ping | Jitter | Ping from |
+  |---|---|---|---|---|---|
+  | Ookla (Nayatel server) | 20.56 | 20.67 | 10 | – | in-ISP server |
+  | 1 | 21.55 | 17.32 | 19.1 | 7.3 | M-Lab Lahore |
+  | 2 | 20.13 | 20.58 | 6.8 | 2.0 | Cloudflare |
+
+  - When Cloudflare serves from Europe, throughput can read about 10–15% under an in-ISP Speedtest server, because the traffic crosses international links. No free provider places a server inside each ISP.
+  - When Locate returned a Faisalabad server instead of Lahore, that server measured upload at 2.39 Mbps. This is why throughput stays on Cloudflare.
+
 ## Findings
 
 - Download previously selected only the first Locate result. A rejected upgrade left no alternate even when Locate returned another usable endpoint. The installed NDT7 0.1.5 download worker counts text frames in its client byte total, emits samples only when a message arrives after the sampling interval, and does not capture final counters or distinguish close codes. Local TLS fixtures reproduced opening rejection, a transfer that ends before the first sample, control-only traffic and an abnormal close after a valid sample.

@@ -1,6 +1,6 @@
 ﻿declare module '@m-lab/ndt7' {
   type ClientSample={ElapsedTime?:number;NumBytes?:number};
-  type ServerSample={AppInfo?:{ElapsedTime?:number;NumBytes?:number};TCPInfo?:{MinRTT?:number}};
+  type ServerSample={AppInfo?:{ElapsedTime?:number;NumBytes?:number};TCPInfo?:{MinRTT?:number;BytesReceived?:number;ElapsedTime?:number}};
   export type Sample={Source:'client';Data:ClientSample}|{Source:'server';Data:ServerSample};
   export type Summary={LastClientMeasurement?:ClientSample;LastServerMeasurement?:ServerSample};
   type Options={downloadworkerfile?:string;uploadworkerfile:string;userAcceptedDataPolicy:boolean};

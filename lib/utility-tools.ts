@@ -16,5 +16,5 @@ export const utilityTools:readonly UtilityTool[]=[
     path:'/typing-test',
     keywords:'typing test speed wpm words per minute accuracy keyboard practice 1 minute 60 second online free'
   },
-  {slug:'internet-speed-test',name:'Internet Speed Test',description:'Measure your download and upload speeds and available latency with Measurement Lab.',path:'/internet-speed-test',keywords:'network connection bandwidth broadband wifi Mbps latency ping jitter M-Lab'}
+  {slug:'internet-speed-test',name:'Internet Speed Test',description:'Measure your download and upload speeds with Cloudflare, plus ping and jitter to the closest server.',path:'/internet-speed-test',keywords:'network connection bandwidth broadband wifi Mbps latency ping jitter Cloudflare M-Lab'}
 ];

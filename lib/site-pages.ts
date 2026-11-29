@@ -85,7 +85,7 @@ export const contentPages:Record<string,ContentPage>={
       {heading:'Managing cookies',paragraphs:['You can delete cookies and site data at any time in your browser settings. Blocking the essential cookie stops you from signing in, but the tools still work.']},
     ]},
   privacy:{
-    eyebrow:'PRIVACY POLICY',title:'Privacy Policy.',metaTitle:'Privacy Policy',updated:'2026-11-27',
+    eyebrow:'PRIVACY POLICY',title:'Privacy Policy.',metaTitle:'Privacy Policy',updated:'2026-11-28',
     subtitle:'What information Editgoo handles, where your files are processed and the choices you have.',
     description:'The Editgoo privacy policy: in-browser file processing, the optional background removal server, account data, contact messages, cookies and your rights.',
     blocks:[
@@ -93,9 +93,10 @@ export const contentPages:Record<string,ContentPage>={
       {heading:'Files processed in your browser',paragraphs:['Most Editgoo tools, including the PDF, document, image and file compression tools and the PDF editor, read and process your files inside your web browser. The file contents are not uploaded to Editgoo, and the results are created in your browser tab. We cannot see or recover these files.']},
       {heading:'Images sent to our server for background removal',paragraphs:['The background remover can use a server engine when the site operator enables it. In that case the image you choose is sent over an encrypted connection to the Editgoo server, processed in memory to create the cutout mask and returned to your browser. It is not stored, logged or shared with third-party AI services. When the server engine is not available, the background remover runs entirely in your browser. The tool shows which engine it uses.']},
       {id:'internet-speed-test',heading:'Internet Speed Test',paragraphs:[
-        'When you agree and start the Internet Speed Test, your browser connects directly to Measurement Lab (M-Lab) and runs its NDT7 test. Download and upload traffic uses internet bandwidth and can count toward your mobile data allowance.',
-        'M-Lab collects your public IP address, test measurements and related information such as when the test ran. M-Lab publishes measurement data that can include your public IP address for research and retains measurement data indefinitely under its privacy policy.',
-        'Editgoo displays the results in your browser. The speed test does not send your measurements or the IP address reported by M-Lab to Editgoo for storage.'
+        'When you agree and start the Internet Speed Test, your browser contacts Cloudflare\'s speed test servers at speed.cloudflare.com and nearby Measurement Lab (M-Lab) servers to measure round-trip time. Cloudflare runs the download and upload test. If Cloudflare cannot finish a direction, an M-Lab server runs its NDT7 test for that direction. Download and upload traffic uses internet bandwidth and can count toward your mobile data allowance.',
+        'Cloudflare receives your public IP address and the test requests, and handles that information under the Cloudflare Privacy Policy (cloudflare.com/privacypolicy). Editgoo does not send your results to Cloudflare.',
+        'M-Lab receives your public IP address when your browser finds and contacts its servers. When M-Lab runs its NDT7 test, it collects your public IP address, test measurements and related information such as when the test ran. M-Lab publishes measurement data that can include your public IP address for research and retains measurement data indefinitely under its privacy policy.',
+        'Editgoo displays the results in your browser. The speed test does not send your measurements or your IP address to Editgoo for storage.'
       ],link:{href:'https://www.measurementlab.net/privacy/',label:'M-Lab Privacy Policy'}},
       {heading:'Account information',paragraphs:['Accounts are optional. If you register, we store the following in our MySQL database:'],list:['Your name and email address.','Your password as a salted scrypt hash, never as plain text.','A hashed session token and its expiry date while you are signed in.','Your plan (currently the free plan).','While signed in, a record of completed tools: the tool name, a status and a timestamp. File names and file contents are never recorded.']},
       {heading:'Contact messages',paragraphs:['When you use the contact form, we store your name, email address and message in our database so we can reply.']},

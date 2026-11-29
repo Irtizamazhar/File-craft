@@ -1,5 +1,18 @@
 
-import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
+import { execFileSync } from 'node:child_process';
+import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants.js';
+
+function releaseSha(phase) {
+  if (phase !== PHASE_PRODUCTION_BUILD) return '';
+  try {
+    const sha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 3000 }).trim();
+    if (/^[0-9a-f]{40}$/.test(sha)) return sha;
+  } catch {
+    // Some Hostinger build environments copy the source without its Git metadata.
+  }
+  const configured = process.env.EDITGOO_RELEASE_SHA ?? '';
+  return /^[0-9a-f]{40}$/.test(configured) ? configured : '';
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -67,6 +80,7 @@ const nextConfig = {
 // Keep development and production build outputs separate.
 export default (phase) => ({
   ...nextConfig,
+  env: { EDITGOO_BUILD_SHA: releaseSha(phase) },
   distDir:
     phase === PHASE_DEVELOPMENT_SERVER
       ? '.next-development'

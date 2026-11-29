@@ -3,6 +3,7 @@ import {tools} from '@/lib/tools';
 import {guides} from '@/lib/guides';
 import {siteUrl,sitePublic} from '@/lib/site';
 import {everydayTools} from '@/lib/everyday-tools/registry';
+import {contentRevisions} from '@/lib/content-revisions';
 const updated=new Date('2026-11-12');
 const advancedUpdated=new Date('2026-11-21');
 const contentUpdated=new Date('2026-11-25');
@@ -19,5 +20,8 @@ export default function sitemap():MetadataRoute.Sitemap {
     ...tools.map(t=>({url:siteUrl+'/tools/'+t.slug,lastModified:contentUpdated,changeFrequency:'monthly' as const})),
     ...guides.map(g=>({url:siteUrl+'/guides/'+g.slug,lastModified:new Date(g.updated),changeFrequency:'monthly' as const})),
     ...everydayTools.map(t=>({url:siteUrl+t.path,lastModified:everydayUpdated,changeFrequency:'monthly' as const}))
-  ];
+  ].map(page=>{
+    const revision=contentRevisions[page.url.slice(siteUrl.length)||'/'];
+    return revision ? {...page,lastModified:new Date(revision)} : page;
+  });
 }

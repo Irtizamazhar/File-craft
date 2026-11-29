@@ -1,0 +1,18 @@
+// Explicit UTC revisions for meaningful public content changes. Use the verified
+// content revision time, not the build or deployment time.
+const priorityToolSeo='2026-11-29T08:00:24Z'; // 458e2a7
+const guideLinks='2026-11-29T09:32:04Z'; // a447e97
+
+export const contentRevisions:Readonly<Partial<Record<string,string>>>={
+  '/blog':guideLinks,
+  '/edit-pdf':guideLinks,
+  '/image-to-text':guideLinks,
+  '/internet-speed-test':guideLinks,
+  '/qr-code-generator':guideLinks,
+  '/typing-test':guideLinks,
+  '/remove-background':priorityToolSeo,
+  '/tools/compress-image':priorityToolSeo,
+  '/tools/compress-pdf':priorityToolSeo,
+  '/tools/pdf-to-word':priorityToolSeo,
+  '/video-compressor':priorityToolSeo,
+};

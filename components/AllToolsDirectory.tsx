@@ -3,7 +3,9 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import Link from 'next/link';
 import {
   Search, ArrowRight, ChevronRight, SlidersHorizontal, X, LayoutGrid, FileText,
-  ArrowLeftRight, Image, Layers, Shield, Flame, Scissors, Gauge, FilePen, FileArchive, Keyboard, Wrench
+  ArrowLeftRight, Image, Layers, Shield, Flame, Scissors, Gauge, FilePen, FileArchive, Keyboard, Wrench,
+  KeyRound, Type, QrCode, Percent, Scale, CalendarDays, ScanText, Crop,
+  FileVideo, Music, AudioLines, Film, Images, ZoomIn, Sparkles, Mic, Signature, ReceiptText
 } from 'lucide-react';
 import {
   directoryTools,directoryCategories,directoryGroups,inDirectoryCategory,popularSlugs,
@@ -24,11 +26,13 @@ const categoryCounts=Object.fromEntries(directoryCategories.map(category=>[
 const popularOrder=new Map(popularSlugs.map((slug,index)=>[slug,index]));
 const orderedTools=[...directoryTools].sort((a,b)=>(popularOrder.get(a.slug)??Infinity)-(popularOrder.get(b.slug)??Infinity));
 
+const everydayIcons:Record<string,typeof FileText>={'password-generator':KeyRound,'word-counter':Type,'qr-code-generator':QrCode,'percentage-calculator':Percent,'bmi-calculator':Scale,'age-calculator':CalendarDays,'image-to-text':ScanText,'crop-image':Crop,'heic-to-jpg':Image,'webp-to-png':Image,'video-compressor':FileVideo,'mp4-to-mp3':Music,'audio-cutter':AudioLines,'video-to-gif':Film,'gif-maker':Images,'ai-image-upscaler':ZoomIn,'ai-photo-enhancer':Sparkles,'audio-to-text':Mic,'sign-pdf':Signature,'invoice-generator':ReceiptText};
+
 function ToolIcon({tool}:{tool:DirectoryTool}){
-  const Icon=tool.slug==='typing-test'?Keyboard:tool.slug==='internet-speed-test'?Gauge:tool.slug==='edit-pdf'?FilePen:tool.slug.includes('compress')?FileArchive:
+  const Icon=everydayIcons[tool.slug]??(tool.slug==='typing-test'?Keyboard:tool.slug==='internet-speed-test'?Gauge:tool.slug==='edit-pdf'?FilePen:tool.slug.includes('compress')?FileArchive:
     tool.slug==='split-pdf'?Scissors:tool.slug.includes('merge')?Layers:tool.category==='Image'?Image:
-    tool.category==='Convert'?ArrowLeftRight:FileText;
-  return <span className={'directory-icon icon-'+tool.category.toLowerCase()} aria-hidden="true"><Icon size={25}/></span>;
+    tool.category==='Convert'?ArrowLeftRight:FileText);
+  return <span className={'directory-icon icon-'+(everydayIcons[tool.slug]?'image':tool.category.toLowerCase())} aria-hidden="true"><Icon size={25}/></span>;
 }
 
 export default function AllToolsDirectory({initialCategory,initialGroup}:{initialCategory:DirectoryCategory;initialGroup:DirectoryGroup}){

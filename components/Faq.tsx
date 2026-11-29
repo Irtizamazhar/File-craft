@@ -3,7 +3,7 @@ export const commonQuestions=[['Do I need an account?','No. The tools work witho
 export const siteQuestions=[
   ...commonQuestions,
   ['Is Editgoo free?','Yes. The available tools are free. Paid plans are not offered yet, and Editgoo never asks for payment details.'],
-  ['Which tools are available?','PDF tools, a PDF editor, image tools including background removal, document conversions and a file compressor. Video, QR code, barcode and AI writing tools are planned but not available yet.'],
+  ['Which tools are available?','PDF tools, a PDF editor, image tools including background removal, HEIC conversion, cropping and image-to-text OCR, document conversions, a file compressor, video and audio tools such as a video compressor, MP4 to MP3, an audio cutter and GIF makers, AI image upscaling and photo enhancement, speech-to-text, PDF signing, an invoice generator, and browser utilities such as a QR code generator, a password generator, a word counter and calculators. Barcode and AI writing tools are planned but not available yet.'],
   ['Can I recover a download later?','No. Results are created in your browser tab and are not stored on our servers. Download them before you close or reload the page.'],
   ['Does PDF to Word keep the exact layout?','No. It extracts the text into an editable DOCX file. Images, columns and exact positioning are not preserved.'],
   ['Why was my file rejected?','Editgoo checks that the file content matches its type and is within the size limits. Password-protected, signed or damaged files may also be refused. The error message explains the reason.'],

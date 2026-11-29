@@ -1,0 +1,11 @@
+Engines used by the Editgoo Image to Text and HEIC to JPG tools.
+
+Tesseract.js and Tesseract OCR (Apache License 2.0): /engines/tesseract/worker.min.js and /engines/tesseract/core/.
+See Tesseract.js-Apache-2.0.txt and Tesseract-OCR-Apache-2.0.txt.
+Tesseract language data (eng, spa, fra, deu, ita, por, nld, tur, ind, rus, ara, hin, urd, chi_sim, jpn, kor) from the tesseract-ocr tessdata project, distributed in the
+@tesseract.js-data packages, licensed under the Apache License 2.0: /engines/tesseract/lang/.
+
+libheif (https://github.com/strukturag/libheif) compiled to WebAssembly by libheif-js 1.23.5
+(https://github.com/catdad-experiments/libheif-js), licensed under the GNU Lesser General Public License v3.0.
+It is served unmodified as separate files at /engines/libheif/libheif.js and /engines/libheif/libheif.wasm and can be
+replaced with another build of the same interface. Source code is available at the addresses above. See libheif-LGPL-3.0.txt.

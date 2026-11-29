@@ -1,5 +1,6 @@
 import catalog from '../catalog/tools.json';
 import {utilityTools} from './utility-tools';
+import {everydayTools} from './everyday-tools/registry';
 
 const configuredId=process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID??'';
 export const analyticsId=/^G-[A-Z0-9]+$/.test(configuredId)?configuredId:'';
@@ -8,6 +9,7 @@ export type AnalyticsChoice='granted'|'denied';
 const toolPaths=new Map([
   ...catalog.map(({slug})=>[slug,'/tools/'+slug] as const),
   ...utilityTools.map(({slug,path})=>[slug,path] as const),
+  ...everydayTools.map(({slug,path})=>[slug,path] as const),
   ...['edit-pdf','remove-background','file-compressor'].map(slug=>[slug,'/'+slug] as const)
 ]);
 const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'} as const;

@@ -36,3 +36,6 @@ public/models/birefnet-lite-512.onnx
 services/background-removal/.venv/
 services/background-removal/models/
 services/background-removal/**/__pycache__/
+
+# Whisper speech model for Audio to Text, downloaded and checksummed by scripts/setup-speech-model.mjs.
+public/models/whisper-base/

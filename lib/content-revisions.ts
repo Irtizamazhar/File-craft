@@ -3,7 +3,12 @@
 const priorityToolSeo='2026-11-29T08:00:24Z'; // 458e2a7
 const guideLinks='2026-11-29T09:32:04Z'; // a447e97
 
+const supportEmailUpdate='2026-11-29T10:20:24Z';
+
 export const contentRevisions:Readonly<Partial<Record<string,string>>>={
+  '/contact':supportEmailUpdate,
+  '/privacy':supportEmailUpdate,
+  '/terms':supportEmailUpdate,
   '/blog':guideLinks,
   '/edit-pdf':guideLinks,
   '/image-to-text':guideLinks,

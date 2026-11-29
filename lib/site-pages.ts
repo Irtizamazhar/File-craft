@@ -6,7 +6,7 @@ export type CatalogSection={eyebrow:string;title:string;metaTitle:string;subtitl
 export type PageBlock={heading:string;paragraphs:string[];list?:string[];id?:string;link?:{href:string;label:string}};
 export type ContentPage={eyebrow:string;title:string;subtitle:string;metaTitle:string;description:string;updated?:string;blocks:PageBlock[]};
 
-const POLICY_UPDATED='25 November 2026';
+const POLICY_UPDATED='29 November 2026';
 // The legal operator name comes from NEXT_PUBLIC_BUSINESS_NAME; until it is set, no entity name is invented.
 const operatedBy=businessName?`Editgoo (www.editgoo.com) is operated by ${businessName}.`:'Editgoo (www.editgoo.com) is the online tools service described here.';
 const contactRoute=publicContact?`email ${publicContact} or use the contact form at www.editgoo.com/contact`:'use the contact form at www.editgoo.com/contact';
@@ -85,7 +85,7 @@ export const contentPages:Record<string,ContentPage>={
       {heading:'Managing cookies',paragraphs:['You can delete cookies and site data at any time in your browser settings. Blocking the essential cookie stops you from signing in, but the tools still work.']},
     ]},
   privacy:{
-    eyebrow:'PRIVACY POLICY',title:'Privacy Policy.',metaTitle:'Privacy Policy',updated:'2026-11-28',
+    eyebrow:'PRIVACY POLICY',title:'Privacy Policy.',metaTitle:'Privacy Policy',updated:'2026-11-29',
     subtitle:'What information Editgoo handles, where your files are processed and the choices you have.',
     description:'The Editgoo privacy policy: in-browser file processing, the optional background removal server, account data, contact messages, cookies and your rights.',
     blocks:[

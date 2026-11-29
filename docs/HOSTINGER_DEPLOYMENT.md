@@ -23,7 +23,7 @@ Percent-encode special characters in the password for a URL. If you prefer direc
 
 1. Prepare your custom domain and HTTPS.
 2. Choose **Node.js Web App → Upload ZIP** in hPanel and upload the project-source ZIP with root-level `package.json`.
-3. Configure Node 22.x (or another supported version) and the environment variables from `.env.example` in hPanel.
+3. Configure Node 22.x (or another supported version) and the environment variables from `.env.example` in hPanel. Set `NEXT_PUBLIC_CONTACT_EMAIL=contact@editgoo.com` before building so the contact page, legal policies and Organization structured data use the same address. The contact form stores messages in MySQL and uses no SMTP settings.
 4. Let hPanel install/build with `npm install` and `npm run build`.
 5. If hPanel asks for start command use `npm run start` or the hPanel-generated Next.js start command appropriate for its Node web app.
 6. Open `/api/health`. A healthy database returns `mysql: true`. The site can offer guest tool conversions while database is missing, but accounts/contact will not work.

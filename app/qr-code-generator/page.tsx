@@ -3,13 +3,14 @@ import ToolPage,{toolMetadata} from '@/components/everyday-tools/ToolPage';
 import QrCodeGenerator from '@/components/everyday-tools/QrCodeGenerator';
 
 const slug='qr-code-generator';
-const description='Create free static QR codes for links, text, Wi-Fi, contacts, email, SMS, WhatsApp and locations. Add colours and a logo, then download PNG, SVG or JPG.';
-export const metadata=toolMetadata(slug,'QR Code Generator - Free for URL, Wi-Fi, vCard and More',description);
+const description='Create a free QR code for a website link, Wi-Fi network or contact card. Customize the design, check that it scans and download PNG, SVG or JPG.';
+export const metadata=toolMetadata(slug,'Free QR Code Generator for Links, Wi-Fi & Contacts',description);
 
 const faqs:[string,string][]=[
-  ['Do these QR codes expire?','No. These are static QR codes: your content is stored in the code itself, not on a server, so the code keeps working for as long as the content does. A link code stops being useful only if the website it points to goes offline.'],
+  ['Do these QR codes expire?','No. These are static QR codes: your content is stored in the code itself, not on a server, so the code keeps working for as long as the content does. A link code can stop being useful if the destination moves, requires access or no longer responds.'],
+  ['Can I change a QR code after printing it?','A static code cannot be edited. If the destination URL changes, create and print a new code unless the original URL still forwards visitors to the right place.'],
   ['Are scans tracked?','No. Editgoo does not put a redirect or tracking link inside your code. Scanning opens your content directly, and Editgoo never learns that the code was scanned.'],
-  ['Why did the error correction change to High when I added a logo?','A logo covers part of the code. Error correction stores extra data so a scanner can rebuild the hidden part: High (H) can recover up to about 30% of the code, compared with 15% for Medium. The scan check then confirms the code still reads correctly with your logo.'],
+  ['Why did the error correction change to High when I added a logo?','A logo covers part of the code. Error correction stores extra data so a scanner can rebuild the hidden part: High (H) adds more redundancy than Medium. The scan check confirms whether the generated image decodes correctly with your logo.'],
   ['What does the scan check do?','After drawing your code, the tool reads the image back with an independent QR decoder and compares the result with your content, byte for byte. If the code does not scan or the content differs, downloads are turned off and the tool suggests what to change.'],
   ['How do Wi-Fi QR codes work?','They use the standard WIFI: format that the camera apps on current iPhones and Android phones recognise. Scanning offers to join the network without typing the password. The password is stored in the code, so anyone who can scan it can read it.'],
   ['Which size and format should I choose?','Use 512 or 1024 px for print and large screens, or download the SVG, which scales to any size without blurring. PNG is best for websites and documents, and JPG is there for services that do not accept PNG. A larger size makes the code sharper but does not change its content.'],
@@ -33,14 +34,16 @@ export default function Page(){
         <li><strong>WhatsApp</strong>: opens a WhatsApp chat with a number through a wa.me link, with an optional message.</li>
         <li><strong>Location</strong>: opens a map at a latitude and longitude, as a Google Maps link or a geo: location.</li>
       </ul>
-      <h2>How to create a QR code</h2>
+      <h2>How to turn a link into a QR code</h2>
       <ol>
-        <li>Choose the content type and fill in the fields. The preview updates as you type.</li>
+        <li>Choose URL and paste the full page address. For Wi-Fi, a contact card or another type, choose the matching mode and fill in its fields.</li>
         <li>Pick colours, a size, the margin and the error correction level, and add a logo if you like.</li>
         <li>Wait for the green “Checked” message, which confirms the code scans and contains exactly your content.</li>
         <li>Download the code as PNG, SVG or JPG.</li>
         <li>Before printing many copies, test the code with the camera of one or two phones.</li>
       </ol>
+      <h2>Choose a QR code format for print or screens</h2>
+      <p>Use SVG when a print layout needs to scale the code, or PNG for most digital documents. The <Link href="/guides/image-formats-jpg-png-webp-explained">image format guide</Link> explains why PNG preserves sharp edges better than JPEG in graphics.</p>
       <h2>Design tips for codes that scan</h2>
       <ul>
         <li>Keep a dark code on a light background with strong contrast. Very light colours are refused because they do not scan reliably.</li>

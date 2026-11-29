@@ -10,8 +10,8 @@ import {siteUrl} from '@/lib/site';
 import {getTool,type Tool} from '@/lib/tools';
 import './typing-focus.css';
 
-const title='Free Typing Speed Test Online - WPM & Accuracy Checker';
-const description='Take a free online typing speed test. Check your WPM and accuracy in 1-minute, timed, word and quote tests, with live stats and progress saved only on your device.';
+const title='Typing Test Online - WPM, Accuracy & Practice';
+const description='Take an English typing speed test and check your WPM and accuracy. Try a one-minute test, practise with words or quotes, or type your own text.';
 const shareImage={url:'/og-typing-test.png',width:1200,height:630,alt:'Editgoo Typing Speed Test: WPM and accuracy checker'};
 const base=pageMetadata({title,description,path:'/typing-test'});
 export const metadata:Metadata={...base,openGraph:{...base.openGraph,images:[shareImage]},twitter:{card:'summary_large_image',title,description,images:[shareImage.url]}};
@@ -24,6 +24,7 @@ const faqs=[
   ['Is my typing history stored?','Only in your browser on this device, using local storage. Nothing is uploaded to Editgoo and no account is needed. You can clear your history or reset your personal best at any time.'],
   ['Is this an official or certified typing test?','No. Results are calculated in your browser and are not independently verified. They are useful for practice and for tracking your progress, but they are not a certificate and may differ from the method an employer or exam uses.'],
   ['Does it work on a phone or tablet?','Yes. Tap the text to open your keyboard. For accurate results, turn off autocorrect and predictive text, and type one character at a time. Swipe typing and suggestion taps are not counted.'],
+  ['Can I compare a WPM test with a practice drill?','For progress comparisons, repeat the same test mode and duration. Practice drills target specific keys, and practice and custom-text results do not count toward your personal best.'],
   ['Which languages are supported?','The test is currently available in English only.']
 ];
 
@@ -31,19 +32,19 @@ export default function TypingTestPage(){
   const related=['text-to-pdf','pdf-to-text','docx-to-txt'].map(slug=>getTool(slug)).filter((t):t is Tool=>!!t);
   const url=siteUrl+'/typing-test';
   const schema=[
-    {'@context':'https://schema.org','@type':'WebApplication',name:'Editgoo Typing Speed Test',url,description,applicationCategory:'EducationalApplication',
+    {'@context':'https://schema.org','@type':'WebApplication',name:'Editgoo Typing Test',url,description,applicationCategory:'EducationalApplication',
       operatingSystem:'Any operating system with a modern web browser',browserRequirements:'Requires JavaScript',inLanguage:'en',isAccessibleForFree:true,
       offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},
       featureList:['Timed tests from 15 seconds to 5 minutes','Word-count and quote tests','Practice drills and custom text','Net WPM, raw WPM and accuracy','Speed graph and device-local progress history']},
     {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
-      {'@type':'ListItem',position:1,name:'Home',item:siteUrl},{'@type':'ListItem',position:2,name:'All tools',item:siteUrl+'/tools'},{'@type':'ListItem',position:3,name:'Typing Speed Test',item:url}]}
+      {'@type':'ListItem',position:1,name:'Home',item:siteUrl},{'@type':'ListItem',position:2,name:'All tools',item:siteUrl+'/tools'},{'@type':'ListItem',position:3,name:'Typing Test',item:url}]}
   ];
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-    <div data-typing-extra=""><WorkspaceHeader title="Typing Speed Test"/></div>
+    <div data-typing-extra=""><WorkspaceHeader title="Typing Test"/></div>
     <section className="typing-test-section">
       <div className="container">
-        <p className="typing-test-lede" data-typing-extra="">Check your typing speed, WPM and accuracy.</p>
+        <p className="typing-test-lede" data-typing-extra="">Check your typing speed and accuracy with a timed test, word list or English quote.</p>
         <TypingTest/>
       </div>
     </section>
@@ -55,7 +56,7 @@ export default function TypingTestPage(){
             <h2>What is a typing speed test?</h2>
             <p>A typing speed test measures how quickly and how accurately you can type a piece of text. You type a prompt for a fixed time or until you reach the end, and the test turns your keystrokes into a speed in words per minute (WPM) and an accuracy percentage. Because every result uses the same rules, you can compare your scores over time and see whether your practice is working.</p>
 
-            <h2>How It Works</h2>
+            <h2>How to take the typing test</h2>
             <ol>
               <li>Choose a mode: <strong>Time</strong> (15 seconds to 5 minutes), <strong>Words</strong> (10 to 100 words), <strong>Quote</strong> (a short, medium or long passage), <strong>Practice</strong> drills or your own <strong>Custom text</strong>.</li>
               <li>Click or tap the text. The timer does not start yet.</li>
@@ -87,9 +88,9 @@ export default function TypingTestPage(){
             <h2>Tips to improve typing speed</h2>
             <ul>
               <li>Keep your fingers on the home row (ASDF and JKL;) and return to it after each key.</li>
-              <li>Look at the screen, not the keyboard. It feels slower at first but pays off within days.</li>
-              <li>Aim for 95% accuracy or better before you push for speed.</li>
-              <li>Practise for 10 to 15 minutes a day rather than for an hour once a week.</li>
+              <li>Keep your eyes on the prompt and slow down when unfamiliar keys cause errors.</li>
+              <li>Compare net WPM and accuracy in the same mode and duration so you can see what changed.</li>
+              <li>Use short, regular practice sessions and take a break if your hands feel tired.</li>
               <li>Use the Practice drills for your weak spots: numbers, punctuation or capital letters.</li>
               <li>Sit upright, keep your wrists straight and take short breaks to avoid strain.</li>
             </ul>
@@ -98,7 +99,7 @@ export default function TypingTestPage(){
             <p>The 60-second test is the most common way to measure typing speed, and it is the default here. One minute is long enough to smooth out a lucky or unlucky start, yet short enough to repeat several times in a session. Choose 15 or 30 seconds for a quick warm-up, or 2 and 5 minutes to measure your stamina over longer stretches.</p>
 
             <h2>Typing test for students and job preparation</h2>
-            <p>Many courses and office roles expect comfortable keyboard skills, and some employers run their own typing assessment. Practising with a range of text types, including numbers and punctuation, helps you prepare for real writing work. This test is a practice and self-assessment tool: it does not issue certificates, and an employer’s or exam’s own test may use different texts, rules or scoring.</p>
+            <p>Many courses and office roles expect comfortable keyboard skills, and some employers run their own typing assessment. Practising with a range of text types, including numbers and punctuation, helps you prepare for real writing work. This test is a practice and self-assessment tool: it does not issue certificates, and an employer’s or exam’s own test may use different texts, rules or scoring. If you bring a passage for Custom text practice, use the <Link href="/word-counter">word counter</Link> to compare passage lengths.</p>
           </article>
           <aside className="guide-aside">
             <h2>Scoring at a glance</h2>

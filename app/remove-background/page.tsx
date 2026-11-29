@@ -1,6 +1,33 @@
+import Link from 'next/link';
 import AdvancedToolShell from '@/components/AdvancedToolShell';
 import {pageMetadata} from '@/lib/seo';
 import BackgroundRemover from '@/components/BackgroundRemover';
 import {usesWorkspace} from '@/lib/tool-workspace';
-export const metadata=pageMetadata({title:'AI Object Background Remover and Image Editor',description:'Remove product, object and portrait backgrounds with BiRefNet AI segmentation. Refine with erase/restore brushes, undo, crop, resize and transparent PNG export.',path:'/remove-background'});
-export default function Page(){const workspace=usesWorkspace('remove-background');return <AdvancedToolShell path="/remove-background" workspace={workspace} title="Remove Background" description="Give your subject the spotlight. Real AI foreground segmentation that starts as soon as you upload, with the controls to make the cutout yours." faqs={[["Is this genuine AI segmentation?","Yes. The MIT-licensed BiRefNet general-object model (1024 px) runs on the Editgoo server when that engine is enabled; otherwise the smaller BiRefNet Lite model runs in your browser. The optional MODNet portrait mode always runs in your browser. The status line shows which engine was used. It does not simply delete white pixels."],["Is my image stored?","With the server engine your image is sent to Editgoo's own server, processed in memory and discarded after the mask is returned; it is not stored or passed to third-party AI services. With the in-browser engine the image never leaves your device."],["Does it work for every image?","General-object detection supports a wide range of products, people, cars and animals, but can fail on dark, transparent, touching or very close-up subjects. Review the preview, select a detected region or refine with the brushes."],["Will my image dimensions change?","The original dimensions are preserved unless you crop, resize or rotate. Very large photos (above 16 megapixels on computers, less on phones) are scaled down automatically when you open them, and the editor tells you when this happens."],["How do I export transparency?","Choose Transparent, then Export PNG and download the generated file. Solid or custom backgrounds intentionally create a composited output."]]}><BackgroundRemover layout={workspace?'workspace':'classic'}/></AdvancedToolShell>}
+
+const path='/remove-background';
+const description='Remove image backgrounds from product photos and portraits. Refine the edges with erase and restore brushes, then export a transparent PNG.';
+export const metadata=pageMetadata({title:'AI Background Remover - Export a Transparent PNG',description,path});
+
+const faqs=[
+  ['Which images can I use?','Choose a JPG, PNG or WebP image up to 15 MB. Photos with a clear subject and contrasting background are easier to separate. Check fine edges on hair, glass or overlapping objects.'],
+  ['Where is my image processed?','If the server engine is enabled, the image is sent to Editgoo for processing in memory and is not stored by that engine. Otherwise background removal runs in your browser. Portrait mode runs on your device.'],
+  ['Will removing the background change the image size?','The editor may downscale very large images when opening them. Cropping and resizing also change the dimensions. Check the current width and height in the preview before export.'],
+  ['How do I keep the background transparent?','Choose Transparent and export PNG. JPG does not support transparency, so a JPG export fills an empty background with white.'],
+];
+
+export default function Page(){
+  const workspace=usesWorkspace('remove-background');
+  return <AdvancedToolShell path={path} workspace={workspace} title="AI Background Remover" description={description} faqs={faqs}
+    guide={<>
+      <h2>How to remove an image background</h2>
+      <ol>
+        <li>Choose a photo and select Remove background.</li>
+        <li>Zoom in on the cutout. Use Erase for leftover background and Restore to bring back part of the subject.</li>
+        <li>Choose Transparent, export PNG and download the result.</li>
+      </ol>
+      <h2>Check the cutout before you export</h2>
+      <p>Inspect the edges against both light and dark backgrounds to catch leftover halos. Follow the <Link href="/guides/how-to-remove-an-image-background">guide to refining background edges</Link> for difficult details. If you need different pixel dimensions for a listing or layout, use <Link href="/tools/resize-image">Resize Image</Link>.</p>
+    </>}>
+    <BackgroundRemover layout={workspace?'workspace':'classic'}/>
+  </AdvancedToolShell>;
+}

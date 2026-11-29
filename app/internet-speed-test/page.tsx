@@ -9,14 +9,15 @@ import './speed-test.css';
 
 const path='/internet-speed-test';
 const url=siteUrl+path;
-const title='Internet Speed Test - Check Download, Upload & Ping Online';
-const description="Test your internet connection with Editgoo's free online speed test. Measure real download speed, upload speed and available latency metrics using trusted testing infrastructure.";
+const title='Internet Speed Test - Check Download, Upload & Ping';
+const description="Check your internet speed over Wi-Fi or Ethernet. Measure download and upload in Mbps and see ping and jitter when available.";
 const base=pageMetadata({title,description,path});
 export const metadata:Metadata={...base,title:{absolute:title+' | Editgoo'}};
 
 const faqs=[
   ['What does this test measure?','Sustained download and upload speed in Mbps between your browser and Cloudflare\'s network. Each direction uses six parallel connections for about ten seconds. The run is split into 20 time slices, and the slowest 30% and fastest 10% are dropped to remove connection ramp-up and short bursts. The rest are averaged. If Cloudflare cannot finish a direction, a nearby M-Lab NDT7 server measures it over one connection instead. Results reflect the network path and conditions at the time of testing.'],
   ['Where do ping and jitter come from?','Before the speed test, the tool measures round trips to Cloudflare\'s nearest edge and to nearby M-Lab servers. It reports ping and jitter for whichever server is closest, in milliseconds. For Cloudflare, ping is the median TCP round-trip time its server reports. For M-Lab, ping is the median HTTPS round trip. Jitter is the average change between consecutive round trips. If M-Lab runs the download test, ping is the minimum TCP round-trip time that M-Lab reports.'],
+  ['Why do my Wi-Fi speed test results vary?','Signal strength, other devices and active downloads can change the reading. Repeat under similar conditions. Try a wired connection if you want to compare results without the Wi-Fi link.'],
   ['How long does the test take?','About 25 seconds: a few seconds for ping, then about ten seconds each for download and upload. The test may use a substantial amount of data on fast connections.']
 ];
 
@@ -37,7 +38,7 @@ export default function InternetSpeedTestPage(){
       <nav aria-label="Breadcrumb" className="breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">›</span><Link href="/tools?category=Utilities">Utilities</Link><span aria-hidden="true">›</span><span aria-current="page">Internet Speed Test</span></nav>
       <h1><span className="internet-heading-icon" aria-hidden="true"><Gauge/></span>Internet Speed Test</h1>
       <InternetSpeedTest url={url}/>
-      <div className="internet-instructions"><h2>How to test your connection</h2><p>Review the data notice and select Start Test. Keep this tab open while Editgoo measures download and then upload. Pause other large transfers if you want to measure an idle connection.</p></div>
+      <div className="internet-instructions"><h2>How to check your internet speed</h2><p>Connect the device to the network you want to test. Pause large transfers, review the data notice and select Start Test. Keep this tab open while Editgoo measures download and then upload.</p><h2>How to read your speed test results</h2><p>Download speed measures incoming data. Upload speed matters when sending files or video. Ping is round-trip delay, and jitter describes how that delay varies. If a large video is slow to send, try <Link href="/video-compressor">compressing the video</Link> before uploading it.</p></div>
     </section>
     <Faq items={faqs}/>
   </>;

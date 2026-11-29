@@ -374,8 +374,8 @@ test.describe('typing test',()=>{
 
   test('SEO metadata, canonical and structured data',async({page})=>{
     await page.goto('/typing-test');
-    await expect(page).toHaveTitle('Free Typing Speed Test Online - WPM & Accuracy Checker | Editgoo');
-    await expect(page.locator('h1')).toHaveText('Typing Speed Test.');
+    await expect(page).toHaveTitle('Typing Test Online - WPM, Accuracy & Practice | Editgoo');
+    await expect(page.locator('h1')).toHaveText('Typing Test.');
     expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toMatch(/\/typing-test$/);
     expect(await page.locator('meta[name="description"]').getAttribute('content')).toContain('typing speed test');
     expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toContain('/og-typing-test.png');
@@ -387,7 +387,7 @@ test.describe('typing test',()=>{
     expect(ld.join(' ')).not.toMatch(/aggregateRating|review/i);
     await page.getByText('How scoring works',{exact:true}).click();
     for(const heading of ['How WPM is calculated','Gross vs net WPM'])await expect(page.getByRole('heading',{level:3,name:heading})).toBeVisible();
-    for(const heading of ['What is a typing speed test?','How It Works','1-minute typing test','Frequently asked questions'])
+    for(const heading of ['What is a typing speed test?','How to take the typing test','1-minute typing test','Frequently asked questions'])
       await expect(page.getByRole('heading',{level:2,name:heading})).toBeVisible();
     const image=await page.request.get('/og-typing-test.png');
     expect(image.status()).toBe(200);

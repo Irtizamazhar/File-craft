@@ -1,6 +1,33 @@
+import Link from 'next/link';
 import AdvancedToolShell from '@/components/AdvancedToolShell';
 import {pageMetadata} from '@/lib/seo';
 import PdfEditor from '@/components/PdfEditor';
 import {usesWorkspace} from '@/lib/tool-workspace';
-export const metadata=pageMetadata({title:'Edit PDF text, images and pages in your browser',description:'Remove or replace supported PDF text and image objects, add text, highlights and shapes, arrange pages and export a real edited PDF.',path:'/edit-pdf'});
-export default function Page(){const workspace=usesWorkspace('edit-pdf');return <AdvancedToolShell path="/edit-pdf" workspace={workspace} title="Edit PDF" description="A thoughtful workspace for your next PDF change. Select supported original content, add something new and review the actual edited result." faqs={[["Is original text really removed?","For supported top-level text objects, PDFium removes the selected content object and regenerates the page. It is not simply covered with a white rectangle. Review searchable output text before sharing."],["Can every PDF font or text block be replaced exactly?","No. Replacement uses standard Helvetica styles and Latin/ASCII text. Nested form objects, exact embedded-font matching and complex layouts may not be editable."],["Can scanned pages be edited?","You can add text, images or shapes to a scanned page. The text inside its image is not directly selectable. OCR is not implemented."],["What about signatures and private information?","Signed PDFs are rejected. Object removal is not a complete forensic sanitization process: metadata, annotations or other copies of information may remain. Keep your original and inspect the exported file."]]}><PdfEditor layout={workspace?'workspace':'classic'}/></AdvancedToolShell>}
+
+const path='/edit-pdf';
+const description='Edit supported PDF text and images in your browser. Add highlights or shapes, rearrange pages and export your edited PDF.';
+export const metadata=pageMetadata({title:'PDF Editor - Edit Text, Images and Pages Online',description,path});
+
+const faqs=[
+  ['Can I replace existing PDF text?','Yes, for supported text objects. New text uses the available standard fonts and Latin/ASCII characters. Embedded fonts, nested objects and complex layouts may limit what can be changed.'],
+  ['Can I edit text on a scanned PDF?','You can add text, images and shapes over a scan. The words in the scanned image are not editable text, and this editor does not run OCR.'],
+  ['Can I use this PDF editor to redact sensitive information?','Deleting a supported object removes that object from the exported page, but this is not a full redaction check. Metadata, annotations and other copies of the information may remain.'],
+  ['Which PDFs can I open?','Choose a PDF up to 15 MB and 40 pages. Signed or encrypted PDFs are not supported. Keep your original before editing.'],
+];
+
+export default function Page(){
+  const workspace=usesWorkspace('edit-pdf');
+  return <AdvancedToolShell path={path} workspace={workspace} title="PDF Editor" description={description} faqs={faqs}
+    guide={<>
+      <h2>How to edit a PDF online</h2>
+      <ol>
+        <li>Select your PDF and open the page you want to change.</li>
+        <li>Select a supported text or image object, or add new text, an image, a highlight or a shape.</li>
+        <li>Review the page preview and order, then select Export edited PDF and download a copy.</li>
+      </ol>
+      <h2>When to edit the PDF or convert it to Word</h2>
+      <p>Use the PDF editor for changes on the original pages. If you need to rewrite several paragraphs, use the <Link href="/tools/pdf-to-word">PDF to Word converter</Link> to extract editable text into a DOCX. If the file is a scan, learn how to <Link href="/guides/scanned-pdf-vs-searchable-pdf">tell an image-only PDF from a searchable one</Link>.</p>
+    </>}>
+    <PdfEditor layout={workspace?'workspace':'classic'}/>
+  </AdvancedToolShell>;
+}

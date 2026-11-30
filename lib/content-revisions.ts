@@ -5,7 +5,14 @@ const guideLinks='2026-11-29T09:32:04Z'; // a447e97
 
 const supportEmailUpdate='2026-11-29T10:20:24Z';
 
+const phaseFiveToolSeo='2026-11-30T16:36:02Z';
+
 export const contentRevisions:Readonly<Partial<Record<string,string>>>={
+  '/tools/jpg-to-pdf':phaseFiveToolSeo,
+  '/tools/pdf-to-jpg':phaseFiveToolSeo,
+  '/tools/docx-to-pdf':phaseFiveToolSeo,
+  '/tools/merge-pdf':phaseFiveToolSeo,
+  '/tools/resize-image':phaseFiveToolSeo,
   '/contact':supportEmailUpdate,
   '/privacy':supportEmailUpdate,
   '/terms':supportEmailUpdate,

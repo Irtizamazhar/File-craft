@@ -1,0 +1,23 @@
+/* GPA & CGPA Calculator: tool-specific styles. Shared controls come from components/everyday-tools/tools.module.css. */
+.details summary{cursor:pointer;font-weight:650;color:#263046;font-size:14px;min-height:32px}
+.scaleList{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#384152}
+.scaleList li{border:1px solid #ece4ea;border-radius:8px;padding:4px 8px;background:#fcfcfe}
+.scaleList span{color:#5b6475}
+.scaleEditor{display:grid;gap:8px}
+.scaleRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+.semesterHead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.semesterName{max-width:260px;font-weight:700}
+.semesterGpa{margin:0;font-size:15px;color:#384152}
+.semesterGpa strong{font-size:20px;color:#151d30;font-variant-numeric:tabular-nums}
+.courseHead,.courseRow{display:grid;grid-template-columns:minmax(0,1fr) 84px 132px 40px;gap:8px;align-items:center}
+.courseHead{font-size:13px;font-weight:700;color:#5b6475}
+.remove{justify-self:center}
+.rowIssue{grid-column:1/-1}
+.sticky{position:sticky;top:84px;align-self:start;min-width:0}
+@media(max-width:860px){.sticky{position:static}}
+@media(max-width:560px){
+  .courseHead{display:none}
+  .courseRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;padding-bottom:10px;border-bottom:1px solid #f1ebef}
+  .courseName{grid-column:1/-1}
+  .semesterName{max-width:none;width:100%}
+}

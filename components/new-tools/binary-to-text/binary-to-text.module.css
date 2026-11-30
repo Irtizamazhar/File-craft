@@ -1,0 +1,8 @@
+/* Binary to Text: tool-specific styles. Shared controls come from components/everyday-tools/tools.module.css. */
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;letter-spacing:.02em}
+.box{min-height:min(40vh,300px);overflow-wrap:anywhere}
+.tableWrap{overflow-x:auto;border:1px solid #ece4ea;border-radius:12px;max-height:320px;overflow-y:auto}
+.table{width:100%;border-collapse:collapse;font-size:14px;color:#263046}
+.table th,.table td{padding:7px 10px;text-align:left;border-bottom:1px solid #f1ebef;white-space:nowrap}
+.table th{position:sticky;top:0;background:#fcfafb;font-weight:700;color:#5b6475;font-size:13px}
+.table tbody tr:last-child td{border-bottom:0}

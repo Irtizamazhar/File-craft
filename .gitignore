@@ -39,3 +39,6 @@ services/background-removal/**/__pycache__/
 
 # Whisper speech model for Audio to Text, downloaded and checksummed by scripts/setup-speech-model.mjs.
 public/models/whisper-base/
+
+# MI-GAN inpainting model for the AI Object Remover, downloaded and checksummed by scripts/setup-inpaint-model.mjs.
+public/models/migan_pipeline_v2.onnx

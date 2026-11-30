@@ -1,0 +1,21 @@
+/* ZIP File Creator (scoped). Uses the palette of components/everyday-tools/tools.module.css. */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:min(60vh,560px);overflow:auto;overscroll-behavior:contain}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid #ece4ea;border-radius:12px;padding:8px 10px;background:#fff}
+.item[data-dup=true]{border-color:#f1dc9f;background:#fffdf5}
+.item input[type=checkbox]{width:20px;height:20px;accent-color:#d52e43;cursor:pointer}
+.path{font-size:14px;font-weight:650;color:#151d30;margin:0;overflow-wrap:anywhere}
+.path span{color:#7a8193;font-weight:500}
+.meta{font-size:12px;color:#5b6475;margin:2px 0 0}
+.actions{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.iconButton{display:inline-grid;place-items:center;width:36px;height:36px;border:0;border-radius:8px;background:none;color:#4f5669;cursor:pointer}
+.iconButton:hover{background:#fdecef;color:#b4233c}
+.iconButton:disabled{opacity:.35;cursor:not-allowed;background:none}
+.editRow{display:flex;gap:6px;align-items:center;min-width:0}
+.editRow input{flex:1;min-width:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between}
+.summary{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#384152}
+.summary strong{color:#151d30}
+@media(max-width:560px){
+  .item{grid-template-columns:auto minmax(0,1fr)}
+  .actions{grid-column:1/-1;justify-content:flex-start}
+}

@@ -1,0 +1,28 @@
+/* ZIP & RAR File Extractor (scoped). */
+.tree{display:grid;gap:4px;max-height:min(62vh,620px);overflow:auto;overscroll-behavior:contain;border:1px solid #ece4ea;border-radius:14px;padding:8px;background:#fff}
+.folder>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 8px;border-radius:8px;cursor:pointer;font-weight:700;font-size:14px;color:#263046}
+.folder>summary::-webkit-details-marker{display:none}
+.folder>summary:hover{background:#fbf3f5}
+.folder>summary svg{flex:none;color:#e0374c}
+.folder[open]>summary .chevron{transform:rotate(90deg)}
+.chevron{transition:transform .15s ease}
+.children{display:grid;gap:4px;padding-left:18px;border-left:1px dashed #eadfe4;margin-left:16px}
+.entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;padding:4px 8px;border-radius:8px}
+.entry:hover{background:#fafbfc}
+.entry[data-active=true]{background:#fff0f3}
+.entry svg{color:#7a8193;flex:none}
+.entryName{font-size:14px;color:#151d30;overflow-wrap:anywhere;margin:0}
+.entryMeta{font-size:12px;color:#5b6475;margin:0}
+.entryActions{display:flex;gap:2px}
+.iconButton{display:inline-grid;place-items:center;width:38px;height:38px;border:0;border-radius:8px;background:none;color:#4f5669;cursor:pointer}
+.iconButton:hover{background:#fdecef;color:#b4233c}
+.iconButton:disabled{opacity:.35;cursor:not-allowed;background:none}
+.textPreview{margin:0;max-height:min(50vh,460px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fbfbfd;border:1px solid #ece4ea;border-radius:12px;padding:12px;color:#151d30}
+.imagePreview{display:block;max-width:100%;max-height:min(50vh,460px);margin:0 auto;border-radius:12px;object-fit:contain;background:repeating-conic-gradient(#eceef3 0% 25%,#fff 0% 50%) 50%/16px 16px;border:1px solid #ece4ea}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#384152;margin:0}
+.facts strong{color:#151d30}
+@media(max-width:560px){
+  .entry{grid-template-columns:auto minmax(0,1fr)}
+  .entryActions{grid-column:2;justify-content:flex-start}
+  .children{padding-left:10px;margin-left:10px}
+}

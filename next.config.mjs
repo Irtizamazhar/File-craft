@@ -73,6 +73,12 @@ const nextConfig = {
             : []),
         ],
       },
+      // The QR Code Scanner reads the camera (same origin only). A later rule with the same key overrides the one above
+      // for this path alone; every other page keeps camera=().
+      {
+        source: '/qr-code-scanner',
+        headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' }],
+      },
     ];
   },
 };

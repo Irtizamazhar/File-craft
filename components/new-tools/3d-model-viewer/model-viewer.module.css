@@ -1,0 +1,22 @@
+/* Online 3D Model Viewer. Base controls come from components/everyday-tools/tools.module.css. */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(16px,3vw,28px);align-items:start}
+.stageWrap{display:grid;gap:10px;min-width:0}
+.stage{position:relative;height:clamp(300px,62vh,620px);border:1px solid #ece4ea;border-radius:16px;overflow:hidden;background:#eef0f4}
+.canvasHost{position:absolute;inset:0}
+.stage canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage:fullscreen{border-radius:0;border:0;height:100vh}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;gap:10px;align-content:center;background:#ffffffcc;text-align:center;padding:16px;font-size:14px;color:#263046}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+.info dt{color:#5b6475;font-weight:650}
+.info dd{margin:0;color:#151d30;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}
+.rangeRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.rangeRow output{font-variant-numeric:tabular-nums;font-size:14px;font-weight:700;color:#263046}
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .stage{height:clamp(260px,56vh,440px)}
+  .stage:fullscreen{height:100vh}
+}

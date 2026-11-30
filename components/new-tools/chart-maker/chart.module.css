@@ -1,0 +1,16 @@
+/* Online Chart & Graph Maker (components/new-tools/chart-maker). Scoped to this tool. */
+.canvasBox{position:relative;height:clamp(280px,48vh,440px);border:1px solid #ece4ea;border-radius:14px;padding:10px;background:repeating-conic-gradient(#f2f3f6 0% 25%,#fff 0% 50%) 50%/18px 18px}
+.canvasBox canvas{display:block}
+.tableWrap{overflow-x:auto;border:1px solid #ece4ea;border-radius:12px;max-width:100%}
+.table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+.table th,.table td{border-bottom:1px solid #f0ecf0;padding:4px;vertical-align:top}
+.table th{background:#fbf8fa;text-align:left}
+.table tbody tr:last-child td{border-bottom:0}
+.cell{width:100%;min-width:72px;min-height:38px;border:1px solid #e1e4ec;border-radius:8px;padding:6px 8px;font-size:15px;background:#fff;color:#151d30}
+.cell[aria-invalid=true]{border-color:#c4304d;background:#fff3f5}
+.seriesHead{display:flex;gap:4px;align-items:center;min-width:120px}
+.seriesHead input[type=color]{width:34px;height:34px;border:0;padding:0;background:none;cursor:pointer;flex:none}
+.iconButton{display:inline-grid;place-items:center;min-width:34px;min-height:34px;border:1px solid #e3d6dc;border-radius:8px;background:#fff;color:#a3203a;cursor:pointer;flex:none}
+.iconButton:hover{background:#fff0f3}
+.iconButton:disabled{opacity:.45;cursor:not-allowed}
+.types{display:flex;flex-wrap:wrap;gap:6px}

@@ -1,0 +1,20 @@
+/* Unit Converter. Scoped to this tool; palette matches components/everyday-tools/tools.module.css. */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+.swap{display:grid;place-items:center;width:46px;height:46px;border:1px solid #e3d6dc;border-radius:12px;background:#fff;color:#a3203a;cursor:pointer}
+.swap:hover{border-color:#d9a6b3;background:#fff0f3}
+.swap:focus-visible{outline:3px solid #e0374c55;outline-offset:1px}
+.tableWrap{overflow-x:auto;border:1px solid #ece4ea;border-radius:12px;max-height:min(62vh,560px);overflow-y:auto}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th,.table td{padding:9px 12px;text-align:left;border-bottom:1px solid #f1ecef;vertical-align:top}
+.table th{position:sticky;top:0;background:#faf7f9;font-size:13px;color:#4f5669;font-weight:700;z-index:1}
+.table tr:last-child td{border-bottom:0}
+.table td:last-child{font-variant-numeric:tabular-nums;font-weight:650;color:#151d30;overflow-wrap:anywhere}
+.rowButton{background:none;border:0;padding:0;font:inherit;color:#263046;cursor:pointer;text-align:left}
+.rowButton:hover{color:#a3203a;text-decoration:underline}
+.selected td{background:#fff0f3}
+.symbol{color:#6b7280;font-size:12px;margin-left:4px}
+@media(max-width:520px){
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .swap{justify-self:center;transform:rotate(90deg)}
+  .table th,.table td{padding:8px}
+}

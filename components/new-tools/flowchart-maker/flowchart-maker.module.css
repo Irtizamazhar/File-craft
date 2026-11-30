@@ -1,0 +1,20 @@
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(16px,3vw,24px);align-items:start}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.tool{display:flex;align-items:center;gap:8px;border:1px solid #e3d6dc;background:#fff;border-radius:10px;padding:6px 10px;min-height:42px;font:inherit;font-size:13px;font-weight:650;color:#384152;cursor:pointer}
+.tool span{display:inline-flex;align-items:center;gap:3px}
+.tool:hover{border-color:#d9a6b3;color:#a3203a}
+.canvas{height:clamp(420px,64vh,680px);border:1px solid #ece4ea;border-radius:16px;overflow:hidden;background:#fafbfc;touch-action:none}
+.node{position:relative;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:18px}
+.shape{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;pointer-events:none;overflow:hidden}
+.label span{white-space:pre-wrap;overflow-wrap:anywhere}
+.handle{width:10px!important;height:10px!important;background:#fff!important;border:2px solid #e0374c!important;opacity:.0;transition:opacity .15s}
+.node:hover .handle,:global(.react-flow__node.selected) .handle,:global(.react-flow__node:focus-visible) .handle{opacity:1}
+.minimap{border-radius:10px;overflow:hidden}
+.colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr));gap:10px}
+.connect{border:1px solid #ece4ea;border-radius:12px;padding:10px 12px 12px;margin:0;display:grid;gap:10px;min-width:0}
+.connect legend{font-size:14px;font-weight:700;color:#263046;padding:0 4px;display:inline-flex;gap:5px;align-items:center}
+@media(hover:none){.handle{opacity:1}}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.canvas{height:60vh;min-height:380px}.tool{padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.handle{transition:none}}

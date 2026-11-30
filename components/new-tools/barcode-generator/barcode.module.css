@@ -1,0 +1,8 @@
+/* Barcode Generator (components/new-tools/barcode-generator). Scoped to this tool. */
+.preview{display:grid;place-items:center;min-height:180px;padding:18px;border:1px solid #ece4ea;border-radius:16px;background:repeating-conic-gradient(#f2f3f6 0% 25%,#fff 0% 50%) 50%/18px 18px;overflow-x:auto}
+.preview svg{display:block;max-width:100%;height:auto;box-shadow:0 6px 18px #22213a14;border-radius:4px}
+.check{font-variant-numeric:tabular-nums}
+.check strong{font-size:18px;color:#151d30}
+.batchList{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto;font-size:13px}
+.batchList li{border:1px solid #f4c4cf;background:#fff3f5;color:#8f1d36;border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}

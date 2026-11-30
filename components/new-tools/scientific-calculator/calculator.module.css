@@ -1,0 +1,37 @@
+/* Scientific Calculator. Scoped to this tool; palette matches components/everyday-tools/tools.module.css. */
+.screen{display:grid;gap:4px;border:1px solid #e3d6dc;border-radius:14px;background:#fbfbfd;padding:12px 14px}
+.previous{min-height:20px;font-size:14px;color:#5b6475;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.expression{width:100%;border:0;background:transparent;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(1.35rem,5.5vw,2rem);font-weight:650;color:#151d30;padding:4px 0;min-width:0}
+.expression:focus{outline:none}
+.screen:focus-within{border-color:#e0374c;box-shadow:0 0 0 3px #e0374c22}
+.preview{min-height:22px;text-align:right;font-size:16px;color:#4f5669;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.answer{font-size:clamp(1.6rem,6vw,2.3rem);font-weight:850;color:#151d30;letter-spacing:-.03em}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.flags{display:flex;gap:6px;flex-wrap:wrap}
+.flag{font-size:12px;font-weight:750;letter-spacing:.05em;border-radius:99px;padding:3px 9px;background:#f1f2f6;color:#4f5669}
+.flagOn{background:#fff0f3;color:#a3203a}
+.sci{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.memory{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.key{min-height:46px;border:1px solid #e3e6ef;border-radius:10px;background:#fff;color:#151d30;font:inherit;font-size:16px;font-weight:650;cursor:pointer;padding:4px;min-width:0;touch-action:manipulation;user-select:none}
+.key:hover{border-color:#d9a6b3;background:#fffafb}
+.key:active{transform:translateY(1px)}
+.key:focus-visible{outline:3px solid #e0374c55;outline-offset:1px}
+.small{min-height:40px;font-size:14px;background:#f8f9fc}
+.digit{background:#fff;font-size:19px}
+.op{background:#fff0f3;color:#a3203a;font-size:20px}
+.clear{background:#fdecef;color:#8f1d36}
+.equals{grid-column:span 2;background:#e0374c;border-color:#e0374c;color:#fff;font-size:22px}
+.equals:hover{background:#c92d41;border-color:#c92d41}
+.history{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:min(60vh,520px);overflow-y:auto}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;border:1px solid #ece4ea;border-radius:12px;padding:6px 6px 6px 12px;background:#fff}
+.entryButton{background:none;border:0;padding:4px 0;text-align:left;font:inherit;cursor:pointer;min-width:0;color:#151d30}
+.entryButton:hover .entryExpr{color:#a3203a}
+.entryExpr{display:block;font-size:13px;color:#5b6475;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.entryResult{display:block;font-size:17px;font-weight:750;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+  .sci{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .key{min-height:44px;font-size:15px}
+  .small{font-size:13px}
+}
+@media(max-width:340px){.sci{grid-template-columns:repeat(3,minmax(0,1fr))}.pad{gap:6px}}

@@ -1,0 +1,20 @@
+/* Citation Generator. Scoped CSS module; base controls come from components/everyday-tools/tools.module.css. */
+.authors{display:grid;gap:10px}
+.author{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;border:1px solid #ece4ea;border-radius:12px;padding:10px;background:#fcfcfe}
+.authorOrg{grid-template-columns:auto minmax(0,1fr) auto}
+.kind{min-height:46px;border:1px solid #d5d9e2;border-radius:10px;padding:0 8px;font-size:14px;background:#fff;color:#151d30}
+.reference{font-family:"Times New Roman",Times,Georgia,serif;font-size:17px;line-height:1.7;color:#151d30;padding:16px 16px 16px 2.2em;text-indent:-1.6em;border:1px solid #f3d5dc;background:#fffbfc;border-radius:14px;overflow-wrap:anywhere;margin:0}
+.inText{font-family:"Times New Roman",Times,Georgia,serif;font-size:16px;color:#151d30;margin:0}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;border-bottom:1px solid #f1f2f6;padding:8px 0}
+.item p{margin:0;font-family:"Times New Roman",Times,Georgia,serif;font-size:16px;line-height:1.6;padding-left:1.6em;text-indent:-1.6em;overflow-wrap:anywhere;color:#151d30}
+.notes{margin:0;padding-left:18px;font-size:13px;color:#4f5669}
+.errors{margin:0;padding-left:18px}
+.dateRow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,.9fr);gap:8px}
+@media(max-width:560px){
+  .author{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .author>:first-child{grid-column:1/-1}
+  .authorOrg{grid-template-columns:minmax(0,1fr) auto}
+  .dateRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .dateRow>:first-child{grid-column:1/-1}
+}

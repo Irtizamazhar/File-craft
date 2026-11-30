@@ -1,0 +1,51 @@
+/* Shared editor styles for the canvas design tools (Add Text to Image, YouTube Thumbnail Maker, Certificate Designer).
+   CSS module: every class is scoped; nothing here affects other pages. */
+.editor{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(14px,2.5vw,26px);align-items:start}
+.stageColumn{display:grid;gap:12px;min-width:0;position:sticky;top:12px}
+.stage{display:grid;place-items:center;border:1px solid #ece4ea;border-radius:16px;padding:10px;min-height:200px;overflow:hidden;
+  background:repeating-conic-gradient(#eceef3 0% 25%,#fff 0% 50%) 50%/18px 18px}
+.canvas{display:block;max-width:100%;max-height:min(72vh,760px);width:auto;height:auto;border-radius:6px;box-shadow:0 8px 24px #22213a1f;touch-action:none;cursor:grab;background:#fff}
+.canvas:active{cursor:grabbing}
+.canvas:focus-visible{outline:3px solid #e0374c;outline-offset:3px}
+.canvasStatic{cursor:default;touch-action:auto}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar>*{min-width:0}
+.panel{background:#fff;border:1px solid #ece4ea;border-radius:18px;padding:clamp(14px,2.4vw,22px);box-shadow:0 12px 28px #34223d09;display:grid;gap:14px;min-width:0}
+.panelTitle{font-size:16px;margin:0;color:#151d30;letter-spacing:-.01em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.layers{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.layer{display:flex;align-items:center;gap:6px;border:1px solid #ece4ea;border-radius:12px;padding:4px 4px 4px 6px;background:#fff;min-width:0}
+.layer[data-selected=true]{border-color:#e0374c;background:#fff4f6}
+.layerName{flex:1;min-width:0;text-align:left;background:none;border:0;padding:8px 6px;font:inherit;font-size:14px;font-weight:650;color:#263046;cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:8px}
+.layerName:focus-visible{outline:2px solid #e0374c}
+.iconButton{display:inline-grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid #e3d6dc;background:#fff;border-radius:9px;color:#384152;cursor:pointer}
+.iconButton:hover{border-color:#d9a6b3;color:#a3203a}
+.iconButton:disabled{opacity:.45;cursor:not-allowed}
+.group{border:1px solid #ece4ea;border-radius:12px;padding:0 12px;background:#fcfcfe}
+.group>summary{cursor:pointer;font-size:14px;font-weight:700;color:#263046;padding:11px 0;list-style-position:inside}
+.group[open]>summary{border-bottom:1px solid #ece4ea;margin-bottom:12px}
+.group>div{display:grid;gap:12px;padding-bottom:12px}
+.rangeRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.rangeRow output{font-size:13px;color:#4f5669;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.empty{margin:0;font-size:14px;color:#5b6475;padding:10px 0}
+.hint{font-size:13px;color:#5b6475;margin:0}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{width:34px;height:34px;border-radius:9px;border:2px solid #fff;box-shadow:0 0 0 1px #d5d9e2;cursor:pointer}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 2px #e0374c}
+.templateGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:8px}
+.template{border:1px solid #e3d6dc;background:#fff;border-radius:12px;padding:10px;min-height:44px;font:inherit;font-size:13px;font-weight:700;color:#384152;cursor:pointer;text-align:center}
+.template:hover{border-color:#d9a6b3;color:#a3203a}
+.template[aria-pressed=true]{background:#fff0f3;border-color:#e0374c;color:#a3203a}
+.slot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.slotThumb{width:52px;height:52px;border-radius:8px;object-fit:contain;border:1px solid #ece4ea;background:repeating-conic-gradient(#eceef3 0% 25%,#fff 0% 50%) 50%/10px 10px}
+.fileButton{position:relative;overflow:hidden}
+.progressText{font-size:13px;color:#4f5669;font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+  .editor{grid-template-columns:minmax(0,1fr)}
+  .stageColumn{position:static}
+}
+@media(max-width:560px){
+  .stage{padding:6px;border-radius:12px}
+  .iconButton{width:34px;height:34px}
+}

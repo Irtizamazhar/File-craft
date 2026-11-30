@@ -1,0 +1,6 @@
+libarchive (https://github.com/libarchive/libarchive), compiled to WebAssembly by libarchive.js
+(https://github.com/nika-begiashvili/libarchivejs) and served at /engines/libarchive/libarchive.wasm.
+
+The libarchive distribution as a whole is Copyright by Tim Kientzle and others and is licensed under the
+New BSD license (2-clause). Individual files may carry other permissive licences; see the COPYING file at
+https://github.com/libarchive/libarchive/blob/master/COPYING for the full text.

@@ -1,0 +1,13 @@
+/* Image to Excel. Base controls come from components/everyday-tools/tools.module.css. */
+.tableWrap{overflow:auto;max-height:min(70vh,640px);border:1px solid #ece4ea;border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
+.grid{border-collapse:separate;border-spacing:0;font-size:14px;min-width:100%}
+.grid th{position:sticky;top:0;z-index:1;background:#f6f7fb;color:#5b6475;font-weight:700;font-size:12px;padding:6px 8px;border-bottom:1px solid #e3e6ef;border-right:1px solid #eef0f5;text-align:center;white-space:nowrap}
+.grid th:first-child{left:0;z-index:2}
+.grid td{border-bottom:1px solid #eef0f5;border-right:1px solid #eef0f5;padding:0;min-width:110px}
+.grid td.rowHead{position:sticky;left:0;background:#f6f7fb;color:#5b6475;font-size:12px;font-weight:700;text-align:center;min-width:42px;padding:0 6px}
+.grid input{width:100%;min-width:100px;border:0;padding:9px 8px;font:inherit;font-size:14px;color:#151d30;background:transparent;min-height:38px}
+.grid input:focus{outline:2px solid #e0374c;outline-offset:-2px;background:#fff}
+.header input{font-weight:700;background:#fbf4f6}
+.low input{background:#fff6e0}
+.low input:focus{background:#fff}
+.legend{display:inline-block;width:12px;height:12px;border-radius:3px;background:#fff6e0;border:1px solid #f1dc9f;vertical-align:-1px;margin-right:6px}

@@ -11,6 +11,7 @@ import {
   directoryTools,directoryCategories,directoryGroups,inDirectoryCategory,popularSlugs,
   type DirectoryCategory,type DirectoryGroup,type DirectoryTool
 } from '@/lib/directory';
+import {newToolIcons} from './new-tools/icons';
 import HeroArtwork from './HeroArtwork';
 import FeaturedToolCard from './FeaturedToolCard';
 
@@ -29,6 +30,8 @@ const orderedTools=[...directoryTools].sort((a,b)=>(popularOrder.get(a.slug)??In
 const everydayIcons:Record<string,typeof FileText>={'password-generator':KeyRound,'word-counter':Type,'qr-code-generator':QrCode,'percentage-calculator':Percent,'bmi-calculator':Scale,'age-calculator':CalendarDays,'image-to-text':ScanText,'crop-image':Crop,'heic-to-jpg':Image,'webp-to-png':Image,'video-compressor':FileVideo,'mp4-to-mp3':Music,'audio-cutter':AudioLines,'video-to-gif':Film,'gif-maker':Images,'ai-image-upscaler':ZoomIn,'ai-photo-enhancer':Sparkles,'audio-to-text':Mic,'sign-pdf':Signature,'invoice-generator':ReceiptText};
 
 function ToolIcon({tool}:{tool:DirectoryTool}){
+  const Added=newToolIcons[tool.slug];
+  if(Added)return <span className={'directory-icon icon-'+tool.category.toLowerCase()} aria-hidden="true"><Added size={25}/></span>;
   const Icon=everydayIcons[tool.slug]??(tool.slug==='typing-test'?Keyboard:tool.slug==='internet-speed-test'?Gauge:tool.slug==='edit-pdf'?FilePen:tool.slug.includes('compress')?FileArchive:
     tool.slug==='split-pdf'?Scissors:tool.slug.includes('merge')?Layers:tool.category==='Image'?Image:
     tool.category==='Convert'?ArrowLeftRight:FileText);

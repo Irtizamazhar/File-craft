@@ -1,0 +1,35 @@
+/* Time Zone Converter. Scoped CSS module; base controls come from components/everyday-tools/tools.module.css. */
+.zoneList{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.zoneCard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;border:1px solid #ece4ea;border-radius:14px;padding:14px;background:#fff;min-width:0}
+.zoneCard[data-source=true]{border-color:#f3d5dc;background:#fffbfc}
+.zoneName{margin:0;font-size:16px;font-weight:750;color:#151d30;overflow-wrap:anywhere}
+.zoneId{margin:2px 0 0;font-size:12px;color:#5b6475;overflow-wrap:anywhere}
+.time{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:850;letter-spacing:-.04em;line-height:1.1;color:#151d30;font-variant-numeric:tabular-nums}
+.time small{font-size:14px;font-weight:650;letter-spacing:0;color:#5b6475;margin-left:8px}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:#4f5669}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:#f1f2f6;color:#384152;white-space:nowrap}
+.badgeDay{background:#fff0f3;color:#a3203a}
+.badgeDst{background:#effaf2;color:#14632f}
+.cardActions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.addRow{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.addRow .grow{flex:1 1 220px;min-width:0}
+.radioList{display:grid;gap:6px;margin-top:8px}
+.tableWrap{overflow-x:auto;border:1px solid #ece4ea;border-radius:14px;background:#fff;max-width:100%}
+.planner{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.planner th,.planner td{padding:6px 10px;text-align:center;white-space:nowrap;border-bottom:1px solid #f1f2f6}
+.planner th{position:sticky;top:0;background:#fafbfc;font-weight:700;color:#263046;font-size:12px}
+.planner td[data-kind=work]{background:#effaf2;color:#14632f;font-weight:650}
+.planner td[data-kind=night]{background:#f3f4f8;color:#6b7280}
+.planner tr[data-all=true] td{box-shadow:inset 0 0 0 1px #3a9b4f}
+.planner tr[data-selected=true] td{outline:2px solid #e0374c;outline-offset:-2px}
+.planner sup{font-size:10px;color:#a3203a;margin-left:2px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#4f5669}
+.legend span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid #d5d9e2}
+.legendWork::before{background:#effaf2}
+.legendNight::before{background:#f3f4f8}
+.legendAll::before{background:#fff;box-shadow:inset 0 0 0 1px #3a9b4f}
+@media(max-width:560px){
+  .zoneCard{grid-template-columns:minmax(0,1fr)}
+  .cardActions{justify-content:flex-start}
+}

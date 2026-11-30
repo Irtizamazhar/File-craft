@@ -1,0 +1,3 @@
+/* Text to Animated GIF (components/new-tools/text-to-gif). Scoped to this tool. */
+.stage{display:grid;place-items:center;padding:12px;border:1px solid #ece4ea;border-radius:16px;background:repeating-conic-gradient(#f2f3f6 0% 25%,#fff 0% 50%) 50%/18px 18px;overflow:hidden}
+.stage canvas,.stage img{display:block;max-width:100%;height:auto;border-radius:6px;box-shadow:0 6px 18px #22213a14}

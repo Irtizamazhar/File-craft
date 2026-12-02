@@ -1,0 +1,9 @@
+/* Font Generator. Scoped CSS module; base controls come from components/everyday-tools/tools.module.css. */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid #ece4ea;border-radius:14px;padding:12px 14px;background:#fff;min-width:0}
+.body{min-width:0}
+.name{margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#a3203a}
+.output{margin:4px 0 0;font-size:clamp(1.05rem,2.6vw,1.3rem);line-height:1.5;color:#151d30;overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:560px){
+  .item{grid-template-columns:minmax(0,1fr)}
+}

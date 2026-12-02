@@ -36,6 +36,17 @@ import c_product_photo_maker from './product-photo-maker';
 import c_photo_to_sticker from './photo-to-sticker';
 import c_sitemap_generator from './sitemap-generator';
 import c_broken_link_checker from './broken-link-checker';
+import c_font_generator from './font-generator';
+import c_spell_checker from './spell-checker';
+import c_world_clock from './world-clock';
+import c_text_difference_checker from './text-difference-checker';
+import c_loan_calculator from './loan-calculator';
+import c_avatar_maker from './avatar-maker';
+import c_online_ruler from './online-ruler';
+import c_currency_converter from './currency-converter';
+import c_what_is_my_ip from './what-is-my-ip';
+import c_website_outage_checker from './website-outage-checker';
+import c_dns_checker from './dns-checker';
 
 /** Page content for every new tool, keyed by slug (one file per tool in this folder). */
 export const newToolContent:Readonly<Record<string,ToolContent>>={
@@ -75,7 +86,18 @@ export const newToolContent:Readonly<Record<string,ToolContent>>={
   'product-photo-maker':c_product_photo_maker,
   'photo-to-sticker':c_photo_to_sticker,
   'sitemap-generator':c_sitemap_generator,
-  'broken-link-checker':c_broken_link_checker
+  'broken-link-checker':c_broken_link_checker,
+  'font-generator':c_font_generator,
+  'spell-checker':c_spell_checker,
+  'world-clock':c_world_clock,
+  'text-difference-checker':c_text_difference_checker,
+  'loan-calculator':c_loan_calculator,
+  'avatar-maker':c_avatar_maker,
+  'online-ruler':c_online_ruler,
+  'currency-converter':c_currency_converter,
+  'what-is-my-ip':c_what_is_my_ip,
+  'website-outage-checker':c_website_outage_checker,
+  'dns-checker':c_dns_checker
 };
 
 export function contentFor(slug:string){

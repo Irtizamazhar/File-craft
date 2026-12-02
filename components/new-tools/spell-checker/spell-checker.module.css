@@ -1,0 +1,10 @@
+/* Spell Checker. Scoped CSS module; base controls come from components/everyday-tools/tools.module.css. */
+.preview{border:1px solid #ece4ea;border-radius:12px;padding:14px;background:#fcfcfe;font-size:16px;line-height:1.8;color:#151d30;white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(52vh,420px);overflow:auto}
+.mistake{font:inherit;color:inherit;background:none;border:0;padding:0 1px;margin:0;cursor:pointer;text-decoration:underline wavy #d52e43;text-decoration-skip-ink:none;text-underline-offset:4px;border-radius:4px}
+.mistake:hover{background:#fff0f3}
+.mistake[aria-pressed=true]{background:#ffe1e7;color:#8f1d36}
+.suggest{border:1px solid #f3d5dc;background:#fffbfc;border-radius:14px;padding:14px;display:grid;gap:10px}
+.word{margin:0;font-size:16px;color:#151d30;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.details summary{cursor:pointer;font-weight:650;font-size:14px;color:#263046}
+.words{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px}
+.words li{display:flex;align-items:center;gap:2px}

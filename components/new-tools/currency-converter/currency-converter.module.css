@@ -1,0 +1,13 @@
+/* Currency Converter. Scoped CSS module; base controls come from components/everyday-tools/tools.module.css. */
+.amount{font-size:22px;font-weight:700;min-height:54px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+.swap{min-height:46px;min-width:46px;justify-content:center}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;border:1px solid #ece4ea;border-radius:12px;overflow:hidden}
+.table th,.table td{padding:7px 12px;text-align:right;border-bottom:1px solid #f1f2f6}
+.table th:first-child,.table td:first-child{text-align:left}
+.table th{background:#fafbfc;color:#263046;font-size:13px}
+@media(max-width:560px){
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .swap{justify-self:center}
+}

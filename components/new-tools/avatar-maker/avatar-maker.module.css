@@ -1,0 +1,12 @@
+/* Avatar & Character Maker. Scoped CSS module; base controls come from components/everyday-tools/tools.module.css. */
+.previewPanel{display:grid;gap:14px;justify-items:center;position:sticky;top:84px}
+.preview{display:block;width:min(100%,360px);height:auto;aspect-ratio:1;border-radius:24px;background:repeating-conic-gradient(#eceef3 0% 25%,#fff 0% 50%) 50%/18px 18px}
+.group{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.swatch{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d5d9e2;cursor:pointer;padding:0}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 3px #e0374c}
+.custom{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#384152;cursor:pointer}
+.custom input{width:36px;height:36px;border:0;padding:0;background:none;cursor:pointer}
+@media(max-width:860px){
+  .previewPanel{position:static}
+}

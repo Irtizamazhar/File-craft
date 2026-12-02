@@ -1,0 +1,21 @@
+/* Website Outage Checker. Scoped CSS module; base controls come from components/everyday-tools/tools.module.css. */
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.verdict{display:flex;gap:14px;align-items:center;border-radius:14px;padding:14px 16px;border:1px solid #c3e6cd;background:#effaf2}
+.verdict[data-state=error]{border-color:#f1dc9f;background:#fff8e6}
+.verdict[data-state=down]{border-color:#f4c4cf;background:#fff3f5}
+.dot{width:14px;height:14px;border-radius:50%;background:#16813b;flex:none}
+[data-state=error]>.dot,.verdict[data-state=error] .dot{background:#d4a017}
+[data-state=down]>.dot,.verdict[data-state=down] .dot{background:#c4304d}
+.title{margin:0;font-size:clamp(1.4rem,4vw,1.9rem);font-weight:850;letter-spacing:-.03em;color:#151d30}
+.small{font-size:13px;font-weight:650;letter-spacing:0;color:#5b6475}
+.again{justify-self:start}
+.history{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.history li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:10px;align-items:center;font-size:14px;border-bottom:1px solid #f1f2f6;padding:6px 0;font-variant-numeric:tabular-nums}
+.historyUrl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){
+  .history li{grid-template-columns:auto minmax(0,1fr) auto}
+  .history li span:nth-child(5){display:none}
+  .history li span:nth-child(4){display:none}
+}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}

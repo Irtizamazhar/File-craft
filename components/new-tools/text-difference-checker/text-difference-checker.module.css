@@ -1,0 +1,10 @@
+/* Text Difference Checker. Scoped CSS module; base controls come from components/everyday-tools/tools.module.css. */
+.input{min-height:220px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.output{border:1px solid #ece4ea;border-radius:12px;padding:12px 14px;background:#fcfcfe;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.7;color:#151d30;white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(60vh,560px);overflow:auto;min-width:0}
+.added{background:#d9f5e1;color:#0f5226;text-decoration:none;border-radius:3px}
+.removed{background:#ffe1e7;color:#8f1d36;text-decoration:line-through;text-decoration-color:#c4304d;border-radius:3px}
+.addedText{color:#16813b}
+.removedText{color:#b4233c}
+.addedText small,.removedText small{font-size:13px;font-weight:650;letter-spacing:0;color:#5b6475}
+.legend{margin:0;display:flex;gap:10px;font-size:13px}
+.legend ins,.legend del{padding:1px 6px}

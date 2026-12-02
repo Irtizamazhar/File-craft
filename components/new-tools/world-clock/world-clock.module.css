@@ -1,0 +1,24 @@
+/* World Clock. Scoped CSS module; base controls come from components/everyday-tools/tools.module.css. */
+.local{display:grid;gap:8px}
+.bigTime{margin:0;font-size:clamp(2.4rem,9vw,4.2rem);font-weight:850;letter-spacing:-.05em;line-height:1.05;color:#151d30;font-variant-numeric:tabular-nums}
+.sec{font-size:.45em;font-weight:700;letter-spacing:-.02em;color:#5b6475}
+.period{font-size:.38em;font-weight:700;letter-spacing:0;color:#5b6475}
+.addRow{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.grow{flex:1 1 240px;min-width:0}
+.matches{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.card{border:1px solid #ece4ea;border-radius:16px;padding:14px;background:#fff;display:grid;gap:6px;min-width:0}
+.card[data-part=night]{background:#f5f6fb;border-color:#e1e4ef}
+.card[data-part=morning]{background:#fffdf5}
+.card[data-part=evening]{background:#fff8f5}
+.cardHead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.cardTitle{min-width:0}
+.cardActions{display:flex;gap:0;flex:none}
+.cardActions button{min-height:32px;padding:4px 6px}
+.city{margin:0;font-size:17px;font-weight:750;color:#151d30;overflow-wrap:anywhere}
+.country{margin:2px 0 0;font-size:12px;color:#5b6475;overflow-wrap:anywhere}
+.time{margin:2px 0 0;display:flex;align-items:baseline;gap:2px;font-size:clamp(1.8rem,6vw,2.4rem);font-weight:850;letter-spacing:-.04em;line-height:1.1;color:#151d30;font-variant-numeric:tabular-nums}
+.icon{align-self:center;margin-right:8px;color:#a3203a;flex:none}
+.meta{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:#4f5669}
+.badge{display:inline-flex;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:#f1f2f6;color:#384152;white-space:nowrap}
+.badgeDay{display:inline-flex;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:#fff0f3;color:#a3203a;white-space:nowrap}

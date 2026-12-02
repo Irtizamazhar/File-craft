@@ -12,7 +12,7 @@
  *   "remove" together with "background", or "merge" together with "pdf" (tests/new-tools.test.mjs checks this).
  */
 export type NewToolCategory='Utilities'|'Image'|'PDF'|'Excel'|'PowerPoint';
-export type NewToolBatch=1|2|3|4|5;
+export type NewToolBatch=1|2|3|4|5|6;
 export type NewTool={
   slug:string;name:string;description:string;path:string;keywords:string;category:NewToolCategory;
   accept:string;multi:boolean;batch:NewToolBatch;
@@ -68,7 +68,20 @@ export const newTools:readonly NewTool[]=[
   tool('product-photo-maker','E-commerce Product Photo Maker','Image',5,'Cut out your product, place it on a clean white or coloured backdrop, add a shadow and export marketplace sizes.','product photo ecommerce white backdrop amazon shopify etsy listing marketplace cutout','.jpg,.jpeg,.png,.webp'),
   tool('photo-to-sticker','Photo to Sticker Maker','Image',5,'Turn a photo into a die-cut sticker: the subject is cut out, given a white outline and saved as a transparent PNG.','sticker die cut outline transparent png whatsapp telegram cutout','.jpg,.jpeg,.png,.webp'),
   tool('sitemap-generator','Online Sitemap Generator','Utilities',5,'Crawl a public website within safe limits and download a valid XML sitemap of the pages it finds.','xml sitemap crawler seo website pages generator search engines'),
-  tool('broken-link-checker','Broken Link Checker','Utilities',5,'Scan public web pages for broken links and see the HTTP status code and page of every failing link.','dead links 404 link checker website crawler seo http status')
+  tool('broken-link-checker','Broken Link Checker','Utilities',5,'Scan public web pages for broken links and see the HTTP status code and page of every failing link.','dead links 404 link checker website crawler seo http status'),
+
+  // Batch 6 (added 2026-12-03): utility tools
+  tool('font-generator','Font Generator','Utilities',6,'Turn plain text into fancy Unicode fonts such as bold, italic, script, bubble and small caps, and copy them anywhere.','fancy text fonts unicode bold italic cursive instagram bio stylish letters copy paste'),
+  tool('spell-checker','Spell Checker','Utilities',6,'Find spelling mistakes in English text, see suggestions for each one and fix them with a click.','spelling check misspelled words english dictionary proofread corrections suggestions'),
+  tool('world-clock','World Clock','Utilities',6,'See the live local time in cities around the world, add the places you need and keep your list.','world time cities live clock local time countries time zones utc'),
+  tool('text-difference-checker','Text Difference Checker','Utilities',6,'Compare two texts and see what was added and deleted, by word, character or line, highlighted side by side.','diff checker compare text difference changes added deleted versions'),
+  tool('loan-calculator','Loan Calculator','Utilities',6,'Work out the monthly EMI, total interest and total payment of a loan, with a month-by-month amortization table.','emi loan calculator monthly payment interest mortgage car home personal amortization schedule'),
+  tool('avatar-maker','Avatar & Character Maker','Utilities',6,'Build a cartoon avatar from faces, hair, eyes, mouths and outfits in your own colours, and download it as PNG or SVG.','avatar character cartoon profile picture creator face hair svg png'),
+  tool('online-ruler','Actual Size Online Ruler','Utilities',6,'Measure in centimetres and inches with an on-screen ruler you calibrate to real size with a bank card.','ruler cm inch mm measure actual size screen scale calibrate credit card'),
+  tool('currency-converter','Currency Converter','Utilities',6,'Convert between more than 160 world currencies, including PKR, AED and SAR, with the latest mid-market exchange rates.','currency exchange rate money forex usd eur gbp pkr inr aed sar rupee dirham riyal dollar convert'),
+  tool('what-is-my-ip','What Is My IP','Utilities',6,'See the public IP address your connection uses, whether it is IPv4 or IPv6, and copy it in one click.','my ip address public ip ipv4 ipv6 network internet lookup'),
+  tool('website-outage-checker','Website Outage Checker','Utilities',6,'Check if a website is up or down right now and see its HTTP status code and response time.','is it down website status uptime outage server up down http response time'),
+  tool('dns-checker','DNS Checker','Utilities',6,'Look up the A, AAAA, CNAME, MX, TXT and NS records of a domain through public DNS-over-HTTPS resolvers.','dns lookup records a aaaa cname mx txt ns domain nameserver propagation')
 ];
 
 export function newTool(slug:string){

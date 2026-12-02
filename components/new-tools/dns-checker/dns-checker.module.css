@@ -1,0 +1,17 @@
+/* DNS Checker. Scoped CSS module; base controls come from components/everyday-tools/tools.module.css. */
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.types{border:0;margin:0;padding:0;display:grid;gap:8px}
+.typeCard{background:#fff;border:1px solid #ece4ea;border-radius:16px;padding:clamp(14px,2.5vw,20px);display:grid;gap:12px;min-width:0}
+.typeHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.typeName{margin:0;font-size:20px;font-weight:850;color:#151d30;letter-spacing:-.02em}
+.agree,.differ{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.agree{background:#effaf2;color:#14632f}
+.differ{background:#fff8e6;color:#6a4700}
+.tableWrap{overflow-x:auto;max-width:100%}
+.table{border-collapse:collapse;width:100%;font-size:14px}
+.table th,.table td{padding:7px 10px;text-align:left;border-bottom:1px solid #f1f2f6;vertical-align:top}
+.table th{background:#fafbfc;color:#263046;font-size:13px}
+.value{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;word-break:break-all}
+.ttl{white-space:nowrap;color:#5b6475;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}

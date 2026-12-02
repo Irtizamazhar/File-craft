@@ -1,0 +1,17 @@
+/* Loan Calculator. Scoped CSS module; base controls come from components/everyday-tools/tools.module.css. */
+.unit{flex:0 0 112px;max-width:112px}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#ececf2}
+.barPrincipal{background:#151d30}
+.barInterest{background:#e0374c}
+.legend{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:#4f5669}
+.dotPrincipal,.dotInterest{display:inline-block;width:11px;height:11px;border-radius:3px}
+.dotPrincipal{background:#151d30}
+.dotInterest{background:#e0374c;margin-left:8px}
+.tableHead{justify-content:space-between}
+.tableWrap{overflow:auto;max-height:min(70vh,640px);border:1px solid #ece4ea;border-radius:14px;background:#fff;max-width:100%}
+.table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.table th,.table td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #f1f2f6}
+.table th:first-child{text-align:left}
+.table thead th{position:sticky;top:0;background:#fafbfc;font-size:13px;color:#263046;z-index:1}
+.table tbody th{font-weight:650;color:#263046}
+.table small{font-weight:500;color:#5b6475;margin-left:4px}

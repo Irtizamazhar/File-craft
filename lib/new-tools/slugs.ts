@@ -40,5 +40,16 @@ export const newToolSlugs:readonly string[]=[
   'product-photo-maker',
   'photo-to-sticker',
   'sitemap-generator',
-  'broken-link-checker'
+  'broken-link-checker',
+  'font-generator',
+  'spell-checker',
+  'world-clock',
+  'text-difference-checker',
+  'loan-calculator',
+  'avatar-maker',
+  'online-ruler',
+  'currency-converter',
+  'what-is-my-ip',
+  'website-outage-checker',
+  'dns-checker'
 ];

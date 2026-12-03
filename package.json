@@ -49,6 +49,7 @@
     "@tesseract.js-data/tur": "1.0.0",
     "@tesseract.js-data/urd": "1.0.0",
     "@xyflow/react": "12.12.1",
+    "@zxing/library": "0.21.3",
     "chart.js": "4.6.1",
     "diff": "9.0.0",
     "docx": "9.5.1",

@@ -8,6 +8,7 @@ const supportEmailUpdate='2026-11-29T10:20:24Z';
 const phaseFiveToolSeo='2026-11-30T16:36:02Z';
 
 export const contentRevisions:Readonly<Partial<Record<string,string>>>={
+  '/qr-code-scanner':'2026-12-03T17:04:27Z',
   '/tools/jpg-to-pdf':phaseFiveToolSeo,
   '/tools/pdf-to-jpg':phaseFiveToolSeo,
   '/tools/docx-to-pdf':phaseFiveToolSeo,

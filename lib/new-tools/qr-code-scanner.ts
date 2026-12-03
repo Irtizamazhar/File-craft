@@ -2,8 +2,8 @@
  * QR Code Scanner: what a decoded QR payload contains (no imports, so tests can load it directly).
  * Nothing here opens links or dials numbers; the page only shows the fields and lets the user act on them.
  */
-export type QrKind='url'|'wifi'|'contact'|'email'|'phone'|'sms'|'location'|'text';
-export type ParsedQr={kind:QrKind;label:string;fields:[string,string][];url?:string;secret?:string};
+export type QrKind='url'|'wifi'|'contact'|'email'|'phone'|'sms'|'location'|'text'|'payment';
+export type ParsedQr={kind:QrKind;label:string;fields:[string,string][];url?:string;secret?:string;paymentStatus?:string};
 
 /** Splits on `sep` except where the separator is escaped with a backslash, then unescapes. */
 function splitEscaped(text:string,sep:string){
@@ -98,6 +98,7 @@ function parseMailto(text:string):ParsedQr{
 
 /** Classifies a decoded QR text. Only http(s) URLs get a `url` (other schemes such as javascript: stay plain text). */
 export function parseQrPayload(raw:string):ParsedQr{
+  if(raw.startsWith('000201'))return parsePayment(raw);
   const text=raw.trim();
   const upper=text.toUpperCase();
   if(upper.startsWith('WIFI:'))return parseWifi(text);
@@ -135,25 +136,86 @@ export function parseQrPayload(raw:string):ParsedQr{
         if(url.username||url.password)fields.push(['Warning','This link contains a user name or password before the address, a trick sometimes used to disguise the real site.']);
         if(/^xn--|\.xn--/i.test(url.hostname))fields.push(['Warning','The address uses an internationalised (punycode) domain. Check that it is the site you expect.']);
         if(url.protocol==='http:')fields.push(['Note','The link uses http://, so the connection is not encrypted.']);
-        return {kind:'url',label:'Web link',fields,url:url.href};
+        return {kind:'url',label:'Web link',fields,url:url.username||url.password?undefined:url.href};
       }
     }catch{/* not a URL */}
   }
   return {kind:'text',label:'Text',fields:[]};
 }
 
-/**
- * Scales to try on an image of w × h when looking for a QR code: the original (or downscaled to ≤ 1600 px),
- * then smaller and larger versions for codes that are tiny or very large in the frame.
- */
-export function scanScales(width:number,height:number,maxSide=1600){
-  const longest=Math.max(width,height);
-  const base=Math.min(1,maxSide/longest);
-  const scales=[base];
-  if(longest*base>800)scales.push(800/longest);
-  if(longest*base>400)scales.push(400/longest);
-  if(longest<600)scales.push(Math.min(3,1200/longest),Math.min(2,900/longest));
-  const unique:number[]=[];
-  for(const s of scales){const r=Math.round(s*1000)/1000;if(r>0&&!unique.includes(r)&&Math.round(longest*r)>=21)unique.push(r)}
-  return unique;
+
+export type Region={x:number;y:number;width:number;height:number};
+
+export function frameRegion(width:number,height:number,video:Region,overlay:Region):Region{
+  if(!video.width||!video.height||!overlay.width||!overlay.height)return {x:0,y:0,width,height};
+  const scale=Math.max(video.width/width,video.height/height);
+  const left=video.x+(video.width-width*scale)/2,top=video.y+(video.height-height*scale)/2;
+  const margin=overlay.width*.12;
+  const x=Math.max(0,Math.floor((overlay.x-left-margin)/scale)),y=Math.max(0,Math.floor((overlay.y-top-margin)/scale));
+  const right=Math.min(width,Math.ceil((overlay.x+overlay.width-left+margin)/scale));
+  const bottom=Math.min(height,Math.ceil((overlay.y+overlay.height-top+margin)/scale));
+  return right>x&&bottom>y?{x,y,width:right-x,height:bottom-y}:{x:0,y:0,width,height};
+}
+
+function readTlv(text:string){
+  const fields=new Map<string,string>();
+  for(let offset=0;offset<text.length;){
+    const header=text.slice(offset,offset+4);
+    if(!/^\d{4}$/.test(header))return null;
+    const key=header.slice(0,2),length=Number(header.slice(2));
+    offset+=4;
+    if(!length||offset+length>text.length||fields.has(key))return null;
+    fields.set(key,text.slice(offset,offset+length));
+    offset+=length;
+  }
+  return fields;
+}
+
+export function paymentChecksum(text:string){
+  let crc=0xffff;
+  for(const byte of new TextEncoder().encode(text)){
+    crc^=byte<<8;
+    for(let bit=0;bit<8;bit++)crc=((crc<<1)^((crc&0x8000)?0x1021:0))&0xffff;
+  }
+  return crc.toString(16).toUpperCase().padStart(4,'0');
+}
+
+function isPakistaniIban(value:string){
+  if(!/^PK\d{2}[A-Z]{4}[A-Z0-9]{16}$/.test(value))return false;
+  let remainder=0;
+  for(const c of value.slice(4)+value.slice(0,4)){
+    remainder=(remainder*(c>='A'?100:10)+(c>='A'?c.charCodeAt(0)-55:Number(c)))%97;
+  }
+  return remainder===1;
+}
+
+function parsePayment(raw:string):ParsedQr{
+  const record=readTlv(raw);
+  if(!record||!/^[\x20-\x7e]+$/.test(raw)||!/6304[0-9a-f]{4}$/i.test(raw)||record.get('63')?.toUpperCase()!==paymentChecksum(raw.slice(0,-4))){
+    return {kind:'payment',label:'Payment-like QR',fields:[],paymentStatus:'The payment layout or checksum could not be verified. Only the original payload is shown.'};
+  }
+  const fields:[string,string][]=[];
+  for(const [tag,label,pattern] of [
+    ['59','Merchant name',/^.{1,25}$/],['60','Merchant city',/^.{1,15}$/],['58','Country code',/^[A-Z]{2}$/],
+    ['53','Currency code',/^\d{3}$/],['54','Amount',/^\d{1,13}(?:\.\d{1,2})?$/],
+  ] as const){
+    const value=record.get(tag);
+    if(value&&pattern.test(value))fields.push([label,value]);
+  }
+  const additional=readTlv(record.get('62')??'');
+  for(const [tag,label] of [['01','Bill number'],['05','Reference']] as const){
+    const value=additional?.get(tag);
+    if(value)fields.push([label,value]);
+  }
+  // Account fields are scheme-specific. Recognize explicitly present, checksum-valid
+  // Pakistani IBANs in account templates without interpreting arbitrary numeric IDs.
+  const ibans=new Set<string>();
+  for(const [tag,template] of record){
+    if(Number(tag)<26||Number(tag)>51)continue;
+    const account=readTlv(template);
+    if(!account?.has('00'))continue;
+    for(const [subtag,value] of account)if(subtag!=='00'&&isPakistaniIban(value))ibans.add(value);
+  }
+  for(const value of ibans)fields.push(['IBAN',value]);
+  return {kind:'payment',label:'Merchant payment QR',fields,paymentStatus:'Checksum matches. This does not verify the merchant, account ownership or payment validity.'};
 }

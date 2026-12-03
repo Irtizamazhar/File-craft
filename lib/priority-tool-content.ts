@@ -13,6 +13,38 @@ type ToolContent={
 };
 
 export const priorityToolContent:Partial<Record<string,ToolContent>>={
+  'split-pdf':{
+    title:'Split PDF Online - Free PDF Splitter',
+    description:'Split a PDF into individual pages online for free. Download one PDF per page in a ZIP, with up to 100 pages per file.',
+    heading:'Split PDF Files Online for Free',
+    intro:'Split a PDF when each page needs to be sent or filed separately. For example, split a four-page packet into four PDFs so each recipient gets only their own page.',
+    steps:['Choose one PDF up to 15 MB and 100 pages.','Start processing. The splitter saves each page as its own PDF in the original order.','Download the ZIP and extract it. Open the individual PDFs to check them before sharing.'],
+    outputHeading:'What the PDF splitter downloads',
+    output:'A three-page PDF produces a ZIP containing three numbered PDFs, with one source page in each.',
+    checksHeading:'Choose the right PDF page tool',
+    checks:'Use Split PDF for every page. If you want pages 2–4 together in one file, extract those pages instead. Use Delete PDF Pages to keep everything except the pages you select, or Merge PDF to combine separate documents.',
+    faqs:[
+      ['Can I split a PDF by page range?','This splitter creates one PDF per page. Use Extract PDF Pages to select a range and keep it together in one PDF.'],
+      ['How do I open the individual PDFs?','Extract the downloaded ZIP using your device’s archive tool. It contains numbered PDF files in source-page order.'],
+    ],
+    links:[{href:'/tools/extract-pdf-pages',label:'Extract a selected page range'},{href:'/tools/delete-pdf-pages',label:'Delete unwanted PDF pages'},{href:'/tools/merge-pdf',label:'Combine separate PDFs'}],
+  },
+  'webp-to-jpg':{
+    title:'WebP to JPG Converter - Convert Images Online Free',
+    description:'Convert a WebP image to JPG for free in your browser. Keep its pixel dimensions and save a JPEG with transparent areas filled white.',
+    heading:'Free Online WebP to JPG Converter',
+    intro:'Convert WebP to JPG when a form, older image editor or printing service asks for JPEG. Keep your WebP original if you still need its transparency or animation.',
+    steps:['Choose one WebP image up to 15 MB.','Start processing to convert it using the built-in JPEG quality setting.','Download the JPG and inspect fine details and any areas that were transparent.'],
+    outputHeading:'What changes when WebP becomes JPG?',
+    output:'The JPG keeps the decoded image’s width and height. Transparent areas are filled with white, and JPEG re-encoding can soften fine detail. The output may be larger than the original WebP.',
+    checksHeading:'When to choose a different format',
+    checks:'Use WebP to PNG for a still image that needs transparent areas. Keep the original animated WebP if the motion matters. A JPEG can contain only one still image.',
+    faqs:[
+      ['Can I set the JPG quality or change its dimensions here?','This converter uses a fixed JPEG quality setting and keeps the image dimensions. The input must be under 25 megapixels. Use Resize Image if you need a smaller width.'],
+      ['Can JPG preserve WebP animation?','No. The converter can export only a still image if the browser can decode the source. Use the original file if you need the animation.'],
+    ],
+    links:[{href:'/webp-to-png',label:'Convert WebP to PNG to keep transparency'},{href:'/tools/resize-image',label:'Resize the image for an upload limit'},{href:'/guides/image-formats-jpg-png-webp-explained',label:'Compare JPG, PNG and WebP'}],
+  },
   'pdf-to-word':{
     title:'PDF to Word Converter - Editable DOCX',
     description:'Convert selectable PDF text to an editable Word DOCX in your browser. Review paragraph order and formatting before using the result.',

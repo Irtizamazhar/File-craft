@@ -3,20 +3,21 @@ import ToolPage,{toolMetadata} from '@/components/everyday-tools/ToolPage';
 import WordCounter from '@/components/everyday-tools/WordCounter';
 
 const slug='word-counter';
-const description='Free online word counter. Count words, characters with and without spaces, sentences and paragraphs as you type, and see an estimated reading time.';
-export const metadata=toolMetadata(slug,'Word Counter - Count Words, Characters and Sentences',description);
+const description='Count words and characters as you type or paste. Check essay and article length, compare counts with and without spaces, and estimate reading time.';
+export const metadata=toolMetadata(slug,'Free Online Word Counter - Count Words & Characters',description);
 
 const faqs:[string,string][]=[
   ['How does the word counter count words?','A word is a run of letters or numbers. Words joined by an apostrophe, hyphen or dot count once, so “don’t”, “well-known” and “3.14” are each one word. Punctuation and emoji on their own are not words. In Chinese and Japanese text, which has no spaces between words, each character counts as one word.'],
-  ['Do spaces count as characters?','“Characters” counts everything you typed, including spaces and line breaks, which matches how most character limits work. “Characters without spaces” leaves out spaces, tabs and line breaks. Emoji and accented letters count as one character each.'],
+  ['Do spaces count as characters?','“Characters” counts everything you typed, including spaces and line breaks, which matches how most character limits work. “Characters without spaces” leaves out spaces, tabs and line breaks. On browsers with grapheme segmentation, a combined accent or emoji sequence counts as one visible character. Older browsers can count the parts separately.'],
   ['How is the reading time calculated?','The word count is divided by 238 words per minute, an average silent reading speed for adults reading English non-fiction. Technical or unfamiliar text takes longer to read, and speaking a text aloud is slower still, so treat the estimate as a guide.'],
   ['Why might the sentence count differ from what I expect?','A sentence ends at a full stop, question mark, exclamation mark or ellipsis followed by a space or the end of the text. Abbreviations such as “e.g.” or “Dr.” also end with a full stop, so they can add an extra sentence. Decimal numbers and web addresses are not split.'],
   ['How are paragraphs counted?','Each line that contains text counts as a paragraph, as in a word processor where pressing Enter starts a new paragraph. Empty lines are ignored, so separating paragraphs with a blank line does not change the count.'],
+  ['Does punctuation or blank input affect the count?','Punctuation on its own adds no words. Empty input shows zero for every count. Spaces and blank lines still contribute to the character count that includes spaces.'],
   ['Is my text saved or uploaded?','No. The counting happens in your browser tab. Your text is not sent to Editgoo or stored, and it is gone when you close or reload the page, so copy anything you want to keep.']
 ];
 
 export default function Page(){
-  return <ToolPage slug={slug} description={description} applicationCategory="UtilitiesApplication"
+  return <ToolPage slug={slug} heading="Free Online Word Counter" description={description} applicationCategory="UtilitiesApplication"
     features={['Live word count','Character count with and without spaces','Sentence and paragraph count','Estimated reading time','Copy and clear text, with undo']}
     faqs={faqs} related={['image-to-text','pdf-to-text','docx-to-txt']}
     article={<>
@@ -29,6 +30,7 @@ export default function Page(){
         <li>Edit the text until it fits your limit, then select <strong>Copy text</strong>.</li>
         <li>Select <strong>Clear text</strong> to start again. If you clear by mistake, select <strong>Undo clear</strong>.</li>
       </ol>
+      <p>For example, <q>Well-known writers edit.</q> has three words. If an essay limit excludes references, paste only the main text to check it. For a form with a character limit, use the count that includes spaces unless the form says otherwise. Use the <Link href="/text-difference-checker">Text Difference Checker</Link> if you also want to see what changed between drafts.</p>
       <h2>How Editgoo counts</h2>
       <ul>
         <li><strong>Words</strong>: runs of letters or numbers. Hyphenated words and contractions count once.</li>

@@ -17,12 +17,12 @@ export function toolMetadata(slug:string,title:string,description:string):Metada
 }
 
 type Props={
-  slug:string;description:string;applicationCategory:string;features:string[];
+  slug:string;heading?:string;description:string;applicationCategory:string;features:string[];
   faqs:[string,string][];related:string[];article:ReactNode;aside:ReactNode;children:ReactNode;
 };
 
 /** Page layout shared by the standalone tools: compact header with the H1, the tool, a guide, FAQs and related tools. */
-export default function ToolPage({slug,description,applicationCategory,features,faqs,related,article,aside,children}:Props){
+export default function ToolPage({slug,heading,description,applicationCategory,features,faqs,related,article,aside,children}:Props){
   const tool=everydayTool(slug);
   const url=siteUrl+tool.path;
   const relatedTools=related.map(r=>directoryTools.find(t=>t.slug===r)).filter((t):t is NonNullable<typeof t>=>!!t);
@@ -36,7 +36,7 @@ export default function ToolPage({slug,description,applicationCategory,features,
   ];
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-    <WorkspaceHeader title={tool.name}/>
+    <WorkspaceHeader title={heading??tool.name}/>
     <section className={styles.section}>
       <div className="container">
         {children}

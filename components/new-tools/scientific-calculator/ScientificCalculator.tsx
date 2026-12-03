@@ -1,6 +1,6 @@
 'use client';
-import {useEffect,useMemo,useRef,useState,type PointerEvent} from 'react';
-import {Trash2} from 'lucide-react';
+import {useEffect,useMemo,useRef,useState,type MouseEvent,type PointerEvent} from 'react';
+import {ChevronDown, History, Trash2} from 'lucide-react';
 import {HISTORY_LIMIT,evaluate,format,parseHistory,type AngleMode,type HistoryEntry} from '@/lib/new-tools/scientific-calculator';
 import {beginToolAnalytics} from '@/lib/analytics';
 import styles from '@/components/everyday-tools/tools.module.css';
@@ -11,24 +11,33 @@ type Key={label:string;text?:string;kind?:Kind;action?:'clear'|'back'|'equals';n
 
 const STORAGE_KEY='editgoo.scientific-calculator.v1';
 
-const SCIENTIFIC:Key[]=[
+const PRIMARY:Key[]=[
   {label:'sin',text:'sin(',name:'sine'},{label:'cos',text:'cos(',name:'cosine'},{label:'tan',text:'tan(',name:'tangent'},
-  {label:'ln',text:'ln(',name:'natural logarithm'},{label:'log',text:'log(',name:'logarithm base 10'},{label:'log₂',text:'log2(',name:'logarithm base 2'},
-  {label:'sin⁻¹',text:'asin(',name:'inverse sine'},{label:'cos⁻¹',text:'acos(',name:'inverse cosine'},{label:'tan⁻¹',text:'atan(',name:'inverse tangent'},
-  {label:'eˣ',text:'exp(',name:'e to the power of'},{label:'10ˣ',text:'10^(',name:'10 to the power of'},{label:'|x|',text:'abs(',name:'absolute value'},
-  {label:'sinh',text:'sinh(',name:'hyperbolic sine'},{label:'cosh',text:'cosh(',name:'hyperbolic cosine'},{label:'tanh',text:'tanh(',name:'hyperbolic tangent'},
-  {label:'x²',text:'^2',kind:'operator',name:'square'},{label:'xʸ',text:'^',kind:'operator',name:'power'},{label:'x!',text:'!',kind:'operator',name:'factorial'},
-  {label:'√',text:'√(',name:'square root'},{label:'∛',text:'∛(',name:'cube root'},{label:'ⁿ√x',text:'root(',name:'nth root, enter root(x, n)'},
-  {label:'1/x',text:'^(-1)',kind:'operator',name:'reciprocal'},{label:'π',text:'π',name:'pi'},{label:'e',text:'e',name:'Euler’s number e'}
+  {label:'ln',text:'ln(',name:'natural logarithm'},{label:'log',text:'log(',name:'logarithm base 10'},
+  {label:'x²',text:'^2',kind:'operator',name:'square'},{label:'xʸ',text:'^',kind:'operator',name:'power'},
+  {label:'x!',text:'!',kind:'operator',name:'factorial'},{label:'√',text:'√(',name:'square root'},
+  {label:'π',text:'π',name:'pi'},{label:'e',text:'e',name:'Euler’s number e'},
+  {label:'EXP',text:'E',kind:'operator',name:'scientific notation, times ten to the power'}
+];
+const ADVANCED:Key[]=[
+  {label:'sin⁻¹',text:'asin(',name:'inverse sine'},{label:'cos⁻¹',text:'acos(',name:'inverse cosine'},
+  {label:'tan⁻¹',text:'atan(',name:'inverse tangent'},{label:'sinh',text:'sinh(',name:'hyperbolic sine'},
+  {label:'cosh',text:'cosh(',name:'hyperbolic cosine'},{label:'tanh',text:'tanh(',name:'hyperbolic tangent'},
+  {label:'log₂',text:'log2(',name:'logarithm base 2'},{label:'eˣ',text:'exp(',name:'e to the power of'},
+  {label:'10ˣ',text:'10^(',name:'10 to the power of'},{label:'|x|',text:'abs(',name:'absolute value'},
+  {label:'∛',text:'∛(',name:'cube root'},{label:'ⁿ√x',text:'root(',name:'nth root, enter root(x, n)'},
+  {label:'1/x',text:'^(-1)',kind:'operator',name:'reciprocal'},
+  {label:',',text:',',kind:'operator',name:'comma, separates the inputs of root and log'},
+  {label:'Ans',text:'Ans',name:'previous answer'}
 ];
 const PAD:Key[]=[
   {label:'(',text:'(',name:'open bracket'},{label:')',text:')',kind:'operator',name:'close bracket'},{label:'%',text:'%',kind:'operator',name:'percent'},{label:'AC',action:'clear',name:'clear all',className:own.clear},
   {label:'7',text:'7'},{label:'8',text:'8'},{label:'9',text:'9'},{label:'÷',text:'÷',kind:'operator',name:'divide',className:own.op},
   {label:'4',text:'4'},{label:'5',text:'5'},{label:'6',text:'6'},{label:'×',text:'×',kind:'operator',name:'multiply',className:own.op},
   {label:'1',text:'1'},{label:'2',text:'2'},{label:'3',text:'3'},{label:'−',text:'−',kind:'operator',name:'minus',className:own.op},
-  {label:'0',text:'0'},{label:'.',text:'.',name:'decimal point'},{label:'⌫',action:'back',name:'backspace'},{label:'+',text:'+',kind:'operator',name:'plus',className:own.op},
-  {label:',',text:',',kind:'operator',name:'comma, separates the inputs of root and log'},{label:'Ans',text:'Ans',name:'previous answer'},{label:'=',action:'equals',name:'equals',className:own.equals}
+  {label:'0',text:'0'},{label:'.',text:'.',name:'decimal point'},{label:'⌫',action:'back',name:'backspace'},{label:'+',text:'+',kind:'operator',name:'plus',className:own.op}
 ];
+const EQUALS:Key={label:'=',action:'equals',name:'equals',className:own.equals};
 
 export default function ScientificCalculator(){
   const [expr,setExpr]=useState('');
@@ -40,6 +49,8 @@ export default function ScientificCalculator(){
   const [history,setHistory]=useState<HistoryEntry[]>([]);
   const [justEvaluated,setJustEvaluated]=useState(false);
   const [status,setStatus]=useState('');
+  const [advancedOpen,setAdvancedOpen]=useState(false);
+  const [historyOpen,setHistoryOpen]=useState(false);
   const input=useRef<HTMLInputElement>(null);
   const caret=useRef<number|null>(null);
   const focusAfter=useRef(false);
@@ -122,30 +133,31 @@ export default function ScientificCalculator(){
     setMemory(next);setStatus('Memory: '+format(next));
   }
   function press(key:Key){
-    focusAfter.current=pointer.current!=='touch';
     if(key.action==='clear')clear();
     else if(key.action==='back')backspace();
     else if(key.action==='equals')equals();
     else if(key.text)insert(key.text,key.kind);
     if(key.action&&focusAfter.current)caret.current??=input.current?.selectionStart??expr.length;
   }
-  const onPointer=(event:PointerEvent)=>{pointer.current=event.pointerType||'mouse'};
-  const keyButton=(key:Key,className:string)=><button type="button" key={key.label} className={own.key+' '+className+(key.className?' '+key.className:'')}
-    aria-label={key.name} title={key.name} onPointerDown={onPointer} onClick={()=>press(key)}>{key.label}</button>;
+  function focusAfterClick(event:MouseEvent<HTMLButtonElement>){
+    focusAfter.current=event.detail>0 && pointer.current!=='touch';
+  }
+  const onPointer=(event:PointerEvent<HTMLButtonElement>)=>{pointer.current=event.pointerType};
+  const keyButton=(key:Key,className='')=><button type="button" key={key.label} className={own.key+' '+className+(key.className?' '+key.className:'')}
+    aria-label={key.name} title={key.name} onPointerDown={onPointer} onClick={event=>{focusAfterClick(event);press(key)}}>{key.label}</button>;
 
-  return <div className={styles.splitWide}>
-    <div className={styles.panel+' '+styles.stack}>
-      <div className={own.status}>
-        <div className={styles.choices} role="radiogroup" aria-label="Angle unit">
-          {(['deg','rad'] as const).map(mode=><button type="button" key={mode} role="radio" aria-checked={angle===mode} className={styles.choice}
-            onClick={()=>{setAngle(mode);setStatus(mode==='deg'?'Angles in degrees.':'Angles in radians.')}}>{mode==='deg'?'Degrees (DEG)':'Radians (RAD)'}</button>)}
-        </div>
-        <div className={own.flags}>
-          {memory!==null&&<span className={own.flag+' '+own.flagOn} title={'Memory: '+format(memory)}>M = {format(memory)}</span>}
-        </div>
-      </div>
+  return <div className={own.workspace}>
+    <div className={own.calculator}>
+      <fieldset className={own.mode}>
+        <legend className={styles.srOnly}>Angle unit</legend>
+        {(['deg','rad'] as const).map(mode=><label key={mode}>
+          <input type="radio" name="scientific-angle" checked={angle===mode}
+            onChange={()=>{setAngle(mode);setStatus(mode==='deg'?'Angles in degrees.':'Angles in radians.')}}/>
+          <span>{mode==='deg'?'Degrees (DEG)':'Radians (RAD)'}</span>
+        </label>)}
+      </fieldset>
       <div className={own.screen}>
-        <div className={own.previous} aria-hidden={!previous}>{previous}</div>
+        {justEvaluated&&<div className={own.previous}>{previous}</div>}
         <input ref={input} className={own.expression+(justEvaluated?' '+own.answer:'')} value={expr} aria-label="Calculation" aria-invalid={!!error}
           autoComplete="off" autoCapitalize="off" spellCheck={false} placeholder="0" inputMode="none" data-testid="calc-input"
           onChange={event=>{setExpr(event.target.value.slice(0,500));setJustEvaluated(false);setError('')}}
@@ -153,39 +165,55 @@ export default function ScientificCalculator(){
             if(event.key==='Enter'||event.key==='='){event.preventDefault();equals()}
             else if(event.key==='Escape'){event.preventDefault();clear()}
           }}/>
-        <div className={own.preview} aria-hidden="true">{preview&&'= '+preview}</div>
+        {!justEvaluated&&<div className={own.preview} aria-hidden="true">{preview||(!expr?'0':'\u00a0')}</div>}
       </div>
       {error&&<p className={styles.error} role="alert" data-testid="calc-error">{error}</p>}
       <p className={styles.srOnly} role="status" aria-live="polite" data-testid="calc-status">{status}</p>
-      <div className={own.memory}>
+      {memory!==null&&<div className={own.flag}>M = {format(memory)}</div>}
+      <div className={own.primary} data-testid="calc-primary">
         {[
           {label:'MC',name:'memory clear',run:()=>{setMemory(null);setStatus('Memory cleared.')},disabled:memory===null},
           {label:'MR',name:'memory recall',run:()=>{if(memory!==null)insert(format(memory))},disabled:memory===null},
           {label:'M+',name:'add to memory',run:()=>memoryAdd(1),disabled:false},
           {label:'M−',name:'subtract from memory',run:()=>memoryAdd(-1),disabled:false}
         ].map(m=><button type="button" key={m.label} className={own.key+' '+own.small} aria-label={m.name} title={m.name} disabled={m.disabled}
-          onPointerDown={onPointer} onClick={()=>{focusAfter.current=pointer.current!=='touch';m.run()}}>{m.label}</button>)}
-        <button type="button" className={own.key+' '+own.small} aria-label="scientific notation, times ten to the power" title="×10ⁿ: type a number then E and the exponent, e.g. 3E8"
-          onPointerDown={onPointer} onClick={()=>{focusAfter.current=pointer.current!=='touch';insert('E','operator')}}>EXP</button>
+          onPointerDown={onPointer} onClick={event=>{focusAfterClick(event);m.run()}}>{m.label}</button>)}
+        {PRIMARY.map(k=>keyButton(k,own.small))}
       </div>
-      <div className={own.sci}>{SCIENTIFIC.map(k=>keyButton(k,own.small))}</div>
-      <div className={own.pad}>{PAD.map(k=>keyButton(k,/^\d$/.test(k.label)?own.digit:''))}</div>
-      <p className={styles.small}>Type with your keyboard too: <strong>Enter</strong> works out the answer, <strong>Esc</strong> clears, and <code>*</code> <code>/</code> <code>^</code> work as ×, ÷ and power. % divides by 100.</p>
-    </div>
-    <div className={styles.panel+' '+styles.stack}>
-      <div className={styles.row} style={{justifyContent:'space-between'}}>
-        <h2 className={styles.heading}>History</h2>
-        <button type="button" className={styles.linkButton} disabled={!history.length} onClick={()=>{setHistory([]);setStatus('History cleared.')}}><Trash2 size={15} aria-hidden="true"/> Clear history</button>
+      <button type="button" className={own.disclosure+' '+own.advancedToggle} aria-expanded={advancedOpen}
+        aria-controls="calculator-advanced" onClick={()=>setAdvancedOpen(open=>!open)}>
+        Advanced functions <ChevronDown size={15} aria-hidden="true"/>
+      </button>
+      <div id="calculator-advanced" className={own.advanced} data-open={advancedOpen}>
+        {ADVANCED.map(k=>keyButton(k,own.small))}
       </div>
-      {history.length?<ul className={own.history} data-testid="calc-history">
-        {history.map((entry,i)=><li className={own.entry} key={i+entry.expression}>
-          <button type="button" className={own.entryButton} title="Edit this calculation" onClick={()=>{setExpr(entry.expression);setJustEvaluated(false);setError('');caret.current=entry.expression.length;focusAfter.current=true}}>
-            <span className={own.entryExpr}>{entry.expression} =</span>
-            <span className={own.entryResult}>{entry.result}</span>
-          </button>
-          <button type="button" className={'btn btn-outline '+styles.buttonSmall} aria-label={'Insert result '+entry.result} onClick={()=>{focusAfter.current=true;insert(entry.result)}}>Use</button>
-        </li>)}
-      </ul>:<p className={styles.muted}>Your calculations appear here. Select one to edit it again, or use its result in a new calculation. History is saved in this browser only.</p>}
+      <div className={own.pad} data-testid="calc-pad">
+        {PAD.map(k=>keyButton(k,/^\d$/.test(k.label)?own.digit:''))}
+        {keyButton(EQUALS)}
+      </div>
+      <p className={styles.small+' '+own.keyboardHint}>Type with your keyboard too: <strong>Enter</strong> works out the answer, <strong>Esc</strong> clears, and <code>*</code> <code>/</code> <code>^</code> work as ×, ÷ and power. % divides by 100.</p>
     </div>
+    <section className={own.historyPanel} aria-label="Calculation history">
+      <button type="button" className={own.disclosure+' '+own.historyToggle} aria-expanded={historyOpen}
+        aria-controls="calculator-history" onClick={()=>setHistoryOpen(open=>!open)}>
+        <span><History size={17} aria-hidden="true"/> History</span>
+        <span>{historyOpen?'Hide':'View all'} <ChevronDown size={15} aria-hidden="true"/></span>
+      </button>
+      <div id="calculator-history" className={own.historyContent} data-open={historyOpen}>
+        <div className={own.historyHeader}>
+          <h2 className={styles.heading}>History</h2>
+          <button type="button" className={styles.linkButton} disabled={!history.length} onClick={()=>{setHistory([]);setStatus('History cleared.')}}><Trash2 size={15} aria-hidden="true"/> Clear history</button>
+        </div>
+        {history.length?<ul className={own.history} data-testid="calc-history">
+          {history.map((entry,i)=><li className={own.entry} key={i+entry.expression}>
+            <button type="button" className={own.entryButton} title="Edit this calculation" onClick={()=>{setExpr(entry.expression);setJustEvaluated(false);setError('');caret.current=entry.expression.length;focusAfter.current=true}}>
+              <span className={own.entryExpr}>{entry.expression} =</span>
+              <span className={own.entryResult}>{entry.result}</span>
+            </button>
+            <button type="button" className={'btn btn-outline '+styles.buttonSmall} aria-label={'Insert result '+entry.result} onClick={()=>{focusAfter.current=true;insert(entry.result)}}>Use</button>
+          </li>)}
+        </ul>:<p className={styles.muted}>Your calculations appear here. Select one to edit it again, or use its result in a new calculation. History is saved in this browser only.</p>}
+      </div>
+    </section>
   </div>;
 }

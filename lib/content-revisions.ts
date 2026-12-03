@@ -10,6 +10,7 @@ const phaseFiveToolSeo='2026-11-30T16:36:02Z';
 const phaseSevenBToolSeo='2026-12-03';
 
 export const contentRevisions:Readonly<Partial<Record<string,string>>>={
+  '/scientific-calculator':'2026-12-03',
   '/word-counter':phaseSevenBToolSeo,
   '/tools/split-pdf':phaseSevenBToolSeo,
   '/mp4-to-mp3':phaseSevenBToolSeo,

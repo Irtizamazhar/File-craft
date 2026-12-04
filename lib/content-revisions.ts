@@ -8,9 +8,14 @@ const supportEmailUpdate='2026-11-29T10:20:24Z';
 const phaseFiveToolSeo='2026-11-30T16:36:02Z';
 
 const phaseSevenBToolSeo='2026-12-03';
+const phaseEightToolSeo='2026-12-04';
 
 export const contentRevisions:Readonly<Partial<Record<string,string>>>={
-  '/scientific-calculator':'2026-12-03',
+  '/scientific-calculator':phaseEightToolSeo,
+  '/online-timer':phaseEightToolSeo,
+  '/online-stopwatch':phaseEightToolSeo,
+  '/resume-builder':phaseEightToolSeo,
+  '/webp-to-png':phaseEightToolSeo,
   '/word-counter':phaseSevenBToolSeo,
   '/tools/split-pdf':phaseSevenBToolSeo,
   '/mp4-to-mp3':phaseSevenBToolSeo,

@@ -11,6 +11,7 @@ const phaseSevenBToolSeo='2026-12-03';
 const phaseEightToolSeo='2026-12-04';
 
 export const contentRevisions:Readonly<Partial<Record<string,string>>>={
+  '/gif-maker':'2026-12-04',
   '/scientific-calculator':phaseEightToolSeo,
   '/online-timer':phaseEightToolSeo,
   '/online-stopwatch':phaseEightToolSeo,

@@ -3,7 +3,7 @@ import {useEffect,useMemo,useState} from 'react';
 import Link from 'next/link';
 import {ArrowRight,CircleCheck,FileText,Flame,Lock,Settings,Wrench,Zap} from 'lucide-react';
 import {request} from '@/lib/api';
-import {firstName,isPaid,useSession} from '@/lib/session-client';
+import {firstName,isPaid,useSession,type SessionUser} from '@/lib/session-client';
 import {activityLabel,relativeTime,toolBadge,toolName} from '@/lib/tool-meta';
 import Avatar from '@/components/header/Avatar';
 import SavedTools from '@/components/SavedTools';
@@ -30,12 +30,14 @@ function streakOf(days:string[]){
 
 export default function Dashboard(){
   const session=useSession();
-  const user=session.status==='user'?session.user:null;
+  if(session.status==='user')return <SignedInDashboard key={session.user.id} user={session.user}/>;
+  return <div className="dash-page"><div className="dash-wrap" aria-busy="true"><div className="dash-skeleton dash-skeleton-hero"/><div className="dash-skeleton-row">{[0,1,2,3].map(i=><div key={i} className="dash-skeleton"/>)}</div><span className="acct-sr">Loading your workspace…</span></div></div>;
+}
+
+function SignedInDashboard({user}:{user:SessionUser}){
   const [jobs,setJobs]=useState<Activity[]|null>(null),[stats,setStats]=useState<Stats|null>(null),[error,setError]=useState(''),[all,setAll]=useState(false);
   useEffect(()=>{request<{jobs:Activity[];stats?:Stats}>('/activity').then(r=>{setJobs(r.jobs);setStats(r.stats??null)}).catch(e=>{setJobs([]);setError((e as Error).message)})},[]);
   const today=useMemo(()=>{if(!jobs)return 0;const start=new Date();start.setHours(0,0,0,0);return jobs.filter(j=>new Date(j.createdAt)>=start).length},[jobs]);
-
-  if(!user)return <div className="dash-page"><div className="dash-wrap" aria-busy="true"><div className="dash-skeleton dash-skeleton-hero"/><div className="dash-skeleton-row">{[0,1,2,3].map(i=><div key={i} className="dash-skeleton"/>)}</div><span className="acct-sr">Loading your workspace…</span></div></div>;
 
   const paid=isPaid(user),plan=user.planName||'Free';
   const statCards:[string,string|number,string,typeof FileText][]=[
@@ -111,6 +113,6 @@ export default function Dashboard(){
       </div>
     </div>
 
-    <AccountSettings name={user.name}/>
+    <AccountSettings user={user}/>
   </div></div>;
 }

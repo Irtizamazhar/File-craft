@@ -42,3 +42,10 @@ body{background:#fff;font-family:Inter,'Segoe UI',Arial,sans-serif;color:var(--i
   .privacy-policy article { overflow-wrap: anywhere; }
   .privacy-policy .inline-link { display: inline; white-space: normal; }
 }
+
+/* Public pricing cards share the same layout on the homepage and pricing page. */
+.pricing-grid.reference-pricing{grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px;margin-top:24px}
+.reference-pricing .pricing-card{min-height:0}
+.reference-pricing .plan-title :is(h2,h3){font-size:clamp(28px,4vw,36px);line-height:1.1;margin:0}
+.reference-pricing .pricing-card .btn{margin-top:auto}
+@media(max-width:700px){.pricing-grid.reference-pricing{grid-template-columns:minmax(0,1fr);max-width:520px}}

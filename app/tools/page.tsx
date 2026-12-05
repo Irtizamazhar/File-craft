@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import AllToolsDirectory from '@/components/AllToolsDirectory';
 import JsonLd from '@/components/JsonLd';
-import {directoryCategories,directoryGroups,directoryTools} from '@/lib/directory';
+import {directoryCategories,directoryGroups,orderedDirectoryTools} from '@/lib/directory';
 import {itemList,pageMetadata} from '@/lib/seo';
 
 export const metadata:Metadata=pageMetadata({
@@ -15,7 +15,7 @@ export default async function Tools({searchParams}:{searchParams:Promise<{catego
   const category=directoryCategories.find(value=>value===query.category)??'All Tools';
   const group=directoryGroups.find(value=>value===query.group)??'All tools';
   return <>
-    {category==='All Tools'&&group==='All tools'&&<JsonLd data={itemList('All Editgoo tools',directoryTools)}/>}
+    {category==='All Tools'&&group==='All tools'&&<JsonLd data={itemList('All Editgoo tools',orderedDirectoryTools)}/>}
     <AllToolsDirectory key={category+' '+group} initialCategory={category} initialGroup={group}/>
   </>;
 }

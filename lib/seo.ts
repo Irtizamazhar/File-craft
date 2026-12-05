@@ -10,7 +10,7 @@ export function itemList(name:string,entries:readonly {name:string;path:string}[
     '@context':'https://schema.org','@type':'ItemList',name,
     itemListOrder:'https://schema.org/ItemListUnordered',
     numberOfItems:entries.length,
-    itemListElement:entries.map(({name,path})=>({'@type':'ListItem',name,url:siteUrl+path})),
+    itemListElement:entries.map(({name,path},index)=>({'@type':'ListItem',position:index+1,name,url:siteUrl+path})),
   };
 }
 

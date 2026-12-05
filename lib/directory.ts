@@ -15,5 +15,7 @@ export const directoryCategories=['All Tools','PDF','Convert','Images','Office',
 export type DirectoryCategory=typeof directoryCategories[number];
 export function inDirectoryCategory(t:DirectoryTool,c:string){if(c==='All Tools')return true;if(t.kind==='utility')return c===UTILITY_CATEGORY;if(c===UTILITY_CATEGORY)return false;if(c==='PDF')return t.accept.includes('.pdf')||t.slug.endsWith('-to-pdf');if(c==='Convert')return /-to-|^csv-to|^txt-to|^html-to/.test(t.slug);if(c==='Images')return t.category==='Image'||['remove-background','file-compressor'].includes(t.slug);if(c==='Office')return ['Word','Excel','PowerPoint'].includes(t.category)||/docx|xlsx|pptx|word|excel|powerpoint/.test(t.slug)||/\.(docx|xlsx|pptx)/.test(t.accept);if(c==='Security')return ['pdf-metadata','strip-image-metadata'].includes(t.slug);return matchesCategory(t,c)}
 export const popularSlugs=['merge-pdf','split-pdf','compress-pdf','pdf-to-word','docx-to-pdf','jpg-to-pdf','pdf-to-jpg','file-compressor'];
+const popularOrder=new Map(popularSlugs.map((slug,index)=>[slug,index]));
+export const orderedDirectoryTools=[...directoryTools].sort((a,b)=>(popularOrder.get(a.slug)??Infinity)-(popularOrder.get(b.slug)??Infinity));
 export const directoryGroups=['All tools','Popular tools','Organize PDF','Optimize PDF','Convert to PDF','Convert from PDF','Images','Office','Security'] as const;
 export type DirectoryGroup=typeof directoryGroups[number];

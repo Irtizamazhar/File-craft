@@ -8,7 +8,7 @@ import {
   FileVideo, Music, AudioLines, Film, Images, ZoomIn, Sparkles, Mic, Signature, ReceiptText
 } from 'lucide-react';
 import {
-  directoryTools,directoryCategories,directoryGroups,inDirectoryCategory,popularSlugs,
+  directoryTools,orderedDirectoryTools,directoryCategories,directoryGroups,inDirectoryCategory,popularSlugs,
   type DirectoryCategory,type DirectoryGroup,type DirectoryTool
 } from '@/lib/directory';
 import {newToolIcons} from './new-tools/icons';
@@ -24,8 +24,6 @@ const sheetGroups=directoryGroups.slice(1,6);
 const categoryCounts=Object.fromEntries(directoryCategories.map(category=>[
   category,directoryTools.filter(tool=>inDirectoryCategory(tool,category)).length
 ]));
-const popularOrder=new Map(popularSlugs.map((slug,index)=>[slug,index]));
-const orderedTools=[...directoryTools].sort((a,b)=>(popularOrder.get(a.slug)??Infinity)-(popularOrder.get(b.slug)??Infinity));
 
 const everydayIcons:Record<string,typeof FileText>={'password-generator':KeyRound,'word-counter':Type,'qr-code-generator':QrCode,'percentage-calculator':Percent,'bmi-calculator':Scale,'age-calculator':CalendarDays,'image-to-text':ScanText,'crop-image':Crop,'heic-to-jpg':Image,'webp-to-png':Image,'video-compressor':FileVideo,'mp4-to-mp3':Music,'audio-cutter':AudioLines,'video-to-gif':Film,'gif-maker':Images,'ai-image-upscaler':ZoomIn,'ai-photo-enhancer':Sparkles,'audio-to-text':Mic,'sign-pdf':Signature,'invoice-generator':ReceiptText};
 
@@ -51,8 +49,8 @@ export default function AllToolsDirectory({initialCategory,initialGroup}:{initia
   const hasFilters=category!=='All Tools'||group!=='All tools';
   const filtered=useMemo(()=>{
     const words=query.split(/\s+/);
-    return orderedTools.filter(tool=>{
-      const matchesGroup=group==='All tools'||(group==='Popular tools'?popularOrder.has(tool.slug):inDirectoryCategory(tool,group));
+    return orderedDirectoryTools.filter(tool=>{
+      const matchesGroup=group==='All tools'||(group==='Popular tools'?popularSlugs.includes(tool.slug):inDirectoryCategory(tool,group));
       const content=[tool.name,tool.description,tool.keywords].join(' ').toLowerCase();
       return matchesGroup&&inDirectoryCategory(tool,category)&&words.every(word=>content.includes(word));
     });

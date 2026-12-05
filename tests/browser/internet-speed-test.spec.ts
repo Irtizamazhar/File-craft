@@ -121,7 +121,8 @@ test('consent, discovery, both phases, real worker results and sharing',async({p
   });
   await page.goto(route);
   await expect(page.getByRole('button',{name:'Start Test'})).toBeEnabled();
-  await expect(page.locator('#speed-privacy')).toContainText('collect and publish test data, including your public IP');
+  await expect(page.locator('#speed-privacy')).toContainText('Cloudflare and M-Lab receive test data, including your public IP');
+  await expect(page.locator('#speed-privacy')).toContainText('M-Lab publishes any test it runs.');
   await expect(page.getByRole('link',{name:'Privacy details'})).toHaveAttribute('href','/privacy#internet-speed-test');
   await expect(page.getByRole('checkbox')).toHaveCount(0);
   for(const metric of ['download','upload','ping','jitter'])await expect(page.getByTestId('speed-'+metric)).toHaveText('—');
@@ -250,7 +251,7 @@ test('uses the native share action when available',async({page})=>{
   await page.goto(route);
   await consent(page);
   await page.getByRole('button',{name:'Share Result'}).click();
-  await expect(page.locator('html')).toHaveAttribute('data-shared',/Ping \(M-Lab TCP minimum RTT\): 12\.0 ms/);
+  await expect(page.locator('html')).toHaveAttribute('data-shared',/\bPing: 12\.0 ms\b/);
 });
 
 test('responsive widths, keyboard consent, accessibility and Utilities search',async({page})=>{

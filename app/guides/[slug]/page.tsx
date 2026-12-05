@@ -6,12 +6,13 @@ import {getTool} from '@/lib/tools';
 import {directoryTools} from '@/lib/directory';
 import {siteUrl} from '@/lib/site';
 import {breadcrumbs,editgooOrganizationId,pageMetadata} from '@/lib/seo';
+import {guideDescriptions} from '@/lib/seo-descriptions';
 import JsonLd from '@/components/JsonLd';
 // Unknown slugs render on demand and resolve to the 404 page (dynamicParams=false threw NoFallbackError).
 export const dynamicParams=true;
 export function generateStaticParams(){return guides.map(g=>({slug:g.slug}))}
 export async function generateMetadata({params:pendingParams}:{params:Promise<{slug:string}>}):Promise<Metadata> {const params=await pendingParams;
- const guide=getGuide(params.slug);if(!guide)notFound();return pageMetadata({title:guide.title,description:guide.description,path:`/guides/${guide.slug}`,type:'article'});
+ const guide=getGuide(params.slug);if(!guide)notFound();return pageMetadata({title:guide.title,description:guideDescriptions[guide.slug]??guide.description,path:`/guides/${guide.slug}`,type:'article'});
 }
 export default async function GuidePage({params:pendingParams}:{params:Promise<{slug:string}>}){const params=await pendingParams;
  const guide=getGuide(params.slug);if(!guide)notFound();

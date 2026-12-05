@@ -5,6 +5,8 @@ async function signUp(page:Page,name:string){
   const email='editgoo-account-ui-'+Date.now()+'-'+Math.random().toString(16).slice(2)+'@example.invalid';
   const password='Editgoo-test-'+Math.random().toString(36).slice(2);
   await page.goto('/register');
+  const cookieChoices=page.getByRole('region',{name:'Your cookie choices'});
+  if(await cookieChoices.isVisible())await cookieChoices.getByRole('button',{name:'Reject',exact:true}).click();
   await page.getByLabel('Full name',{exact:true}).fill(name);
   await page.getByLabel('Email address',{exact:true}).fill(email);
   await page.getByLabel('Password',{exact:true}).fill(password);

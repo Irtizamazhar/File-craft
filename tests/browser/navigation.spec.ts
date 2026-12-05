@@ -2,6 +2,43 @@
 
 const labels=['All tools','PDF tools','Convert'];
 
+test('workspace links appear only after the session identifies a user',async({page,isMobile})=>{
+  test.skip(isMobile,'Checks all requested widths with one browser context');
+  let resolveSession!:()=>void;
+  const pendingSession=new Promise<void>(resolve=>{resolveSession=resolve});
+  let requests=0;
+  await page.route('**/api/auth/me',async route=>{
+    requests++;
+    await pendingSession;
+    await route.fulfill({json:{user:{id:'fixture',name:'Test User',email:'test@example.test',role:'user'}}});
+  });
+  const nav=page.getByRole('navigation',{name:'Workspace navigation'});
+  await page.setViewportSize({width:320,height:900});
+  try{
+    await page.goto('/tools');
+    await expect(nav.getByRole('link',{name:'Log in'})).toHaveAttribute('href','/login');
+    await expect(nav.locator('a[href^="/dashboard"]')).toHaveCount(0);
+    for(const width of [320,390,768,1440]){
+      await page.setViewportSize({width,height:900});
+      if(width===1440)await expect(nav).toBeHidden();
+      else{
+        await expect(nav).toBeVisible();
+        const bounds=(await nav.boundingBox())!;
+        expect(bounds.x).toBeGreaterThanOrEqual(0);
+        expect(bounds.x+bounds.width).toBeLessThanOrEqual(width);
+      }
+    }
+  }finally{resolveSession();}
+  await page.setViewportSize({width:390,height:900});
+  await expect(nav.getByRole('link',{name:'Recent'})).toHaveAttribute('href','/dashboard#recent-activity');
+  await expect(nav.getByRole('link',{name:'Account'})).toHaveAttribute('href','/dashboard');
+  await expect(nav.getByRole('link',{name:'Log in'})).toHaveCount(0);
+  expect(requests).toBe(1);
+  const dashboard=await page.request.get('/dashboard',{maxRedirects:0});
+  expect(dashboard.status()).toBe(307);
+  expect(dashboard.headers().location).toBe('/login');
+});
+
 test('desktop mouse switches disclosures, crosses into the panel and follows a link',async({page,isMobile})=>{
   test.skip(isMobile,'Mouse behavior requires a desktop mouse profile');
   await page.setViewportSize({width:1440,height:900});

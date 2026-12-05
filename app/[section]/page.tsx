@@ -11,6 +11,7 @@ import {officialContactEmail} from '@/lib/site';
 import {matchesCategory,tools} from '@/lib/tools';
 import {catalogSections,contentPages,sectionIds,isSection} from '@/lib/site-pages';
 import {itemList,pageMetadata} from '@/lib/seo';
+import {sectionDescriptions} from '@/lib/seo-descriptions';
 
 // Unknown sections render on demand and resolve to the 404 page through notFound().
 // (dynamicParams=false made unknown paths throw NoFallbackError during ISR revalidation.)
@@ -36,7 +37,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const canonical='/'+section;
   const catalog=catalogSections[section],page=contentPages[section],component=componentMeta[section];
   const title=catalog?.metaTitle||page?.metaTitle||component.title;
-  const description=catalog?.subtitle||page?.description||component.description;
+  const description=sectionDescriptions[section]??(catalog?.subtitle||page?.description||component.description);
   return pageMetadata({title,description,path:canonical});
 }
 

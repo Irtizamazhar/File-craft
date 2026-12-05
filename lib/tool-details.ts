@@ -1,4 +1,4 @@
-export const toolDetails:Record<string,{output:string;engine:string;purpose:string;limitation:string}>={
+export const toolDetails:Record<string,{output:string;engine:string;purpose:string;limitation:string;relatedLink?:{href:string;label:string}}>={
   "merge-pdf": {
     "output": "PDF",
     "engine": "pdf-lib",
@@ -63,7 +63,8 @@ export const toolDetails:Record<string,{output:string;engine:string;purpose:stri
     "output": "TXT",
     "engine": "PDF.js",
     "purpose": "Selectable text is read from each page and arranged into text lines.",
-    "limitation": "Scans need OCR, which this tool does not implement."
+    "limitation": "Scans need OCR, which this tool does not implement.",
+    "relatedLink": {"href":"/image-to-text","label":"Recognize text from a scan saved as an image"}
   },
   "text-to-pdf": {
     "output": "PDF",
@@ -105,7 +106,8 @@ export const toolDetails:Record<string,{output:string;engine:string;purpose:stri
     "output": "XLSX",
     "engine": "PDF.js + ExcelJS",
     "purpose": "Extracted text lines become worksheet rows using simple spacing heuristics.",
-    "limitation": "Original tables, formulas and cell coordinates are not recovered."
+    "limitation": "Original tables, formulas and cell coordinates are not recovered.",
+    "relatedLink": {"href":"/image-to-excel","label":"Extract a table from a screenshot or photo"}
   },
   "pdf-to-powerpoint": {
     "output": "PPTX",

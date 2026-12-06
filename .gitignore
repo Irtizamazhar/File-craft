@@ -42,3 +42,10 @@ public/models/whisper-base/
 
 # MI-GAN inpainting model for the AI Object Remover, downloaded and checksummed by scripts/setup-inpaint-model.mjs.
 public/models/migan_pipeline_v2.onnx
+
+# Local editor settings.
+.vscode/
+
+# Tests stay on this machine and are not pushed (owner's choice). Test files committed
+# before stay tracked; this only keeps new ones out of git.
+tests/

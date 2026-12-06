@@ -66,6 +66,16 @@
 .entry-feedback { display: flex; gap: 10px; align-items: flex-start; padding: 11px; border: 1px solid #f0c5cf; border-radius: 10px; background: #fff1f4; color: #9f2541; }
 .entry-feedback svg { flex-shrink: 0; margin-top: 2px; }
 .entry-switch { margin: 17px 0 0; color: var(--entry-muted); font-size: .92rem; }
+/* "Continue with Google" below the email form */
+.entry-google { display: grid; gap: 14px; margin-top: 18px; }
+.entry-google-button { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 49px; padding: 0 16px; border: 1px solid #d6d9e0; border-radius: 10px; background: #fff; color: #1f1f1f; font-weight: 650; font-size: 1rem; text-decoration: none; transition: background .15s, border-color .15s; }
+.entry-google-button:hover { background: #f7f8fa; border-color: #c4c8d1; }
+.entry-google-button:focus-visible { outline: 3px solid #7346ad; outline-offset: 2px; }
+.entry-google-button[aria-disabled] { opacity: .6; cursor: progress; }
+.entry-google-note { margin: 0; color: var(--entry-muted); font-size: .85rem; line-height: 1.45; text-align: center; }
+.entry-google-note a { color: var(--entry-link); text-decoration: underline; text-underline-offset: 2px; }
+.entry-divider { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--entry-muted); font-size: .875rem; }
+.entry-divider::before, .entry-divider::after { content: ''; flex: 1; height: 1px; background: #e4e1ea; }
 .entry-recovery>p { margin: 0; color: var(--entry-muted); line-height: 1.55; }
 .entry-back { justify-self: center; min-height: 44px; display: inline-flex; align-items: center; }
 .account-entry-aside {

@@ -112,7 +112,7 @@ export default function Header(){
   }}>
     <div className="container header-inner">
       <Brand/>
-      {!user&&menuButton}
+      {session.status==='guest'&&menuButton}
       <nav id="main-navigation" className={'site-nav '+(open?'open':'')} aria-label="Main navigation">
         {menus.map(item=>{
           const id=panelId(item.label);
@@ -154,8 +154,11 @@ export default function Header(){
         <Link className={pathname==='/pricing'?'current':''} href="/pricing">Pricing</Link>
         {session.status==='guest'&&<div className="mobile-auth"><Link href="/login">Log in</Link><Link href="/register" className="btn btn-primary">Get started</Link></div>}
       </nav>
-      {/* While the session is read, a small placeholder instead of a flash of "Log in / Get started". */}
-      {session.status==='loading'&&<div className="acct-skeleton" aria-hidden="true"><span/><span/></div>}
+      {/* While the session is read, a placeholder the same size as the buttons that replace it (app/account-ui.css),
+          so the nav does not move. The menu button stays usable on phones meanwhile. */}
+      {session.status==='loading'&&<div className="acct-skeleton">
+        <span className="acct-sk-a" aria-hidden="true"/><span className="acct-sk-bell" aria-hidden="true"/>{menuButton}<span className="acct-sk-b" aria-hidden="true"/>
+      </div>}
       {session.status==='guest'&&<div className="nav-actions"><Link href="/login" className="nav-login">Log in</Link><Link href="/register" className="btn btn-primary btn-nav">Get started</Link></div>}
       {user&&<div className="acct-actions">
         {!isPaid(user)&&<Link href="/pricing" className="acct-upgrade"><Zap size={15} aria-hidden="true"/><span className="acct-upgrade-label">Upgrade</span></Link>}

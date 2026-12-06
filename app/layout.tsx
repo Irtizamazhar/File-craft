@@ -46,7 +46,9 @@ export const metadata: Metadata = {
   ...(googleVerification ? { verification: {google:googleVerification} } : {})
 };
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="en"><head>
+  return <html lang="en" suppressHydrationWarning><head>
+    {/* Before first paint: shape the header's loading placeholder like the last session (see lib/session-client.ts), so the nav does not move. */}
+    <script dangerouslySetInnerHTML={{__html:"try{var s=localStorage.getItem('editgoo:session');if(s)document.documentElement.dataset.session=s}catch(e){}"}}/>
     <JsonLd data={organization}/>
 
     <JsonLd data={{

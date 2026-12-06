@@ -6,9 +6,20 @@
 .acct-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* ---------- header: placeholder while the session is read ---------- */
-.acct-skeleton{display:flex;align-items:center;gap:12px;margin-left:auto}
-.acct-skeleton span{display:block;width:84px;height:38px;border-radius:10px;background:linear-gradient(90deg,#f2eff4 0%,#faf8fb 50%,#f2eff4 100%);background-size:200% 100%;animation:acct-shimmer 1.2s ease-in-out infinite}
-.acct-skeleton span+span{width:124px;border-radius:999px}
+/* Same size as the buttons that replace it, so the nav stays put. Default: "Log in" + "Get started".
+   html[data-session] (set before paint from the last visit, app/layout.tsx): Upgrade + bell + profile button; "paid" has no Upgrade. */
+.acct-skeleton{display:flex;align-items:center;gap:27px;flex-shrink:0}
+.acct-skeleton>span{display:block;border-radius:10px;background:linear-gradient(90deg,#f2eff4 0%,#faf8fb 50%,#f2eff4 100%);background-size:200% 100%;animation:acct-shimmer 1.2s ease-in-out infinite}
+.acct-skeleton>.acct-sk-a{width:44px;height:20px;border-radius:6px}
+.acct-skeleton>.acct-sk-bell{display:none}
+.acct-skeleton>.acct-sk-b{width:127px;height:48px;border-radius:12px}
+html[data-session] .acct-skeleton{gap:10px}
+html[data-session] .acct-skeleton>.acct-sk-a{width:110px;height:40px;border-radius:11px}
+html[data-session] .acct-skeleton>.acct-sk-bell{display:block;width:42px;height:42px;border-radius:12px}
+html[data-session] .acct-skeleton>.acct-sk-b{width:141px;height:48px;border-radius:999px}
+html[data-session=paid] .acct-skeleton>.acct-sk-a{display:none}
+@media (max-width:1150px){.acct-skeleton{gap:16px}}
+@media (max-width:1050px){html[data-session] .acct-skeleton>.acct-sk-b{width:74px}}
 @keyframes acct-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
 
 /* ---------- header: signed-in layout ---------- */
@@ -76,14 +87,18 @@
   .acct-upgrade{display:none}
   .acct-trigger{padding-right:8px;gap:6px}
   .acct-trigger-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-  .acct-skeleton span:first-child{display:none}
-  .acct-skeleton span+span{width:42px;height:42px;border-radius:50%}
-  .acct-actions .mobile-menu{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:1px solid #ececf2;border-radius:12px;background:#fff;color:#141526}
+  .acct-skeleton{margin-left:auto}
+  .acct-skeleton>span{display:none}
+  html[data-session] .acct-skeleton{gap:10px}
+  html[data-session] .acct-skeleton>.acct-sk-a{display:none}
+  html[data-session] .acct-skeleton>.acct-sk-b{display:block;width:74px;height:48px}
+  .acct-actions .mobile-menu,html[data-session] .acct-skeleton .mobile-menu{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:1px solid #ececf2;border-radius:12px;background:#fff;color:#141526}
 }
 /* Phones: bell, menu and avatar only; the profile menu becomes a full-width sheet under the header. */
 @media (max-width:760px){
-  .acct-actions{gap:8px}
-  .acct-icon-button{width:44px;height:44px}
+  .acct-actions,html[data-session] .acct-skeleton{gap:8px}
+  .acct-icon-button,html[data-session] .acct-skeleton>.acct-sk-bell{width:44px;height:44px}
+  html[data-session] .acct-skeleton>.acct-sk-b{width:50px;height:50px;border-radius:50%}
   .acct-trigger{height:auto;padding:3px;gap:0;border-width:2px}
   .acct-trigger .acct-avatar{width:40px;height:40px}
   .acct-chevron{display:none}

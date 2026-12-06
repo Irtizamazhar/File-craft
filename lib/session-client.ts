@@ -6,6 +6,7 @@ import {useSyncExternalStore} from 'react';
 export type SessionUser={id:string;name:string;email:string;role:string;plan:string;planName:string;memberSince:string|null;hasAccountPlan:boolean};
 export type Session={status:'loading'}|{status:'guest'}|{status:'user';user:SessionUser};
 export const SESSION_EVENT='editgoo:session';
+const SESSION_HINT='editgoo:session';
 
 const loading:Session={status:'loading'};
 const guest:Session={status:'guest'};
@@ -23,8 +24,17 @@ async function load():Promise<Session>{
   return {status:'user',user:{...data.user,...account,hasAccountPlan:!!data.account?.plan}};
 }
 
+/** Remembers the signed-in shape for the header placeholder (read by the inline script in app/layout.tsx). */
+function remember(session:Session){
+  try{
+    if(session.status==='user')localStorage.setItem(SESSION_HINT,isPaid(session.user)?'paid':'user');
+    else if(session.status==='guest')localStorage.removeItem(SESSION_HINT);
+  }catch{/* storage blocked: the placeholder keeps the signed-out shape */}
+}
+
 function publish(session:Session){
   last=session;
+  remember(session);
   listeners.forEach(notify=>notify());
 }
 

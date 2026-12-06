@@ -3,8 +3,10 @@
  * The same layout feeds the live SVG preview and the PDF (pdf-lib standard fonts, real selectable text), so the
  * preview shows exactly where lines wrap and pages break. No imports: pdf-lib is passed in by the caller.
  */
-export type TemplateId='classic'|'modern'|'compact';
-export type FontId='sans'|'serif';
+export type TemplateId='classic'|'modern'|'compact'|'executive'|'minimal'|'sidebar'|'bold';
+/** 'sans', 'serif' and 'mono' are the standard PDF fonts (Helvetica, Times, Courier); the others are TTF files. */
+export type FontId='sans'|'serif'|'mono'|'carlito'|'fira-sans'|'inter'|'lato'|'liberation-sans'|'montserrat'|'nunito'|'open-sans'|'poppins'|'pt-sans'|'raleway'|'roboto'|'source-sans-3'|'work-sans'
+  |'caladea'|'crimson-text'|'eb-garamond'|'gelasio'|'libre-baskerville'|'lora'|'merriweather'|'playfair-display'|'pt-serif'|'source-serif-4';
 export type PaperId='a4'|'letter';
 export type SectionKind='summary'|'experience'|'education'|'skills'|'projects'|'certifications'|'languages'|'custom';
 export type ResumeItem={id:string;title:string;subtitle:string;location:string;start:string;end:string;current:boolean;details:string};
@@ -15,10 +17,72 @@ export type Resume={version:1;template:TemplateId;accent:string;font:FontId;pape
 export const TEMPLATES:{id:TemplateId;name:string;description:string}[]=[
   {id:'classic',name:'Classic',description:'Single column, centred header. The safest choice for applicant tracking systems.'},
   {id:'modern',name:'Modern',description:'Single column with a coloured header band.'},
-  {id:'compact',name:'Compact',description:'Two columns: contact, skills and languages in a side column.'}
+  {id:'compact',name:'Compact',description:'Two columns: contact, skills and languages in a side column.'},
+  {id:'executive',name:'Executive',description:'Name on the left, contact on the right, shaded section headings.'},
+  {id:'minimal',name:'Minimal',description:'Large name, plenty of white space, coloured headings without lines.'},
+  {id:'sidebar',name:'Right sidebar',description:'Two columns with contact, skills and languages on the right.'},
+  {id:'bold',name:'Bold sidebar',description:'Full-height coloured side column with contact and skills in white.'}
 ];
-export const ACCENTS=['#1f3a5f','#d52e43','#0f766e','#7c3aed','#b45309','#111827'];
+/** The colours of the designs. All are dark enough for white text on the Modern band and the Bold sidebar. */
+export const PALETTE:{name:string;hex:string}[]=[
+  {name:'Navy',hex:'#1f3a5f'},{name:'Crimson',hex:'#c0263b'},{name:'Teal',hex:'#0f766e'},{name:'Violet',hex:'#6d28d9'},
+  {name:'Bronze',hex:'#92400e'},{name:'Charcoal',hex:'#111827'},{name:'Emerald',hex:'#047857'},{name:'Royal blue',hex:'#1d4ed8'},
+  {name:'Plum',hex:'#86198f'},{name:'Slate',hex:'#334155'},{name:'Forest',hex:'#166534'},{name:'Rose',hex:'#be123c'},
+  {name:'Indigo',hex:'#3730a3'},{name:'Ocean',hex:'#0e7490'},{name:'Burgundy',hex:'#7f1d1d'},{name:'Olive',hex:'#4d5b23'}
+];
+export const ACCENTS=PALETTE.map(c=>c.hex);
+const DESIGN_FONT:Record<TemplateId,FontId>={classic:'serif',modern:'sans',compact:'sans',executive:'serif',minimal:'sans',sidebar:'sans',bold:'sans'};
+export type Design={id:string;name:string;template:TemplateId;accent:string;font:FontId};
+/** Every layout in every colour: 7 × 16 = 112 designs. */
+export const DESIGNS:Design[]=TEMPLATES.flatMap(t=>PALETTE.map(c=>({id:t.id+'-'+c.name.toLowerCase().replace(/\s+/g,'-'),name:t.name+' · '+c.name,template:t.id,accent:c.hex,font:DESIGN_FONT[t.id]})));
 export const PAPERS:Record<PaperId,{name:string;width:number;height:number}>={a4:{name:'A4',width:595.28,height:841.89},letter:{name:'US Letter',width:612,height:792}};
+
+export type FontGroup='Sans-serif'|'Serif'|'Monospace';
+export type FontInfo={id:FontId;name:string;group:FontGroup;
+  /** Regular, bold and italic TTF files served by this site (SIL Open Font Licence or Apache 2.0, see
+   *  public/licenses). None for the standard PDF fonts. */
+  files?:{regular:string;bold:string;italic:string}};
+const ttf=(base:string,dir='/fonts/resume/')=>({regular:`${dir}${base}-Regular.ttf`,bold:`${dir}${base}-Bold.ttf`,italic:`${dir}${base}-Italic.ttf`});
+/** Every font the resume can use, in the order of the font menu. */
+export const FONTS:FontInfo[]=[
+  {id:'carlito',name:'Carlito (like Calibri)',group:'Sans-serif',files:ttf('Carlito')},
+  {id:'fira-sans',name:'Fira Sans',group:'Sans-serif',files:ttf('FiraSans')},
+  {id:'sans',name:'Helvetica',group:'Sans-serif'},
+  {id:'inter',name:'Inter',group:'Sans-serif',files:ttf('Inter')},
+  {id:'lato',name:'Lato',group:'Sans-serif',files:ttf('Lato')},
+  {id:'liberation-sans',name:'Liberation Sans (like Arial)',group:'Sans-serif',files:ttf('LiberationSans','/fonts/')},
+  {id:'montserrat',name:'Montserrat',group:'Sans-serif',files:ttf('Montserrat')},
+  {id:'nunito',name:'Nunito',group:'Sans-serif',files:ttf('Nunito')},
+  {id:'open-sans',name:'Open Sans',group:'Sans-serif',files:ttf('OpenSans')},
+  {id:'poppins',name:'Poppins',group:'Sans-serif',files:ttf('Poppins')},
+  {id:'pt-sans',name:'PT Sans',group:'Sans-serif',files:ttf('PTSans')},
+  {id:'raleway',name:'Raleway',group:'Sans-serif',files:ttf('Raleway')},
+  {id:'roboto',name:'Roboto',group:'Sans-serif',files:ttf('Roboto')},
+  {id:'source-sans-3',name:'Source Sans 3',group:'Sans-serif',files:ttf('SourceSans3')},
+  {id:'work-sans',name:'Work Sans',group:'Sans-serif',files:ttf('WorkSans')},
+  {id:'caladea',name:'Caladea (like Cambria)',group:'Serif',files:ttf('Caladea')},
+  {id:'crimson-text',name:'Crimson Text',group:'Serif',files:ttf('CrimsonText')},
+  {id:'eb-garamond',name:'EB Garamond',group:'Serif',files:ttf('EBGaramond')},
+  {id:'gelasio',name:'Gelasio (like Georgia)',group:'Serif',files:ttf('Gelasio')},
+  {id:'libre-baskerville',name:'Libre Baskerville',group:'Serif',files:ttf('LibreBaskerville')},
+  {id:'lora',name:'Lora',group:'Serif',files:ttf('Lora')},
+  {id:'merriweather',name:'Merriweather',group:'Serif',files:ttf('Merriweather')},
+  {id:'playfair-display',name:'Playfair Display',group:'Serif',files:ttf('PlayfairDisplay')},
+  {id:'pt-serif',name:'PT Serif',group:'Serif',files:ttf('PTSerif')},
+  {id:'source-serif-4',name:'Source Serif 4',group:'Serif',files:ttf('SourceSerif4')},
+  {id:'serif',name:'Times',group:'Serif'},
+  {id:'mono',name:'Courier',group:'Monospace'}
+];
+export const fontInfo=(id:FontId)=>FONTS.find(f=>f.id===id)??FONTS.find(f=>f.id==='sans')!;
+/** CSS font-family for the preview: system look-alikes of the standard fonts, or the font loaded from its files
+ *  under its own name (so a different installed copy of the same font is never used). */
+export function fontFamilyCss(id:FontId){
+  if(id==='sans')return 'Helvetica, Arial, sans-serif';
+  if(id==='serif')return "'Times New Roman', Times, serif";
+  if(id==='mono')return "'Courier New', Courier, monospace";
+  return `'${fontFaceName(id)}', ${fontInfo(id).group==='Serif'?'serif':'sans-serif'}`;
+}
+export const fontFaceName=(id:FontId)=>'Editgoo Resume '+id;
 
 type Fields={title?:string;subtitle?:string;location?:boolean;dates?:'range'|'single';details?:string;detailsMode?:'bullets'|'comma'|'text'};
 export const KIND_FIELDS:Record<SectionKind,{label:string;heading:string;fields:Fields;add:string}>={
@@ -51,6 +115,22 @@ export function sampleResume():Resume{
       {id:uid(),kind:'skills',heading:'Skills',text:'',items:[item({title:'Design',details:'User research, Interaction design, Prototyping, Design systems'}),item({title:'Tools',details:'Figma, HTML and CSS, Miro'})]},
       {id:uid(),kind:'languages',heading:'Languages',text:'',items:[item({title:'English',subtitle:'Native'}),item({title:'Spanish',subtitle:'B2'})]}
     ]};
+}
+/** A fuller example for the design gallery, so every design is shown as a filled, realistic one-page resume. */
+export function galleryResume(design:Pick<Resume,'template'|'accent'|'font'>,paper:PaperId='a4'):Resume{
+  const item=(p:Partial<ResumeItem>):ResumeItem=>({...emptyItem(),...p});
+  const base=sampleResume();
+  const [summary,experience,education,skills,languages]=base.sections;
+  experience.items.push(item({title:'Junior UX Designer',subtitle:'Pixel & Co',location:'Leeds',start:'Aug 2018',end:'May 2019',details:'Produced wireframes and prototypes for twelve client websites.\nTurned interview findings into clear design changes.'}));
+  skills.items.push(item({title:'Methods',details:'Usability testing, Journey mapping, Accessibility (WCAG 2.2), A/B testing'}));
+  return {...base,template:design.template,accent:design.accent,font:design.font,paper,sections:[summary,experience,
+    {id:uid(),kind:'projects',heading:'Projects',text:'',items:[
+      item({title:'Open design kit',subtitle:'Figma, Storybook',start:'2023',end:'2024',details:'Published a free component kit now used by more than 3,000 designers.'}),
+      item({title:'Accessible checkout',subtitle:'Research, Prototyping',start:'2021',end:'2022',details:'Cut checkout errors by 30% for screen reader and keyboard users.\nShared the patterns in a public case study.'})]},
+    education,skills,
+    {id:uid(),kind:'certifications',heading:'Certifications',text:'',items:[item({title:'Google UX Design Certificate',subtitle:'Google',end:'2021'}),item({title:'Certified Usability Analyst',subtitle:'Human Factors International',end:'2020'})]},
+    languages,
+    {id:uid(),kind:'custom',heading:'Awards',text:'',items:[item({title:'Design Award, Digital Product of the Year',subtitle:'UK Digital Awards',end:'2023',details:'Shortlisted for the redesigned onboarding flow.'})]}]};
 }
 export function blankResume():Resume{
   return {version:1,template:'classic',accent:ACCENTS[0],font:'sans',paper:'a4',personal:{name:'',jobTitle:'',email:'',phone:'',location:'',links:''},
@@ -97,7 +177,7 @@ export function parseResume(text:string):Resume{
         return {id:uid(),title:str(it.title,at),subtitle:str(it.subtitle,at),location:str(it.location,at),start:str(it.start,at,60),end:str(it.end,at,60),current:it.current===true,details:str(it.details,at)};
       })};
   });
-  return {version:1,template,accent,font:d.font==='serif'?'serif':'sans',paper:d.paper==='letter'?'letter':'a4',
+  return {version:1,template,accent,font:FONTS.some(f=>f.id===d.font)?d.font as FontId:'sans',paper:d.paper==='letter'?'letter':'a4',
     personal:{name:str(p.name,'Name',200),jobTitle:str(p.jobTitle,'Job title',200),email:str(p.email,'Email',200),phone:str(p.phone,'Phone',100),location:str(p.location,'Location',200),links:str(p.links,'Links',2000)},
     sections};
 }
@@ -122,6 +202,22 @@ export function toWinAnsi(text:string,missing?:Set<string>){
   }
   return out;
 }
+// Stand-ins for the few WinAnsi characters some TTF fonts lack.
+const GLYPH_FALLBACK:Record<string,string>={'­':'','ƒ':'f','µ':'μ','¹':'1','²':'2','³':'3','•':'·','…':'...','€':'EUR','™':'TM','–':'-','—':'-','‘':"'",'’':"'",'“':'"','”':'"'};
+/** Text a font can draw: WinAnsi first, then (for a TTF font, given `has`) any character the font lacks is replaced
+ *  by a stand-in or by ? (reported in `missing`). */
+export function fitText(text:string,missing?:Set<string>,has?:(ch:string)=>boolean){
+  const win=toWinAnsi(text,missing);
+  if(!has)return win;
+  let out='';
+  for(const ch of win){
+    if(ch===' '||has(ch)){out+=ch;continue}
+    const alt=GLYPH_FALLBACK[ch];
+    if(alt!==undefined&&[...alt].every(c=>has(c))){out+=alt;continue}
+    missing?.add(ch);out+='?';
+  }
+  return out;
+}
 
 // ---------- layout ----------
 export type FontKey='regular'|'bold'|'italic';
@@ -137,6 +233,14 @@ type Line={height:number;before:number;ops:Op[];keep?:boolean};
 
 export function hexToRgb(hex:string):RGB{const v=parseInt(/^#[0-9a-f]{6}$/i.test(hex)?hex.slice(1):'1f3a5f',16);return [(v>>16&255)/255,(v>>8&255)/255,(v&255)/255]}
 const INK:RGB=[0.08,0.11,0.19],MUTED:RGB=[0.36,0.39,0.46],RULE:RGB=[0.85,0.86,0.9],WHITE:RGB=[1,1,1],TINT:RGB=[0.965,0.969,0.98];
+/** The colour mixed with white: amount 0 is white, 1 is the colour. */
+const mix=(c:RGB,amount:number):RGB=>[1-(1-c[0])*amount,1-(1-c[1])*amount,1-(1-c[2])*amount];
+/** Side-column text on the Bold sidebar: white, muted text slightly dimmer. */
+function onAccent(lines:Line[]){
+  const soft:RGB=[0.88,0.9,0.95];
+  for(const line of lines)line.ops=line.ops.map(op=>op.t==='text'?{...op,color:op.color===MUTED?soft:WHITE}:op.t==='line'?{...op,color:soft}:{...op,color:WHITE});
+  return lines;
+}
 
 /** Splits text into lines no wider than `width`; very long words are broken. */
 export function wrapText(text:string,size:number,width:number,font:FontKey,measure:Measure){
@@ -167,22 +271,24 @@ export function dateRange(item:ResumeItem,mode:'range'|'single'|undefined){
   return start&&end?`${start} – ${end}`:start||end;
 }
 
-type Ctx={measure:Measure;missing:Set<string>;accent:RGB;size:number;template:TemplateId};
+type Ctx={measure:Measure;missing:Set<string>;accent:RGB;size:number;template:TemplateId;text:(raw:string)=>string};
 
 function textLine(ctx:Ctx,text:string,x:number,size:number,font:FontKey,color:RGB,before=0,lead=1.35):Line{
   return {height:size*lead,before,ops:[{t:'text',x,y:size*1.02,text,size,font,color}]};
 }
 function paragraph(ctx:Ctx,raw:string,x:number,width:number,size:number,font:FontKey,color:RGB,before=0):Line[]{
-  const text=toWinAnsi(raw,ctx.missing);
+  const text=ctx.text(raw);
   return wrapText(text,size,width,font,ctx.measure).map((line,i)=>textLine(ctx,line,x,size,font,color,i===0?before:0));
 }
 function bullets(ctx:Ctx,raw:string,x:number,width:number):Line[]{
   const lines:Line[]=[];
   for(const entry of raw.split(/\r?\n/).map(l=>l.replace(/^\s*[-•*–]\s*/,'').trim()).filter(Boolean)){
-    const wrapped=wrapText(toWinAnsi(entry,ctx.missing),ctx.size,width-11,'regular',ctx.measure);
+    const wrapped=wrapText(ctx.text(entry),ctx.size,width-11,'regular',ctx.measure);
     wrapped.forEach((text,i)=>{
       const line=textLine(ctx,text,x+11,ctx.size,'regular',INK,i===0?2:0);
       if(i===0)line.ops.push({t:'text',x:x+1,y:ctx.size*1.02,text:'•',size:ctx.size,font:'regular',color:ctx.accent});
+      // The lines of one bullet stay on one page, so a page never starts with the end of a sentence.
+      if(i<wrapped.length-1)line.keep=true;
       lines.push(line);
     });
   }
@@ -190,7 +296,7 @@ function bullets(ctx:Ctx,raw:string,x:number,width:number):Line[]{
 }
 /** Left text with right-aligned text on the same line when both fit, otherwise on separate lines. */
 function split(ctx:Ctx,left:string,right:string,x:number,width:number,size:number,font:FontKey,color:RGB,rightColor:RGB,before:number):Line[]{
-  const l=toWinAnsi(left,ctx.missing),r=toWinAnsi(right,ctx.missing);
+  const l=ctx.text(left),r=ctx.text(right);
   const rw=r?ctx.measure(r,size-1,'regular'):0;
   const leftLines=l?wrapText(l,size,r?width-rw-12:width,font,ctx.measure):[];
   if(!leftLines.length&&!r)return [];
@@ -200,11 +306,16 @@ function split(ctx:Ctx,left:string,right:string,x:number,width:number,size:numbe
   return lines;
 }
 function heading(ctx:Ctx,text:string,x:number,width:number):Line[]{
-  const label=toWinAnsi(text,ctx.missing).toUpperCase();
-  const size=ctx.size+1.5;
-  const ops:Op[]=[{t:'text',x:ctx.template==='modern'?x+8:x,y:size*1.05,text:label,size,font:'bold',color:ctx.template==='classic'?INK:ctx.accent}];
-  if(ctx.template==='modern')ops.push({t:'rect',x,y:1,w:3,h:size*1.15,color:ctx.accent});
-  else ops.push({t:'line',x1:x,y1:size*1.45,x2:x+width,y2:size*1.45,width:ctx.template==='classic'?0.8:0.6,color:ctx.template==='classic'?ctx.accent:RULE});
+  const label=ctx.text(text.toUpperCase());
+  const size=ctx.size+1.5,t=ctx.template;
+  if(t==='executive'){
+    // A shaded band behind the heading.
+    return [{height:size*2,before:14,keep:true,ops:[{t:'rect',x,y:0,w:width,h:size*1.6,color:mix(ctx.accent,0.12)},{t:'text',x:x+6,y:size*1.17,text:label,size,font:'bold',color:ctx.accent}]}];
+  }
+  if(t==='minimal')return [{height:size*1.6,before:16,keep:true,ops:[{t:'text',x,y:size*1.05,text:label,size:size-0.5,font:'bold',color:ctx.accent}]}];
+  const ops:Op[]=[{t:'text',x:t==='modern'?x+8:x,y:size*1.05,text:label,size,font:'bold',color:t==='classic'?INK:ctx.accent}];
+  if(t==='modern')ops.push({t:'rect',x,y:1,w:3,h:size*1.15,color:ctx.accent});
+  else ops.push({t:'line',x1:x,y1:size*1.45,x2:x+width,y2:size*1.45,width:t==='classic'||t==='bold'?0.8:0.6,color:t==='classic'||t==='bold'?ctx.accent:RULE});
   return [{height:size*1.75,before:14,ops,keep:true}];
 }
 function sectionLines(ctx:Ctx,section:ResumeSection,x:number,width:number,narrow:boolean):Line[]{
@@ -228,7 +339,7 @@ function sectionLines(ctx:Ctx,section:ResumeSection,x:number,width:number,narrow
         // Bold group label at the start of the first line.
         const op=entry[0].ops[0];
         if(op.t==='text'){
-          const label=toWinAnsi(item.title.trim()+':',ctx.missing);
+          const label=ctx.text(item.title.trim()+':');
           if(op.text.startsWith(label)){
             const rest=op.text.slice(label.length);
             entry[0].ops=[{...op,text:label,font:'bold'},{...op,x:op.x+ctx.measure(label,op.size,'bold'),text:rest}];
@@ -286,28 +397,36 @@ function flow(lines:Line[],top:(page:number)=>number,bottom:number):Op[][]{
   return pages;
 }
 
-export function layoutResume(resume:Resume,measure:Measure):Layout{
+/** Lays out the resume. `has` (for a TTF font) says which characters the font can draw. */
+export function layoutResume(resume:Resume,measure:Measure,has?:(ch:string)=>boolean):Layout{
   const paper=PAPERS[resume.paper];
   const W=paper.width,H=paper.height;
   const missing=new Set<string>();
   const accent=hexToRgb(resume.accent);
   const template=resume.template;
-  const ctx:Ctx={measure,missing,accent,size:template==='compact'?9.5:10,template};
-  const M=template==='compact'?36:46;
+  const columns=template==='compact'||template==='sidebar'||template==='bold';
+  const fit=(raw:string)=>fitText(raw,missing,has);
+  const ctx:Ctx={measure,missing,accent,size:columns?9.5:10,template,text:fit};
+  const M=columns?36:template==='minimal'?50:46;
   const p=resume.personal;
   const contact=[p.email,p.phone,p.location,...p.links.split(/\r?\n/)].map(s=>s.trim()).filter(Boolean);
+  // Column geometry. Side: contact, skills, languages, certifications. Bold: a full-height coloured side column.
+  const gap=20;
+  let sideX=0,sideW=0,mainX=M,mainW=W-2*M,inset=8;
+  if(template==='bold'){sideW=Math.round(W*0.32);sideX=0;inset=22;mainX=sideW+26;mainW=W-M-mainX}
+  else if(columns){sideW=Math.round((W-2*M-gap)*0.31);mainW=W-2*M-gap-sideW;if(template==='compact'){sideX=M;mainX=M+sideW+gap}else{mainX=M;sideX=W-M-sideW}}
   const header:Op[]=[];
   let y=M;
-  const name=toWinAnsi(p.name.trim()||'Your Name',missing),title=toWinAnsi(p.jobTitle.trim(),missing);
+  const name=fit(p.name.trim()||'Your Name'),title=fit(p.jobTitle.trim());
   if(template==='classic'){
     const size=22;
     for(const line of wrapText(name,size,W-2*M,'bold',measure)){y+=size;header.push({t:'text',x:(W-measure(line,size,'bold'))/2,y,text:line,size,font:'bold',color:INK});y+=4}
     if(title){y+=13;header.push({t:'text',x:(W-measure(title,12,'regular'))/2,y,text:title,size:12,font:'regular',color:accent});y+=2}
-    const text=toWinAnsi(contact.join('  ·  '),missing);
+    const text=fit(contact.join('  ·  '));
     for(const line of wrapText(text,9,W-2*M,'regular',measure)){y+=13;header.push({t:'text',x:(W-measure(line,9,'regular'))/2,y,text:line,size:9,font:'regular',color:MUTED})}
     y+=10;header.push({t:'line',x1:M,y1:y,x2:W-M,y2:y,width:1.2,color:accent});y+=4;
   }else if(template==='modern'){
-    const size=24,lines=wrapText(name,size,W-2*M,'bold',measure),info=wrapText(toWinAnsi(contact.join('   |   '),missing),9,W-2*M,'regular',measure);
+    const size=24,lines=wrapText(name,size,W-2*M,'bold',measure),info=wrapText(fit(contact.join('   |   ')),9,W-2*M,'regular',measure);
     const band=M*0.7+lines.length*(size+4)+(title?18:0)+info.length*13+22;
     header.push({t:'rect',x:0,y:0,w:W,h:band,color:accent});
     y=M*0.7;
@@ -315,6 +434,26 @@ export function layoutResume(resume:Resume,measure:Measure):Layout{
     if(title){y+=15;header.push({t:'text',x:M,y,text:title,size:12,font:'regular',color:WHITE});y+=3}
     for(const line of info){y+=13;header.push({t:'text',x:M,y,text:line,size:9,font:'regular',color:WHITE})}
     y=band+6;
+  }else if(template==='executive'){
+    // Name and title on the left, one contact detail per line on the right.
+    const rightW=Math.min(200,(W-2*M)*0.4),leftW=W-2*M-rightW-16,size=22;
+    for(const line of wrapText(name,size,leftW,'bold',measure)){y+=size;header.push({t:'text',x:M,y,text:line,size,font:'bold',color:INK});y+=3}
+    if(title){y+=14;header.push({t:'text',x:M,y,text:title,size:12,font:'regular',color:accent})}
+    let ry=M+4;
+    for(const c of contact)for(const line of wrapText(fit(c),9,rightW,'regular',measure)){ry+=12.5;header.push({t:'text',x:W-M-measure(line,9,'regular'),y:ry,text:line,size:9,font:'regular',color:MUTED})}
+    y=Math.max(y,ry)+12;header.push({t:'rect',x:M,y,w:W-2*M,h:1.6,color:accent});y+=6;
+  }else if(template==='minimal'){
+    const size=28;
+    for(const line of wrapText(name,size,W-2*M,'bold',measure)){y+=size;header.push({t:'text',x:M,y,text:line,size,font:'bold',color:INK});y+=4}
+    if(title){y+=14;header.push({t:'text',x:M,y,text:title,size:12,font:'regular',color:MUTED})}
+    for(const line of wrapText(fit(contact.join('   /   ')),9,W-2*M,'regular',measure)){y+=14;header.push({t:'text',x:M,y,text:line,size:9,font:'regular',color:MUTED})}
+    y+=16;header.push({t:'line',x1:M,y1:y,x2:W-M,y2:y,width:0.6,color:RULE});y+=2;
+  }else if(template==='bold'){
+    // Name and title at the top of the main column; contact goes in the coloured side column.
+    const size=24;
+    for(const line of wrapText(name,size,mainW,'bold',measure)){y+=size;header.push({t:'text',x:mainX,y,text:line,size,font:'bold',color:INK});y+=4}
+    if(title){y+=15;header.push({t:'text',x:mainX,y,text:title,size:12,font:'regular',color:accent})}
+    y+=12;header.push({t:'rect',x:mainX,y,w:40,h:3,color:accent});y+=6;
   }else{
     const size=21;
     for(const line of wrapText(name,size,W-2*M,'bold',measure)){y+=size;header.push({t:'text',x:M,y,text:line,size,font:'bold',color:INK});y+=3}
@@ -324,22 +463,22 @@ export function layoutResume(resume:Resume,measure:Measure):Layout{
   const headerBottom=y;
   const bottom=H-M;
   let pages:Op[][];
-  let sideBox:{x:number;w:number}|null=null;
-  if(template==='compact'){
-    const gap=20,sideW=Math.round((W-2*M-gap)*0.31),mainX=M+sideW+gap,mainW=W-M-mainX;
-    sideBox={x:M,w:sideW};
+  if(columns){
     const sideKinds:SectionKind[]=['skills','languages','certifications'];
+    const sx=sideX+inset,sw=sideW-2*inset;
     const sideLines:Line[]=[];
     if(contact.length){
-      sideLines.push(...heading(ctx,'Contact',M+8,sideW-16));
-      for(const c of contact)sideLines.push(...paragraph(ctx,c,M+8,sideW-16,ctx.size-0.5,'regular',INK,3));
+      sideLines.push(...heading(ctx,'Contact',sx,sw));
+      for(const c of contact)sideLines.push(...paragraph(ctx,c,sx,sw,ctx.size-0.5,'regular',INK,3));
     }
-    for(const s of resume.sections.filter(s=>sideKinds.includes(s.kind)))sideLines.push(...sectionLines(ctx,s,M+8,sideW-16,true));
+    for(const s of resume.sections.filter(s=>sideKinds.includes(s.kind)))sideLines.push(...sectionLines(ctx,s,sx,sw,true));
+    if(template==='bold')onAccent(sideLines);
     const mainLines:Line[]=resume.sections.filter(s=>!sideKinds.includes(s.kind)).flatMap(s=>sectionLines(ctx,s,mainX,mainW,false));
     if(sideLines[0])sideLines[0].before=0;
     if(mainLines[0])mainLines[0].before=0;
-    const top=(page:number)=>page===0?headerBottom+8:M;
-    const side=flow(sideLines,top,bottom),main=flow(mainLines,top,bottom);
+    const mainTop=(page:number)=>page===0?headerBottom+8:M;
+    const sideTop=template==='bold'?(page:number)=>page===0?M+4:M:mainTop;
+    const side=flow(sideLines,sideTop,bottom),main=flow(mainLines,mainTop,bottom);
     pages=Array.from({length:Math.max(side.length,main.length)},(_,i)=>[...(side[i]??[]),...(main[i]??[])]);
   }else{
     const lines=resume.sections.flatMap(s=>sectionLines(ctx,s,M,W-2*M,false));
@@ -348,7 +487,8 @@ export function layoutResume(resume:Resume,measure:Measure):Layout{
   }
   const out:LaidPage[]=pages.map((ops,i)=>{
     const decorations:Op[]=[];
-    if(sideBox)decorations.push({t:'rect',x:sideBox.x,y:i===0?headerBottom:M-14,w:sideBox.w,h:(i===0?H-M-headerBottom:H-2*M+14)+14,color:TINT});
+    if(template==='bold')decorations.push({t:'rect',x:0,y:0,w:sideW,h:H,color:accent});
+    else if(columns)decorations.push({t:'rect',x:sideX,y:i===0?headerBottom:M-14,w:sideW,h:(i===0?H-M-headerBottom:H-2*M+14)+14,color:TINT});
     return {ops:[...decorations,...(i===0?header:[]),...ops]};
   });
   return {width:W,height:H,pages:out,missing:[...missing],font:resume.font};
@@ -356,19 +496,39 @@ export function layoutResume(resume:Resume,measure:Measure):Layout{
 
 // ---------- PDF ----------
 type PdfLib=typeof import('pdf-lib');
-export async function standardFonts(lib:PdfLib,font:FontId){
+/** The bytes of a TTF font (regular, bold, italic) and the fontkit module that embeds them. */
+export type FontFiles={regular:Uint8Array;bold:Uint8Array;italic:Uint8Array};
+export type CustomFont={fontkit:unknown;files:FontFiles};
+/** The resume's fonts in a new PDF document, how wide text is in them and (for a TTF font) which characters they
+ *  have. The standard fonts need nothing else; a TTF font needs its files and fontkit. */
+export async function resumeFonts(lib:PdfLib,font:FontId,custom?:CustomFont){
   const doc=await lib.PDFDocument.create();
-  const names=font==='serif'?[lib.StandardFonts.TimesRoman,lib.StandardFonts.TimesRomanBold,lib.StandardFonts.TimesRomanItalic]:[lib.StandardFonts.Helvetica,lib.StandardFonts.HelveticaBold,lib.StandardFonts.HelveticaOblique];
-  const [regular,bold,italic]=await Promise.all(names.map(n=>doc.embedFont(n)));
+  const info=fontInfo(font);
+  let regular,bold,italic,has:((ch:string)=>boolean)|undefined;
+  if(info.files){
+    if(!custom)throw Error(`The ${info.name} font files are needed.`);
+    doc.registerFontkit(custom.fontkit as Parameters<typeof doc.registerFontkit>[0]);
+    // Subsets: only the letters used go into the PDF, which keeps it small.
+    [regular,bold,italic]=await Promise.all([custom.files.regular,custom.files.bold,custom.files.italic].map(bytes=>doc.embedFont(bytes,{subset:true})));
+    const sets=[regular,bold,italic].map(f=>new Set(f.getCharacterSet()));
+    has=ch=>{const cp=ch.codePointAt(0)!;return sets.every(set=>set.has(cp))};
+  }else{
+    const S=lib.StandardFonts;
+    const names=font==='serif'?[S.TimesRoman,S.TimesRomanBold,S.TimesRomanItalic]:font==='mono'?[S.Courier,S.CourierBold,S.CourierOblique]:[S.Helvetica,S.HelveticaBold,S.HelveticaOblique];
+    [regular,bold,italic]=await Promise.all(names.map(n=>doc.embedFont(n)));
+  }
   const fonts={regular,bold,italic};
   const measure:Measure=(text,size,key)=>fonts[key].widthOfTextAtSize(text,size);
-  return {doc,fonts,measure};
+  return {doc,fonts,measure,has};
 }
+/** The standard PDF fonts (Helvetica, Times or Courier). */
+export const standardFonts=(lib:PdfLib,font:FontId)=>resumeFonts(lib,fontInfo(font).files?'sans':font);
 
-/** Builds the PDF with real text in the standard fonts. Returns the bytes and the layout that was drawn. */
-export async function buildResumePdf(lib:PdfLib,resume:Resume){
-  const {doc,fonts,measure}=await standardFonts(lib,resume.font);
-  const layout=layoutResume(resume,measure);
+/** Builds the PDF with real text: the standard fonts, or the TTF font embedded as a subset (pass its files).
+ *  Returns the bytes and the layout that was drawn. */
+export async function buildResumePdf(lib:PdfLib,resume:Resume,custom?:CustomFont){
+  const {doc,fonts,measure,has}=await resumeFonts(lib,resume.font,custom);
+  const layout=layoutResume(resume,measure,has);
   // Document properties are stored as Unicode, so the name keeps characters the page fonts cannot draw.
   const name=resume.personal.name.trim()||'Resume';
   doc.setTitle(name+' - Resume');doc.setAuthor(name);doc.setCreator('Editgoo Resume Builder');doc.setProducer('Editgoo');doc.setSubject('Resume');

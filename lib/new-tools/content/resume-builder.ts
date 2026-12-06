@@ -8,7 +8,7 @@ const content:ToolContent={
   features:['Classic, Modern and Compact templates','Editable and reorderable resume sections','Live A4 or US Letter preview','PDF download and JSON import/export','Draft saved in browser storage'],
   intro:['Build a resume around the role you want. Enter the details that matter for that application, choose a layout and check the page-by-page preview as you edit.'],
   howToHeading:'How to create and download a resume',
-  steps:['Use the example to explore the editor or select Start blank. Add your name, contact details and target job title.','Fill in your experience, education and skills. Add projects, certifications, languages or a custom section when relevant.','Choose Classic, Modern or Compact and adjust the accent colour, font and paper size. Reorder sections to put the strongest evidence first.','Review every preview page for spacing, dates, spelling and contact details. Download the PDF for submitting, or save a JSON copy to import and edit later.'],
+  steps:['Choose Update existing resume to upload your current resume (PDF, Word or text) and have the fields filled in, or Create custom resume to start from scratch. Add your name, contact details and target job title.','Fill in your experience, education and skills. Add projects, certifications, languages or a custom section when relevant.','Choose one of 112 designs (7 layouts in 16 colours) and adjust the accent colour, font and paper size. Reorder sections to put the strongest evidence first.','Review every preview page for spacing, dates, spelling and contact details. Download the PDF for submitting, or save a JSON copy to import and edit later.'],
   sections:[
     {heading:'Writing a first resume',paragraphs:['If you have limited paid experience, lead with relevant education, coursework, volunteering or projects. Describe what you did and what changed. A bullet such as “Coordinated weekly shifts for six volunteers” gives the reader a concrete responsibility. Use the [Word Counter](/word-counter) to check the length of a summary or bullet.']},
     {heading:'Resume versus CV',paragraphs:['Follow the application instructions. In the US, a resume usually summarises relevant qualifications for a role, while an academic CV can include a fuller record of research, teaching and publications. In the UK and many other countries, CV often means the shorter job application document.']},
@@ -20,6 +20,6 @@ const content:ToolContent={
     ['Which file should I save for later editing?','Save the JSON file. Import JSON restores the editable fields and layout settings.']
   ],
   related:['word-counter','merge-pdf','sign-pdf'],
-  aside:['Three layouts with a live page preview.','Download PDF to submit and save JSON to edit later.']
+  aside:['112 designs with a live page preview.','Upload an existing PDF or Word resume to update it.','Download PDF to submit and save JSON to edit later.']
 };
 export default content;

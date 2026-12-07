@@ -1,4 +1,4 @@
-﻿import {expect,test} from '@playwright/test';
+import {expect,test} from '@playwright/test';
 
 const labels=['All tools','PDF tools','Convert'];
 
@@ -96,33 +96,40 @@ test('touch expands and collapses categories without hovering',async({page,hasTo
   test.skip(!hasTouch,'Uses a touchscreen browser profile');
   await page.goto('/');
   await page.getByRole('button',{name:'Open navigation'}).tap();
-  const pdf=page.getByRole('button',{name:'PDF tools',exact:true});
-  const convert=page.getByRole('button',{name:'Convert',exact:true});
+  const dialog=page.getByRole('dialog',{name:'Navigation'});
+  const pdf=dialog.locator('summary').getByText('PDF tools',{exact:true});
+  const convert=dialog.locator('summary').getByText('Convert',{exact:true});
+  const merge=dialog.getByRole('link',{name:'Merge PDF',exact:true});
   await pdf.tap();
-  await expect(pdf).toHaveAttribute('aria-expanded','true');
+  await expect(merge).toBeVisible();
   await pdf.tap();
-  await expect(pdf).toHaveAttribute('aria-expanded','false');
+  await expect(merge).toBeHidden();
   await pdf.tap();
-  await expect(pdf).toHaveAttribute('aria-expanded','true');
+  await expect(merge).toBeVisible();
   await convert.tap();
-  await expect(pdf).toHaveAttribute('aria-expanded','false');
-  await expect(convert).toHaveAttribute('aria-expanded','true');
-  await page.getByRole('link',{name:'Word to PDF',exact:true}).tap();
+  await expect(merge).toBeHidden();
+  await dialog.getByRole('link',{name:'Word to PDF',exact:true}).tap();
   await expect(page).toHaveURL(/\/tools\/docx-to-pdf$/);
   await expect(page.getByRole('button',{name:'Open navigation'})).toHaveAttribute('aria-expanded','false');
 });
-
 test('menu bounds and existing destinations at all requested widths',async({page,isMobile})=>{
   test.skip(isMobile,'Exercises both viewport layouts in one desktop profile');
   await page.goto('/');
   const nav=page.getByRole('navigation',{name:'Main navigation'});
   for(const width of [360,390,768,1024,1440,1920]){
     await page.setViewportSize({width,height:900});
-    if(width<=900)await page.getByRole('button',{name:'Open navigation'}).click();
+    if(width<=900){
+      await page.getByRole('button',{name:'Open navigation'}).click();
+      const dialog=page.getByRole('dialog');
+      const bounds=(await dialog.boundingBox())!;
+      expect(bounds.x).toBeGreaterThanOrEqual(0);
+      expect(bounds.x+bounds.width).toBeLessThanOrEqual(width);
+      await dialog.getByRole('button',{name:'Close navigation'}).click();
+      continue;
+    }
     for(const label of labels){
       const trigger=nav.getByRole('button',{name:label,exact:true});
-      if(width<=900)await trigger.click();
-      else await trigger.hover();
+      await trigger.hover();
       const panel=nav.locator('.nav-dropdown-panel:visible');
       await expect(panel).toHaveCount(1);
       const bounds=await panel.boundingBox();
@@ -134,7 +141,6 @@ test('menu bounds and existing destinations at all requested widths',async({page
         return element.contains(document.elementFromPoint(bounds.x+15,bounds.y+15));
       })).toBe(true);
     }
-    if(width<=900)await page.getByRole('button',{name:'Close navigation'}).click();
   }
   for(const href of await nav.locator('.nav-dropdown-panel a').evaluateAll(links=>[...new Set(links.map(a=>a.getAttribute('href')))])){
     expect((await page.request.get(href!)).ok(),href!).toBe(true);

@@ -2,7 +2,7 @@
  * Page content for one new tool (server-only: imported by app/<slug>/page.tsx through NewToolPage, never by client code).
  * Text is plain strings; [label](/path) inside a paragraph, step, list item or answer becomes an internal link.
  */
-export type ToolSection={heading:string;paragraphs?:string[];list?:string[]};
+export type ToolSection={heading:string;paragraphs?:string[];listHeading?:string;list?:string[]};
 export type ToolContent={
   /** <title> without the " | Editgoo" suffix that the root layout adds. Unique, under ~60 characters. */
   title:string;

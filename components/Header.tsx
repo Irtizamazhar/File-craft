@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import {usePathname} from 'next/navigation';
 import {useCallback,useEffect,useRef,useState,type PointerEvent} from 'react';
 import {Menu,X,ChevronDown,ArrowRight,Zap} from 'lucide-react';
@@ -8,6 +9,8 @@ import Brand from './Brand';
 import AccountMenu from './header/AccountMenu';
 import NotificationBell from './header/NotificationBell';
 import {isPaid,useSession} from '@/lib/session-client';
+
+const MobileNavigation=dynamic(()=>import('./header/MobileNavigation'),{ssr:false});
 
 const menus=[
   {label:'All tools',links:[['All tools','/tools'],['Remove Background','/remove-background'],['File Compressor','/file-compressor'],['Word & documents','/document-tools'],['Images','/image-tools'],['Typing Speed Test','/typing-test'],['Internet Speed Test','/internet-speed-test'],['QR Code Generator','/qr-code-generator'],['Image to Text','/image-to-text']]},
@@ -59,24 +62,18 @@ export default function Header(){
   },[cancelClose,dismiss]);
 
   useEffect(()=>{
-    if(!menu&&!open)return;
+    if(!menu)return;
     function escape(event:KeyboardEvent){
-      if(event.key!=='Escape'||event.defaultPrevented)return;
+      if(!menu||event.key!=='Escape'||event.defaultPrevented)return;
       const focusInHeader=root.current?.contains(document.activeElement);
-      if(!menu&&!focusInHeader)return;
       event.preventDefault();
-      if(menu){
-        cancelClose();
-        setMenu(null);
-        if(focusInHeader||menu.source!=='hover')document.getElementById(panelId(menu.label)+'-trigger')?.focus();
-      }else{
-        dismiss();
-        root.current?.querySelector<HTMLButtonElement>('.mobile-menu')?.focus();
-      }
+      cancelClose();
+      setMenu(null);
+      if(focusInHeader||menu.source!=='hover')document.getElementById(panelId(menu.label)+'-trigger')?.focus();
     }
     document.addEventListener('keydown',escape);
     return ()=>document.removeEventListener('keydown',escape);
-  },[menu,open,cancelClose,dismiss]);
+  },[menu,cancelClose]);
 
   function hoverMenu(event:PointerEvent,label:string){
     if(!canHover(event))return;
@@ -100,7 +97,7 @@ export default function Header(){
   }
 
   const menuButton=<button className="mobile-menu" type="button" aria-label={open?'Close navigation':'Open navigation'}
-    aria-expanded={open} aria-controls="main-navigation" onClick={()=>open?dismiss():setOpen(true)}>
+    aria-expanded={open} aria-haspopup="dialog" aria-controls={open?'mobile-navigation':undefined} onClick={()=>open?dismiss():setOpen(true)}>
     {open?<X aria-hidden="true"/>:<Menu aria-hidden="true"/>}
   </button>;
   return <header className={'site-header'+(user?' is-signed-in':'')} ref={root}
@@ -113,7 +110,7 @@ export default function Header(){
     <div className="container header-inner">
       <Brand/>
       {session.status==='guest'&&menuButton}
-      <nav id="main-navigation" className={'site-nav '+(open?'open':'')} aria-label="Main navigation">
+      <nav id="main-navigation" className="site-nav" aria-label="Main navigation">
         {menus.map(item=>{
           const id=panelId(item.label);
           const expanded=menu?.label===item.label;
@@ -167,5 +164,6 @@ export default function Header(){
         <AccountMenu user={user} onOpen={dismiss}/>
       </div>}
     </div>
+    {open&&<MobileNavigation menus={menus} guest={session.status==='guest'} onDismiss={dismiss}/>}
   </header>;
 }

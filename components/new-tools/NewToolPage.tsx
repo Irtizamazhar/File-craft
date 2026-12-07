@@ -68,6 +68,7 @@ export default function NewToolPage({slug,children}:{slug:string;children:ReactN
           {content.sections.map(section=><div key={section.heading}>
             <h2>{section.heading}</h2>
             {section.paragraphs?.map((p,i)=><p key={i}>{rich(p)}</p>)}
+            {section.listHeading&&<h3>{section.listHeading}</h3>}
             {section.list&&<ul>{section.list.map((item,i)=><li key={i}>{rich(item)}</li>)}</ul>}
           </div>)}
         </article>

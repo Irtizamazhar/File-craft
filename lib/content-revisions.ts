@@ -9,8 +9,12 @@ const phaseFiveToolSeo='2026-11-30T16:36:02Z';
 
 const phaseSevenBToolSeo='2026-12-03';
 const phaseEightToolSeo='2026-12-04';
+const phaseTenAToolSeo='2026-12-07';
 
 export const contentRevisions:Readonly<Partial<Record<string,string>>>={
+  '/sign-pdf':phaseTenAToolSeo,
+  '/citation-generator':phaseTenAToolSeo,
+  '/mouse-tester':phaseTenAToolSeo,
   '/gif-maker':'2026-12-04',
   '/scientific-calculator':phaseEightToolSeo,
   '/online-timer':phaseEightToolSeo,

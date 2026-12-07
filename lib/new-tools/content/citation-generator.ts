@@ -1,47 +1,48 @@
-import type {ToolContent} from './types';
+﻿import type {ToolContent} from './types';
 
 const content:ToolContent={
-  title:'Citation Generator - APA, MLA and Harvard References',
-  metaDescription:'Create APA 7, MLA 9 and Harvard citations for books, journal articles, web pages, news and videos, with in-text citations and a reference list to copy.',
-  h1:'Citation Generator',
+  title:'Free Citation Generator - APA, MLA & Harvard',
+  metaDescription:'Use Editgoo’s free citation generator to format sources in APA 7, MLA 9 or Harvard. Copy references and in-text citations, or export your reference list.',
+  h1:'Free Online Citation Generator',
   applicationCategory:'EducationalApplication',
-  features:['APA 7th edition, MLA 9th edition and Harvard (Cite Them Right) styles','Books, book chapters, journal articles, web pages, news articles and online videos','Multiple authors, organisations and editors with each style’s rules','In-text citation example for every reference','Copy with italics or as plain text','Alphabetical reference list to copy or download as TXT or HTML'],
+  features:['APA 7th, MLA 9th and Harvard (Cite Them Right)','Six source types','Reference and in-text citation output','Formatted and plain-text copying','Alphabetical reference list with TXT and HTML export'],
   intro:[
-    'Every referencing style orders the same facts differently: where the year goes, how authors are abbreviated, what is italic and when to write “et al.”. Enter the details of your source once and this generator formats the reference in APA, MLA or Harvard, along with the matching in-text citation.',
-    'You type the details yourself, so nothing is looked up or guessed. The references are built in your browser.'
+    'Use this free citation generator to turn source details into a reference and its matching in-text citation. Choose APA 7th edition, MLA 9th edition or the Cite Them Right variant of Harvard, then enter the details from the source itself.',
+    'You can cite a book, chapter in an edited book, journal article, web page, newspaper or magazine article, or online video. The reference generator formats what you enter in your browser. It does not retrieve source details from a URL or DOI.'
   ],
-  howToHeading:'How to create a citation',
+  howToHeading:'How to generate a citation and build a reference list',
   steps:[
-    'Choose the citation style your course or publisher asks for: APA 7th, MLA 9th or Harvard.',
-    'Choose the source type, then enter the authors (people or an organisation) and the title.',
-    'Fill in the other details you have, such as the journal, volume, pages, publisher, date, DOI or URL. Required fields are marked with an asterisk.',
-    'Check the reference and the in-text citation, then select Copy citation to paste it with italics into your document.',
-    'Select Add to list to build your reference list. It is sorted alphabetically and can be copied or downloaded in one go.'
+    'Choose the style required by your course or publisher. Check which Harvard variant they expect if they ask for Harvard.',
+    'Select the source type. Enter the title and any named authors. Use an organisation name when it is credited as the author.',
+    'Copy the publication date, publisher, journal, volume, issue and page range where they apply. Enter a DOI or URL only when it belongs to the source.',
+    'Review the reference and in-text example. Copy the formatted version to keep italics where your editor supports them, or copy plain text.',
+    'Select Add to list for each source. Copy the alphabetical list or export it as TXT or HTML.'
   ],
   sections:[
-    {heading:'How the styles differ',list:[
-      'APA 7th: author surnames with initials, the year in brackets straight after the authors, sentence case for article and book titles, and DOIs as https://doi.org/ links. Up to 20 authors are listed.',
-      'MLA 9th: full first names, the title of a part (such as an article) in quotation marks and the container (such as the journal) in italics. Three or more authors become the first author and “et al.”.',
-      'Harvard (Cite Them Right): surname and initials, the year in brackets without a full stop, and “Available at:” with an access date for online sources. Four or more authors become “et al.”.'
+    {heading:'Reference, bibliography and in-text citation',paragraphs:[
+      'A reference is the full entry that helps readers find a source. An in-text citation is the short pointer beside a quotation or paraphrase. Add a page locator when your style calls for one and your source supplies it.',
+      'The list tool collects the entries you add. Check whether your assignment calls for only the works you cited or a bibliography that also includes works you consulted.'
     ]},
-    {heading:'Check before you submit',paragraphs:[
-      'Universities often adapt these styles, for example with a different Harvard variant or extra rules for page numbers. Compare the result with your own style guide. Automatic capitalisation cannot recognise names of people, places or organisations, so check titles if you use it. To count the words in your finished essay, use the [Word Counter](/word-counter).'
+    {heading:'Citation examples for the same web page',paragraphs:[
+      'These plain-text examples cite the IANA help page Example Domains, revised on 27 September 2026 and accessed on 7 December 2026. Use sentence case for the APA page title. The formatted output also includes italics.'
+    ],listHeading:'APA 7 and Harvard (Cite Them Right)',list:[
+      'APA 7: Internet Assigned Numbers Authority. (2026, September 27). Example domains. https://www.iana.org/help/example-domains',
+      'Harvard: Internet Assigned Numbers Authority (2026) Example Domains. Available at: https://www.iana.org/help/example-domains (Accessed: 7 December 2026).',
+      'In-text for both examples: (Internet Assigned Numbers Authority, 2026). MLA usually uses the author or shortened title and a page number where available.'
+    ]},
+    {heading:'Review missing details before submitting',paragraphs:[
+      'Check the source itself before leaving a field blank. With no credited author, the generator starts the reference with the title. With no publication date, it uses n.d. in APA, no date in Harvard, and omits the date in MLA.',
+      'Check author order, title capitalisation, dates and links against your style guide. Use the [Text Difference Checker](/text-difference-checker) to compare a corrected plain-text reference, or the [Word Counter](/word-counter) to check your draft.'
     ]}
   ],
   faqs:[
-    ['Which citation style should I use?','Use the style your teacher, university or publisher specifies. Psychology, education and many social sciences use APA; languages and the humanities often use MLA; many UK and Australian universities use a Harvard variant such as Cite Them Right.'],
-    ['Does the generator find source details automatically?','No. It formats the details you enter and does not search the internet, so check the title, authors and dates against the source itself. This also means nothing you type is sent anywhere.'],
-    ['How do I cite a source with no author?','Leave the author fields empty. Each style then moves the title to the start of the reference, and the in-text citation uses a shortened title.'],
-    ['What if there is no date?','Leave the year empty. APA uses “n.d.” and Harvard uses “no date”; MLA simply leaves the date out.'],
-    ['Will the italics survive when I paste?','Copy citation places a formatted version on the clipboard, which word processors such as Word and Google Docs keep. If a program only accepts plain text, the italics are lost; use Copy as plain text and add them yourself.'],
-    ['Is my reference list saved?','The list is kept in this browser on this device so it is still there when you return. It is not uploaded. Clearing your browser data removes it, so download a copy you want to keep.']
+    ['Which citation styles does Editgoo support?','The generator supports APA 7th edition, MLA 9th edition and Harvard (Cite Them Right). Check the style and edition your course requires.'],
+    ['Can I look up a citation by DOI or URL?','No. Enter your source details manually. A DOI or URL you supply is formatted as part of the reference where the chosen style uses it.'],
+    ['What if I cannot find an author or date?','Leave the missing field blank after checking the source. The generator uses the title when no author is credited and handles a missing date according to the selected style.'],
+    ['Can I make a bibliography from several citations?','Yes. Add each reference to the list, then copy the list or download it as TXT or HTML. Review which sources your assignment requires you to include.'],
+    ['Where is my reference list saved?','It is kept in your current browser on this device. Download a copy before clearing browser data or switching devices.']
   ],
-  related:['word-counter','resume-builder','pdf-to-text'],
-  aside:[
-    'APA 7th, MLA 9th and Harvard (Cite Them Right).',
-    'Six source types, including web pages and videos.',
-    'Italics are kept when you paste into Word or Google Docs.',
-    'Need text from a PDF source? Try [PDF to Text](/tools/pdf-to-text).'
-  ]
+  related:['word-counter','text-difference-checker','pdf-to-text'],
+  aside:['APA 7th, MLA 9th and Harvard (Cite Them Right).','Six source types, from books to online videos.','Need selectable text from a PDF source? Try [PDF to Text](/tools/pdf-to-text).']
 };
 export default content;

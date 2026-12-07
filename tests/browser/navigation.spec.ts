@@ -114,6 +114,7 @@ test('touch expands and collapses categories without hovering',async({page,hasTo
 });
 test('menu bounds and existing destinations at all requested widths',async({page,isMobile})=>{
   test.skip(isMobile,'Exercises both viewport layouts in one desktop profile');
+  await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
   const nav=page.getByRole('navigation',{name:'Main navigation'});
   for(const width of [360,390,768,1024,1440,1920]){

@@ -1,8 +1,8 @@
-﻿'use client';
+'use client';
 
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
-import {ArrowLeft,ArrowRight,ArrowLeftRight,Crop,Eraser,FileImage,FilePen,FileText,Files,Grid2X2,Image as ImageIcon,Maximize2,Minimize2,ScanText,Search,Sparkles,Split,Type,X,type LucideIcon} from 'lucide-react';
+import {ArrowLeft,ArrowRight,ArrowLeftRight,ChevronRight,Crop,Eraser,FileImage,FilePen,FileText,Files,Grid2X2,Image as ImageIcon,Layers,Maximize2,Minimize2,RotateCw,ScanText,Search,Sparkles,Split,Tag,Type,X,type LucideIcon} from 'lucide-react';
 import Brand from '../Brand';
 import {directoryTools,inDirectoryCategory,type DirectoryTool} from '@/lib/directory';
 import styles from './mobile-navigation.module.css';
@@ -17,20 +17,21 @@ const groups=[
 type Category=(typeof groups)[number]['label'];
 type Filter='All'|Category;
 type Menu={label:string;links:string[][]};
-type Featured={category:Category;icon:LucideIcon;tone:string;description:string;alias?:string};
+type Featured={category:Category;icon:LucideIcon;tone:string;alias?:string};
 const featured:Partial<Record<string,Featured>>={
-  'merge-pdf':{category:'PDF',icon:Files,tone:'rose',description:'Combine PDFs into one file'},
-  'split-pdf':{category:'PDF',icon:Split,tone:'purple',description:'Split a PDF into separate files'},
-  'compress-pdf':{category:'PDF',icon:Minimize2,tone:'blue',description:'Reduce PDF file size'},
-  'edit-pdf':{category:'PDF',icon:FilePen,tone:'green',description:'Edit supported text and pages'},
-  'pdf-to-jpg':{category:'PDF',icon:FileImage,tone:'orange',description:'Save PDF pages as JPG images',alias:'pdf to image'},
-  'image-to-pdf':{category:'PDF',icon:FileImage,tone:'blue',description:'Turn images into a PDF'},
-  'resize-image':{category:'Image',icon:Maximize2,tone:'purple',description:'Change an image’s dimensions'},
-  'crop-image':{category:'Image',icon:Crop,tone:'rose',description:'Trim an image to the area you want'},
-  'compress-image':{category:'Image',icon:ImageIcon,tone:'green',description:'Reduce image file size'},
-  'png-to-webp':{category:'Image',icon:ArrowLeftRight,tone:'blue',description:'Convert PNG images to WebP',alias:'convert image image converter'},
-  'remove-background':{category:'Image',icon:Eraser,tone:'blue',description:'Remove an image background'},
-  'ai-photo-enhancer':{category:'Image',icon:Sparkles,tone:'orange',description:'Improve photo clarity and detail'}
+  'merge-pdf':{category:'PDF',icon:Files,tone:'rose'},
+  'split-pdf':{category:'PDF',icon:Split,tone:'purple'},
+  'compress-pdf':{category:'PDF',icon:Minimize2,tone:'blue'},
+  'edit-pdf':{category:'PDF',icon:FilePen,tone:'green'},
+  'pdf-to-jpg':{category:'PDF',icon:FileImage,tone:'orange',alias:'pdf to image'},
+  'image-to-pdf':{category:'PDF',icon:FileImage,tone:'blue'},
+  'resize-image':{category:'Image',icon:Maximize2,tone:'purple'},
+  'crop-image':{category:'Image',icon:Crop,tone:'rose'},
+  'remove-background':{category:'Image',icon:Eraser,tone:'green'},
+  'rotate-image':{category:'Image',icon:RotateCw,tone:'blue'},
+  'compress-image':{category:'Image',icon:ImageIcon,tone:'green'},
+  'png-to-webp':{category:'Image',icon:ArrowLeftRight,tone:'blue',alias:'convert image image converter'},
+  'ai-photo-enhancer':{category:'Image',icon:Sparkles,tone:'orange'}
 };
 const textSlugs=new Set(['typing-test','word-counter','citation-generator','spell-checker','text-difference-checker','font-generator']);
 function categoryOf(tool:DirectoryTool):Category{
@@ -98,7 +99,7 @@ export default function MobileNavigation({menus,guest,onDismiss}:{menus:Menu[];g
     body.current?.scrollTo(0,0);
   }
 
-  return <dialog ref={dialog} id="mobile-navigation" className={styles.dialog} aria-labelledby="mobile-navigation-heading"
+  return <dialog ref={dialog} id="mobile-navigation" className={styles.dialog} data-tools={showTools} aria-labelledby="mobile-navigation-heading"
     onCancel={event=>{event.preventDefault();onDismiss()}}
     onClick={event=>{if(event.target===event.currentTarget)onDismiss()}}>
     <div className={styles.surface}>
@@ -131,18 +132,19 @@ export default function MobileNavigation({menus,guest,onDismiss}:{menus:Menu[];g
             const items=matching.filter(item=>item.category===label);
             if(!items.length)return null;
             const preview=filter==='All'&&!terms.length;
+            const previewSize=label==='Image'?4:6;
             return <section key={label} className={styles.category} aria-label={title}>
               <div className={styles.categoryHeader}>
                 <h3><Icon aria-hidden="true"/>{title}</h3>
-                {preview&&items.length>6&&<button type="button" aria-label={'View all '+title} onClick={()=>{chooseCategory(label);back.current?.focus({preventScroll:true})}}>View all <ArrowRight aria-hidden="true"/></button>}
+                {preview&&items.length>previewSize&&<button type="button" aria-label={'View all '+title} onClick={()=>{chooseCategory(label);back.current?.focus({preventScroll:true})}}>View all <ArrowRight aria-hidden="true"/></button>}
               </div>
               <div className={styles.cards}>
-                {(preview?items.slice(0,6):items).map(({tool})=>{
+                {(preview?items.slice(0,previewSize):items).map(({tool})=>{
                   const detail=featured[tool.slug];
                   const CardIcon=detail?.icon??(tool.slug==='image-to-text'?ScanText:Icon);
                   return <Link key={tool.path} href={tool.path} prefetch={false} className={styles.card} onClick={onDismiss}>
                     <span className={styles.icon} data-tone={detail?.tone??'rose'}><CardIcon aria-hidden="true"/></span>
-                    <span className={styles.cardText}><strong>{tool.name}</strong><span>{detail?.description??tool.description}</span></span>
+                    <strong className={styles.cardText}>{tool.name}</strong>
                   </Link>;
                 })}
               </div>
@@ -153,14 +155,14 @@ export default function MobileNavigation({menus,guest,onDismiss}:{menus:Menu[];g
           </Link>}
         </div>:<nav className={styles.main} aria-label="Mobile navigation">
           <h2 id="mobile-navigation-heading">Navigation</h2>
-          <button ref={allTools} type="button" onClick={()=>{setSearch('');setFilter('All');setShowTools(true)}}>All Tools <ArrowRight aria-hidden="true"/></button>
-          {menus.slice(1).map(menu=><details key={menu.label} name="mobile-navigation-category"><summary>{menu.label}</summary>
+          <button ref={allTools} type="button" onClick={()=>{setSearch('');setFilter('All');setShowTools(true)}}><Grid2X2 aria-hidden="true"/>All Tools<ChevronRight aria-hidden="true"/></button>
+          {menus.slice(1).map(menu=><details key={menu.label} name="mobile-navigation-category"><summary>{menu.label==='PDF tools'?<FileText aria-hidden="true"/>:<ArrowLeftRight aria-hidden="true"/>}{menu.label}<ChevronRight aria-hidden="true"/></summary>
             {menu.links.map(([label,href])=><Link key={href} href={href} prefetch={false} onClick={onDismiss}>{label}</Link>)}
           </details>)}
           {menus[0].links.filter(([,href])=>['/document-tools','/image-tools'].includes(href)).map(([label,href])=>
-            <Link key={href} href={href} prefetch={false} onClick={onDismiss}>{label}</Link>)}
-          <Link href="/features" prefetch={false} onClick={onDismiss}>Features</Link>
-          <Link href="/pricing" prefetch={false} onClick={onDismiss}>Pricing</Link>
+            <Link key={href} href={href} prefetch={false} onClick={onDismiss}>{href==='/document-tools'?<Files aria-hidden="true"/>:<ImageIcon aria-hidden="true"/>}{label}<ChevronRight aria-hidden="true"/></Link>)}
+          <Link href="/features" prefetch={false} onClick={onDismiss}><Layers aria-hidden="true"/>Features<ChevronRight aria-hidden="true"/></Link>
+          <Link href="/pricing" prefetch={false} onClick={onDismiss}><Tag aria-hidden="true"/>Pricing<ChevronRight aria-hidden="true"/></Link>
           {guest&&<div className={styles.auth}><Link href="/login" prefetch={false} onClick={onDismiss}>Log in</Link><Link href="/register" prefetch={false} onClick={onDismiss}>Get started</Link></div>}
         </nav>}
       </div>

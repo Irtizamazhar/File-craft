@@ -3,11 +3,12 @@ import ToolPage,{toolMetadata} from '@/components/everyday-tools/ToolPage';
 import InvoiceGenerator from '@/components/everyday-tools/InvoiceGenerator';
 
 const slug='invoice-generator';
-const description='Create a professional invoice: add your business, client and line items, with tax, discount and totals calculated for you. Download a PDF or print it.';
-export const metadata=toolMetadata(slug,'Free Invoice Generator - Create and Download PDF Invoices',description);
+const description='Create invoices online for free. Add business and client details, enter line items and review calculated totals, then download a PDF or print the invoice.';
+export const metadata=toolMetadata(slug,'Free Invoice Generator - Create Invoices Online',description);
 
 const faqs:[string,string][]=[
-  ['Is the invoice generator free?','Yes. You can create, download and print as many invoices as you like without an account, and Editgoo does not add a watermark.'],
+  ['Is the invoice generator free?','Yes. Create, download and print an invoice without an account. Editgoo does not add a watermark.'],
+  ['Does the invoice maker collect payments?','No. Include your payment instructions on the invoice and send the PDF to the client. The tool does not accept or track payments.'],
   ['Is my invoice data saved or sent anywhere?','No. Everything you type stays in this browser tab and the PDF is created on your device. Nothing is stored, so download your invoice before closing the page.'],
   ['How are tax and discounts calculated?','The subtotal is the sum of all line totals (quantity × unit price). A discount, as a percentage or a fixed amount, is taken off the subtotal, tax is calculated on the discounted amount, and shipping is added at the end. All amounts are rounded to the currency’s smallest unit.'],
   ['Which currencies can I use?','16 currencies, including US dollars, euros, pounds, rupees, dirhams, riyals and yen. In the PDF, symbols that the standard font cannot show (such as ₹ or ₦) are written with the currency code instead.'],
@@ -16,8 +17,8 @@ const faqs:[string,string][]=[
 ];
 
 export default function Page(){
-  return <ToolPage slug={slug} description={description} applicationCategory="BusinessApplication"
-    features={['Business and client details with logo','Unlimited line items with automatic totals','Tax, percentage or fixed discount and shipping','16 currencies','Classic, Modern and Minimal templates','Live preview, PDF download and printing']}
+  return <ToolPage slug={slug} heading="Free Online Invoice Generator" description={description} applicationCategory="BusinessApplication"
+    features={['Business and client details with logo','Line items with automatic totals','Tax, percentage or fixed discount and shipping','16 currencies','Classic, Modern and Minimal templates','Live preview, PDF download and printing']}
     faqs={faqs} related={['sign-pdf','percentage-calculator','merge-pdf']}
     article={<>
       <h2>Make a professional invoice for free</h2>
@@ -32,6 +33,8 @@ export default function Page(){
         <li>Pick a template and accent colour, then select <strong>Download PDF</strong> or <strong>Print</strong>.</li>
       </ol>
       <h2>What to include on an invoice</h2>
+      <h3>Example: a freelance design invoice</h3>
+      <p>Fictional example: Cedar Studio bills Juniper Books for two design revisions at $75 each. The subtotal is $150. With a 10% discount and no tax or shipping in this example, the amount due is $135. Add an invoice number, due date and payment instructions before downloading the PDF.</p>
       <ul>
         <li>A unique invoice number, so each invoice can be identified and tracked.</li>
         <li>The invoice date and a due date, for example 14 or 30 days later.</li>
@@ -40,6 +43,7 @@ export default function Page(){
         <li>How to pay: bank details, a payment link or accepted methods.</li>
       </ul>
       <p>Tax rules differ between countries, so check which details your invoices must show where you work.</p>
+      <p>To keep supporting documents together, combine the invoice and a PDF delivery note with <Link href="/tools/merge-pdf">Merge PDF</Link>.</p>
       <h2>Templates and printing</h2>
       <p>Classic uses a coloured table header, Modern a full-width colour band, and Minimal plain black lines. The preview updates as you type and matches the printout. If a client needs a signed copy, sign the downloaded PDF with <Link href="/sign-pdf">Sign PDF</Link>; to check a percentage, use the <Link href="/percentage-calculator">Percentage Calculator</Link>.</p>
     </>}

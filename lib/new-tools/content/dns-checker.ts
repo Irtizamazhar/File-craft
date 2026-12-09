@@ -1,13 +1,13 @@
 import type {ToolContent} from './types';
 
 const content:ToolContent={
-  title:'DNS Checker - Look Up A, AAAA, CNAME, MX, TXT and NS Records',
-  metaDescription:'Look up the A, AAAA, CNAME, MX, TXT and NS records of any domain via Google and Cloudflare DNS-over-HTTPS, and see whether both public resolvers agree.',
-  h1:'DNS Checker',
+  title:"DNS Checker - Online DNS Lookup & Record Check",
+  metaDescription:"Look up A, AAAA, CNAME, MX, TXT and NS records for a domain. Compare results from Google Public DNS and Cloudflare to troubleshoot DNS differences.",
+  h1:"Online DNS Checker & Lookup Tool",
   applicationCategory:'UtilitiesApplication',
   features:['A, AAAA, CNAME, MX, TXT and NS record lookup','Queries Google Public DNS and Cloudflare 1.1.1.1 side by side','Shows when the two resolvers disagree','TTL in readable units and MX priorities sorted','Clear messages for missing domains and DNS errors'],
   intro:[
-    'Check where a domain points, which servers handle its email and which name servers control it. Enter a domain and the checker asks two of the largest public DNS resolvers, Google Public DNS and Cloudflare 1.1.1.1, for each record type.',
+    'Use the online DNS checker to look up where a domain points, which servers receive its email and which name servers it uses. Enter a domain and the checker asks two of the largest public DNS resolvers, Google Public DNS and Cloudflare 1.1.1.1, for each record type.',
     'If the two resolvers return different answers, a recent DNS change may still be spreading. The lookups are sent straight from your browser over encrypted DNS-over-HTTPS.'
   ],
   howToHeading:'How to check DNS records',
@@ -18,6 +18,8 @@ const content:ToolContent={
     'If a badge says the resolvers differ, wait for the TTL to pass and check again.'
   ],
   sections:[
+    {heading:"Example: check an email domain after a change",paragraphs:["Look up MX for the domain where you receive mail. Compare the mail-server names and priorities from both resolvers with the values from your provider. An MX record confirms DNS published an address for routing mail; it does not confirm that a mailbox accepts messages."]},
+    {heading:"Troubleshoot a site that still does not load",paragraphs:["Use the [Website Down Checker](/website-outage-checker) to test HTTP reachability separately. If several sites fail on your connection, try the [Internet Speed Test](/internet-speed-test)."]},
     {heading:'DNS record types',list:[
       'A: the IPv4 address of the website.',
       'AAAA: the IPv6 address of the website.',
@@ -31,6 +33,7 @@ const content:ToolContent={
     ]}
   ],
   faqs:[
+    ["Can this confirm DNS propagation worldwide?","No. It compares two public resolvers. Agreement is useful, but it does not establish what every network or resolver currently sees."],
     ['Why do Google and Cloudflare show different results?','Each resolver caches answers separately. After a DNS change, one may still hold the old record until its TTL expires. Some domains also return different answers by location.'],
     ['What does NXDOMAIN mean?','The domain does not exist in DNS. Check the spelling, or the domain may have expired or not be registered.'],
     ['Why are there no records for a type?','The domain simply has none of that type. For example, many domains have no AAAA (IPv6) record, and a name with a CNAME usually has no other records.'],

@@ -1,13 +1,13 @@
 import type {ToolContent} from './types';
 
 const content:ToolContent={
-  title:'Online ZIP File Creator - Zip Files and Folders',
-  metaDescription:'Create a ZIP file online from files and whole folders. Reorder, rename and organise them, pick the compression level and download the ZIP. Nothing is uploaded.',
-  h1:'Online ZIP File Creator',
+  title:"Free ZIP File Creator - Create ZIP Files Online",
+  metaDescription:"Create a ZIP file online for free. Add files or folders, choose a compression level and download a single archive built in your browser.",
+  h1:"Free Online ZIP File Creator",
   applicationCategory:'UtilitiesApplication',
   features:['Add files and whole folders, keeping their structure','Reorder, rename, move into folders and remove files','Store, Normal (DEFLATE 6) and Maximum (DEFLATE 9) compression','Already-compressed photos, videos and archives stored as they are','Safe, unique file names inside the archive','Progress bar and size saving after creation','Runs in your browser: files are not uploaded'],
   intro:[
-    'A ZIP file packs many files and folders into one download, so they are easier to email, upload or keep together. This tool builds the ZIP in your browser: the files you add are read on your device and are never sent to Editgoo.',
+    'Use this free ZIP file creator to package multiple files or folders into one archive for sharing or storage. This tool builds the ZIP in your browser: the files you add are read on your device and are never sent to Editgoo.',
     'You can add single files or complete folders, change the order, rename entries, put them into folders inside the archive and choose how strongly to compress. Every name is checked so the archive opens cleanly on Windows, macOS and Linux.'
   ],
   howToHeading:'How to create a ZIP file',
@@ -19,6 +19,8 @@ const content:ToolContent={
     'Select Create ZIP, wait for the progress bar to finish, then select Download ZIP.'
   ],
   sections:[
+    {heading:"Create a ZIP to share project files",paragraphs:["For a handoff, add a brief, a CSV report and a folder of screenshots. Give the archive a name such as project-handoff.zip and choose Normal compression. The CSV may shrink more than the screenshots; the main benefit is one download that keeps the files together."]},
+    {heading:"Prepare files before archiving",paragraphs:["Use the [Batch File Renamer](/batch-file-renamer) when a group of photos needs consistent names before you add those files to the archive."]},
     {heading:'Which compression level should I use?',list:[
       'Normal (DEFLATE level 6) is the right choice for most files. It is fast and makes text, documents and spreadsheets much smaller.',
       'Maximum (DEFLATE level 9) squeezes out a little more, usually only a few per cent, and takes longer.',
@@ -31,6 +33,7 @@ const content:ToolContent={
     ]}
   ],
   faqs:[
+    ["Is creating a ZIP the same as reducing the size of each file?","No. The ZIP is a single container. Your original files remain separate entries inside it, and already-compressed media may show little or no size reduction."],
     ['Are my files uploaded to a server?','No. The ZIP is created by JavaScript in your browser tab. Your files are read from your device and the finished archive is saved straight to your downloads folder. Editgoo never receives them.'],
     ['Why is my ZIP not much smaller than the original files?','ZIP compression works well on text, documents and spreadsheets, but photos, videos, music and other archives are already compressed. Their size hardly changes, which is normal. The result panel shows how much was saved.'],
     ['Can I add a whole folder with subfolders?','Yes. Use Choose a folder, or drag the folder onto the box. The files keep their folder structure inside the ZIP. Empty folders are skipped because they contain no files.'],

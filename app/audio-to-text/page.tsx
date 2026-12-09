@@ -3,10 +3,11 @@ import ToolPage,{toolMetadata} from '@/components/everyday-tools/ToolPage';
 import AudioToText from '@/components/everyday-tools/AudioToText';
 
 const slug='audio-to-text';
-const description='Transcribe MP3, WAV, M4A and other audio to text with the Whisper speech recognition model, in your browser. Choose the language, edit, copy or download TXT.';
-export const metadata=toolMetadata(slug,'Audio to Text - Free Speech to Text Transcription',description);
+const description='Convert audio recordings to text in your browser. Transcribe supported MP3, WAV and other files, then edit, copy or download your transcript as TXT.';
+export const metadata=toolMetadata(slug,'Audio to Text Converter - Transcribe Audio Online',description);
 
 const faqs:[string,string][]=[
+  ['Can I transcribe directly from my microphone?','No. Record the audio first, then select the saved recording. The converter does not provide live captions or microphone transcription.'],
   ['Is my recording uploaded?','No. Speech recognition runs in your browser with OpenAI’s Whisper model. The model files are downloaded from Editgoo the first time (about 77 MB, then cached by your browser), and your audio never leaves your device.'],
   ['How accurate is the transcript?','Clear speech with little background noise is usually transcribed well. Accuracy drops with music, several people talking at once, strong accents, poor microphones or specialist vocabulary, and names are often misspelled. Always read the transcript before relying on it.'],
   ['Which languages are supported?','Whisper recognises many languages. The list includes English, Urdu, Hindi, Arabic, Bengali, Spanish, French, German, Chinese, Japanese and more, and Detect automatically chooses the language from the first part of the recording. Accuracy is highest for widely spoken languages.'],
@@ -16,7 +17,7 @@ const faqs:[string,string][]=[
 ];
 
 export default function Page(){
-  return <ToolPage slug={slug} description={description} applicationCategory="UtilitiesApplication"
+  return <ToolPage slug={slug} heading="Online Audio to Text Converter" description={description} applicationCategory="UtilitiesApplication"
     features={['Whisper speech recognition in the browser','25 languages with automatic detection','MP3, WAV, M4A, OGG, FLAC and MP4 sound','Live progress with text as it is recognised','Editable transcript, copy and TXT download','No upload']}
     faqs={faqs} related={['mp4-to-mp3','audio-cutter','word-counter']}
     article={<>
@@ -30,6 +31,8 @@ export default function Page(){
         <li>Read and correct the transcript, then copy it or download it as a TXT file.</li>
       </ol>
       <h2>Tips for better transcripts</h2>
+      <h3>Example: transcribe a recorded interview</h3>
+      <p>Choose the recording and its spoken language. Once the transcript appears, replay any unclear passages and check names, numbers and specialist terms before sharing. To compare the draft and your corrected copy, use the <Link href="/text-difference-checker">Text Difference Checker</Link>.</p>
       <ul>
         <li>Choose the language instead of automatic detection when you know it.</li>
         <li>Recordings made close to the speaker, without music, give the best results.</li>
@@ -37,7 +40,7 @@ export default function Page(){
         <li>For a video, extract its sound with <Link href="/mp4-to-mp3">MP4 to MP3</Link>, or choose the MP4 directly.</li>
       </ul>
       <h2>How it works</h2>
-      <p>The recording is converted to 16 kHz mono audio and split into pieces of up to 30 seconds, cut at quiet moments so words are not split. Each piece is analysed by the Whisper base model, which writes out the words with punctuation. Silent pieces are skipped so the model does not invent text. Count the words of your transcript with the <Link href="/word-counter">Word Counter</Link>.</p>
+      <p>The converter works from an existing file rather than a live microphone. The browser decodes the recording to mono audio and the recognition model processes it in segments. Review the editable text for mistakes and count the words with the <Link href="/word-counter">Word Counter</Link>.</p>
     </>}
     aside={<>
       <h2>At a glance</h2>

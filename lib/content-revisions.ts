@@ -10,8 +10,19 @@ const phaseFiveToolSeo='2026-11-30T16:36:02Z';
 const phaseSevenBToolSeo='2026-12-03';
 const phaseEightToolSeo='2026-12-04';
 const phaseTenAToolSeo='2026-12-07';
+const phaseElevenBToolSeo='2026-12-09';
 
 export const contentRevisions:Readonly<Partial<Record<string,string>>>={
+  '/spell-checker':phaseElevenBToolSeo,
+  '/zip-file-creator':phaseElevenBToolSeo,
+  '/invoice-generator':phaseElevenBToolSeo,
+  '/flowchart-maker':phaseElevenBToolSeo,
+  '/website-outage-checker':phaseElevenBToolSeo,
+  '/audio-to-text':phaseElevenBToolSeo,
+  '/dns-checker':phaseElevenBToolSeo,
+  '/dead-pixel-test':phaseElevenBToolSeo,
+  '/presentation-maker':phaseElevenBToolSeo,
+  '/avatar-maker':phaseElevenBToolSeo,
   '/sign-pdf':phaseTenAToolSeo,
   '/citation-generator':phaseTenAToolSeo,
   '/mouse-tester':phaseTenAToolSeo,

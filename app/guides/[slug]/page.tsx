@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {getGuide,guides} from '@/lib/guides';
-import {getTool} from '@/lib/tools';
-import {directoryTools} from '@/lib/directory';
+import {requireDirectoryTool} from '@/lib/tool-recommendations';
+import WorkflowLinks from '@/components/WorkflowLinks';
 import {siteUrl} from '@/lib/site';
 import {breadcrumbs,editgooOrganizationId,pageMetadata} from '@/lib/seo';
 import {guideDescriptions} from '@/lib/seo-descriptions';
@@ -16,7 +16,8 @@ export async function generateMetadata({params:pendingParams}:{params:Promise<{s
 }
 export default async function GuidePage({params:pendingParams}:{params:Promise<{slug:string}>}){const params=await pendingParams;
  const guide=getGuide(params.slug);if(!guide)notFound();
- const primaryTool=guide.toolSlug?directoryTools.find(tool=>tool.slug===guide.toolSlug):undefined;
+ const primaryTool=guide.toolSlug?requireDirectoryTool(guide.toolSlug):undefined;
+ const relatedTools=[...new Set(guide.related)].filter(slug=>slug!==guide.toolSlug).map(requireDirectoryTool);
  const data={'@context':'https://schema.org','@type':'Article',headline:guide.title,description:guide.description,dateModified:guide.updated,datePublished:guide.updated,author:{'@type':'Organization','@id':editgooOrganizationId,name:'Editgoo'},publisher:{'@type':'Organization','@id':editgooOrganizationId,name:'Editgoo'},mainEntityOfPage:`${siteUrl}/guides/${guide.slug}`};
  return <><JsonLd data={[data,breadcrumbs([{name:'Guides',path:'/blog'},{name:guide.title,path:'/guides/'+guide.slug}])]}/>
  <section className="subpage-hero"><div className="container"><span className="eyebrow">EDITGOO GUIDES / {guide.category.toUpperCase()}</span><h1>{guide.title}</h1><p>{guide.description}</p></div></section>
@@ -36,11 +37,13 @@ export default async function GuidePage({params:pendingParams}:{params:Promise<{
     </section>:null}
    </article>
    <aside className="guide-aside">
-    <h2>{guide.related.length?'Related tools':'More guides'}</h2>
-    {guide.related.map(slug=>{const tool=getTool(slug);return tool?<Link href={'/tools/'+slug} key={slug}>{tool.name} →</Link>:null})}
+    <h2>{relatedTools.length?'Related tools':'More guides'}</h2>
+    {relatedTools.map(tool=><Link href={tool.path} key={tool.path}>{tool.slug==='image-to-text'?'Extract text from a scan saved as an image':tool.name} →</Link>)}
     <Link href="/blog">All guides →</Link>
     {!guide.toolSlug&&<p>Always review converted documents before relying on important output.</p>}
    </aside>
   </div>
- </section></>
+ </section>
+ <WorkflowLinks path={'/guides/'+guide.slug}/>
+ </>
 }

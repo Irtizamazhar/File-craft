@@ -30,7 +30,7 @@ export const contentRevisions:Readonly<Partial<Record<string,string>>>={
   '/scientific-calculator':phaseEightToolSeo,
   '/online-timer':phaseEightToolSeo,
   '/online-stopwatch':phaseEightToolSeo,
-  '/resume-builder':phaseEightToolSeo,
+  '/resume-builder':'2026-12-06', // ee7823f
   '/webp-to-png':phaseEightToolSeo,
   '/word-counter':phaseSevenBToolSeo,
   '/tools/split-pdf':phaseSevenBToolSeo,

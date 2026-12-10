@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {ArrowRight} from 'lucide-react';
 import WorkspaceHeader from '@/components/tool-workspace/WorkspaceHeader';
 import Faq from '@/components/Faq';
+import WorkflowLinks from '@/components/WorkflowLinks';
 import {ToolCard} from '@/components/ToolCard';
 import {directoryTools} from '@/lib/directory';
 import {everydayTool} from '@/lib/everyday-tools/registry';
@@ -49,6 +50,7 @@ export default function ToolPage({slug,heading,description,applicationCategory,f
       </div>
     </section>
     <Faq items={faqs}/>
+    <WorkflowLinks path={tool.path}/>
     <section className="related-section">
       <div className="container">
         <div className="section-heading"><div><span className="eyebrow">KEEP GOING</span><h2>More free tools.</h2></div><Link href="/tools" className="inline-link">View all tools <ArrowRight size={17}/></Link></div>

@@ -5,7 +5,7 @@ const content:ToolContent={
   metaDescription:"Create a professional resume online with Editgoo's free resume builder. Customize your personal details, education, skills and work experience.",
   h1:'Free Online Resume Builder',
   applicationCategory:'BusinessApplication',
-  features:['Classic, Modern and Compact templates','Editable and reorderable resume sections','Live A4 or US Letter preview','PDF download and JSON import/export','Draft saved in browser storage'],
+  features:['Import resume text from PDF, DOCX or TXT','112 designs across seven layouts and 16 colors','Editable and reorderable resume sections','Live A4 or US Letter preview','PDF download and JSON import/export','Draft saved in browser storage'],
   intro:['Build a resume around the role you want. Enter the details that matter for that application, choose a layout and check the page-by-page preview as you edit.'],
   howToHeading:'How to create and download a resume',
   steps:['Choose Update existing resume to upload your current resume (PDF, Word or text) and have the fields filled in, or Create custom resume to start from scratch. Add your name, contact details and target job title.','Fill in your experience, education and skills. Add projects, certifications, languages or a custom section when relevant.','Choose one of 112 designs (7 layouts in 16 colours) and adjust the accent colour, font and paper size. Reorder sections to put the strongest evidence first.','Review every preview page for spacing, dates, spelling and contact details. Download the PDF for submitting, or save a JSON copy to import and edit later.'],

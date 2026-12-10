@@ -1,3 +1,4 @@
+import WorkflowLinks from '@/components/WorkflowLinks';
 ﻿import type {Metadata} from 'next';
 import Link from 'next/link';
 import {Gauge} from 'lucide-react';
@@ -41,5 +42,6 @@ export default function InternetSpeedTestPage(){
       <div className="internet-instructions"><h2>How to check your internet speed</h2><p>Connect the device to the network you want to test. Pause large transfers, review the data notice and select Start Test. Keep this tab open while Editgoo measures download and then upload.</p><h2>How to read your speed test results</h2><p>Download speed measures incoming data. Upload speed matters when sending files or video. Ping is round-trip delay, and jitter describes how that delay varies. If a large video is slow to send, try <Link href="/video-compressor">compressing the video</Link> before uploading it.</p><p>For a side-by-side Wi-Fi and Ethernet comparison, read <Link href="/guides/how-to-check-internet-speed">how to check your internet speed and understand the results</Link>.</p></div>
     </section>
     <Faq items={faqs}/>
+    <WorkflowLinks path={path}/>
   </>;
 }

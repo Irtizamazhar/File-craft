@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import AllToolsDirectory from '@/components/AllToolsDirectory';
 import JsonLd from '@/components/JsonLd';
+import WorkflowLinks from '@/components/WorkflowLinks';
 import {directoryCategories,directoryGroups,orderedDirectoryTools} from '@/lib/directory';
 import {itemList,pageMetadata} from '@/lib/seo';
 
@@ -17,5 +18,6 @@ export default async function Tools({searchParams}:{searchParams:Promise<{catego
   return <>
     {category==='All Tools'&&group==='All tools'&&<JsonLd data={itemList('All Editgoo tools',orderedDirectoryTools)}/>}
     <AllToolsDirectory key={category+' '+group} initialCategory={category} initialGroup={group}/>
+    <WorkflowLinks path="/tools"/>
   </>;
 }

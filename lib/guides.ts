@@ -1,6 +1,8 @@
+import {phase12eGuides} from './phase12e-guides';
+
 export type Guide = {
  slug:string; title:string; description:string; updated:string; category:string;
- sections:{heading:string; paragraphs:string[]; steps?:string[]}[];
+ sections:{heading:string; paragraphs:string[]; steps?:string[]; links?:{href:string;label:string}[]}[];
  related:string[];
  toolSlug?:string;
  faqs?:{question:string;answer:string}[];
@@ -131,5 +133,6 @@ export const guides: Guide[] = [
    {question:'What if the image contains two languages?',answer:'Choose one language per run. If the languages are in separate blocks, crop each block and run it with the matching setting. Proofread mixed-script words, names and numbers manually.'},
   ],
  },
+ ...phase12eGuides,
 ];
 export function getGuide(slug:string){return guides.find(g=>g.slug===slug)}

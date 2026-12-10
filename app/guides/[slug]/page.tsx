@@ -25,11 +25,12 @@ export default async function GuidePage({params:pendingParams}:{params:Promise<{
   <div className="container guide-layout">
    <article className="guide-article">
     <p className="guide-updated">Updated {guide.updated} · Original Editgoo guide</p>
-    {guide.sections.map(({heading,paragraphs,steps},index)=><section key={heading}>
+    {guide.sections.map(({heading,paragraphs,steps,links},index)=><section key={heading}>
      <h2>{heading}</h2>
      {paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
      {index===0&&primaryTool&&<p>Open <Link className="inline-link" href={primaryTool.path}>{primaryTool.name}</Link> to follow the steps below.</p>}
      {steps&&<ol>{steps.map(step=><li key={step}>{step}</li>)}</ol>}
+     {links?.map(({href,label})=><p key={href}><Link className="inline-link guide-context-link" href={href} prefetch={false}>{label}</Link></p>)}
     </section>)}
     {guide.faqs?.length?<section>
      <h2>Frequently asked questions</h2>

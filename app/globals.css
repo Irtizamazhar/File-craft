@@ -15,6 +15,7 @@
 .guide-article{max-width:790px;font-size:16px;line-height:1.78;color:#43505a}
 .guide-article h2{font-size:clamp(23px,3vw,29px);line-height:1.25;color:#172234;margin:36px 0 14px}
 .guide-article p{margin-bottom:18px}
+.guide-context-link{display:inline;white-space:normal;overflow-wrap:anywhere}
 .guide-article ol{padding-left:26px;margin:17px 0 26px}
 .guide-article li{margin-bottom:9px}
 .guide-updated{font-size:13px;color:#6b7587}

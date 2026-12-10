@@ -59,7 +59,7 @@ export const contentRevisions:Readonly<Partial<Record<string,string>>>={
   '/contact':supportEmailUpdate,
   '/privacy':supportEmailUpdate,
   '/terms':supportEmailUpdate,
-  '/blog':guideLinks,
+  '/blog':'2026-12-11',
   '/edit-pdf':guideLinks,
   '/image-to-text':guideLinks,
   '/internet-speed-test':guideLinks,

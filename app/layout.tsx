@@ -41,6 +41,7 @@ export const metadata: Metadata = {
   icons: {icon:[{url:'/favicon-32.png',sizes:'32x32',type:'image/png'},{url:'/icon-192.png',sizes:'192x192',type:'image/png'}],apple:'/apple-touch-icon.png'},
   other: {
     'google-adsense-account':'ca-pub-6568259874433864',
+    monetag:'09084c5029a6c6eb0d10efbbbe1fe8c1',
     ...(sitePublic && process.env.EDITGOO_BUILD_SHA ? {'editgoo-release':process.env.EDITGOO_BUILD_SHA} : {}),
   },
   ...(googleVerification ? { verification: {google:googleVerification} } : {})

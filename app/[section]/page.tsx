@@ -13,6 +13,7 @@ import {matchesCategory,tools} from '@/lib/tools';
 import {catalogSections,contentPages,sectionIds,isSection} from '@/lib/site-pages';
 import {itemList,pageMetadata} from '@/lib/seo';
 import {sectionDescriptions} from '@/lib/seo-descriptions';
+import {getCategoryContent} from '@/lib/category-content';
 
 // Unknown sections render on demand and resolve to the 404 page through notFound().
 // (dynamicParams=false made unknown paths throw NoFallbackError during ISR revalidation.)
@@ -38,7 +39,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const canonical='/'+section;
   const catalog=catalogSections[section],page=contentPages[section],component=componentMeta[section];
   const title=catalog?.metaTitle||page?.metaTitle||component.title;
-  const description=sectionDescriptions[section]??(catalog?.subtitle||page?.description||component.description);
+  const description=getCategoryContent(section)?.description??sectionDescriptions[section]??(catalog?.subtitle||page?.description||component.description);
   return pageMetadata({title,description,path:canonical});
 }
 
@@ -49,7 +50,14 @@ export default async function Section({params}:Props){
   const catalog=catalogSections[id];
   if(catalog){
     const entries=tools.filter(tool=>matchesCategory(tool,catalog.category)).map(tool=>({name:tool.name,path:'/tools/'+tool.slug}));
-    return <><JsonLd data={itemList(catalog.metaTitle,entries)}/><section className="subpage-hero"><div className="container"><span className="eyebrow">{catalog.eyebrow}</span><h1>{catalog.title}</h1><p>{catalog.subtitle}</p></div></section><ToolCatalog heading={false} initial={catalog.category}/><WorkflowLinks path={'/'+id}/></>;
+    const editorial=getCategoryContent(id);
+    return <>
+      <JsonLd data={itemList(catalog.metaTitle,entries)}/>
+      <section className="subpage-hero"><div className="container"><span className="eyebrow">{catalog.eyebrow}</span><h1>{editorial?.heading??catalog.title}</h1><p>{catalog.subtitle}</p></div></section>
+      <ToolCatalog heading={false} initial={catalog.category}/>
+      {editorial&&<section className="simple-section"><article className="container narrow guide-article">{editorial.article}</article></section>}
+      <WorkflowLinks path={'/'+id}/>
+    </>;
   }
   if(id==='pricing')return <Pricing/>;
   if(id==='faq')return <><section className="subpage-hero"><div className="container"><span className="eyebrow">FAQ</span><h1>Good questions. Clear answers.</h1><p>The essentials about Editgoo tools, your files and your account. For step-by-step help, see the <Link href="/help">help centre</Link>.</p></div></section><Faq items={siteQuestions}/></>;

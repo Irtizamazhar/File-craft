@@ -13,6 +13,10 @@ const phaseTenAToolSeo='2026-12-07';
 const phaseElevenBToolSeo='2026-12-09';
 
 export const contentRevisions:Readonly<Partial<Record<string,string>>>={
+  '/pdf-tools':'2026-12-10',
+  '/image-tools':'2026-12-10',
+  '/document-tools':'2026-12-10',
+  '/convert-tools':'2026-12-10',
   '/spell-checker':phaseElevenBToolSeo,
   '/zip-file-creator':phaseElevenBToolSeo,
   '/invoice-generator':phaseElevenBToolSeo,

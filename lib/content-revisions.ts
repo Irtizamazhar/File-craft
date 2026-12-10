@@ -13,6 +13,15 @@ const phaseTenAToolSeo='2026-12-07';
 const phaseElevenBToolSeo='2026-12-09';
 
 export const contentRevisions:Readonly<Partial<Record<string,string>>>={
+  '/tools/extract-pdf-pages':'2026-12-10',
+  '/tools/remove-blank-pages':'2026-12-10',
+  '/tools/pdf-to-text':'2026-12-10',
+  '/tools/pdf-to-png':'2026-12-10',
+  '/tools/pdf-to-excel':'2026-12-10',
+  '/tools/image-to-pdf':'2026-12-10',
+  '/tools/png-to-webp':'2026-12-10',
+  '/tools/png-to-jpg':'2026-12-10',
+  '/tools/rotate-image':'2026-12-10',
   '/pdf-tools':'2026-12-10',
   '/image-tools':'2026-12-10',
   '/document-tools':'2026-12-10',

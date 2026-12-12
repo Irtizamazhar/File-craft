@@ -1,0 +1,18 @@
+/* Read Aloud popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.tts-now{display:flex;flex-direction:column;gap:8px;padding:12px}
+.tts-now-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#status.speaking{background:var(--success-soft);color:var(--success)}
+#status.paused{background:var(--warning-soft);color:var(--warning)}
+#status.error{background:#ffe4e7;color:var(--danger)}
+.tts-sentence{margin:0;font-size:12.5px;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.tts-progress{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.tts-progress span{display:block;height:100%;width:0;background:var(--coral);transition:width .2s}
+.tts-controls{display:flex;align-items:center;justify-content:center;gap:10px}
+.tts-play{min-width:112px}
+.tts-play .i-play{display:none}
+.tts-play.is-paused .i-play{display:block}
+.tts-play.is-paused .i-pause{display:none}
+.tts-slider{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px}
+.tts-slider .eg-range{grid-column:1/-1}
+.tts-slider output{font-size:12px;font-weight:700;color:var(--muted)}
+.tts-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}

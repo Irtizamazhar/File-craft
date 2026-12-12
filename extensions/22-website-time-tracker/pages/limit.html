@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily limit reached – Editgoo Time Tracker</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="limit.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Website Time Tracker</h1>
+  </header>
+  <main class="eg-container narrow">
+    <section class="eg-card limit-card">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></div>
+      <h2 id="headline">Daily limit reached</h2>
+      <p class="lead" id="summary"></p>
+      <p class="eg-muted" id="reset"></p>
+      <div class="actions">
+        <button class="eg-btn eg-btn-dark" id="close" type="button">Close this tab</button>
+        <a class="eg-btn eg-btn-primary" id="continue" hidden>Continue to the site</a>
+      </div>
+    </section>
+    <section class="eg-card change">
+      <h3>Change the limit</h3>
+      <form id="form" class="eg-row" novalidate>
+        <input class="eg-input" id="minutes" type="number" min="1" max="1440" step="1" aria-label="Minutes per day">
+        <span class="eg-muted">minutes a day</span>
+        <button class="eg-btn" id="save" type="submit">Save</button>
+        <button class="eg-btn eg-btn-ghost" id="remove" type="button">Remove limit</button>
+      </form>
+      <p class="eg-small eg-muted" id="change-note"></p>
+    </section>
+  </main>
+  <script src="../ui/ui.js"></script>
+  <script src="../js/time-utils.js"></script>
+  <script src="limit.js"></script>
+</body>
+</html>

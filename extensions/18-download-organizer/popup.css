@@ -1,0 +1,22 @@
+/* Download Organizer popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.do-switch-card{display:flex;flex-direction:column;gap:6px;padding:12px 14px}
+.do-where{margin:0 0 0 43px;word-break:break-word}
+.do-list{max-height:330px}
+.do-item{align-items:flex-start}
+.do-ext{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:800 9.5px/1 var(--font);letter-spacing:.02em;text-transform:uppercase;color:#fff;background:#8b93a7}
+.do-ext[data-cat="Images"]{background:#f04457}
+.do-ext[data-cat="Documents"]{background:#2f6fde}
+.do-ext[data-cat="Archives"]{background:#9a5b00}
+.do-ext[data-cat="Audio"]{background:#7c4dd6}
+.do-ext[data-cat="Video"]{background:#d52e43}
+.do-ext[data-cat="Programs"]{background:#11182e}
+.do-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.do-name{font-weight:700;font-size:12.5px}
+.do-meta{font-size:11.5px;color:var(--muted)}
+.do-meta .do-folder{color:var(--ink)}
+.do-state-error{color:var(--danger)}
+.do-progress{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}
+.do-progress span{display:block;height:100%;background:var(--coral);width:0}
+.do-actions{display:flex;gap:0;flex:none;margin-top:1px}
+.do-actions .eg-icon-btn{width:26px;height:26px}
+.do-actions .eg-icon-btn svg{width:15px;height:15px}

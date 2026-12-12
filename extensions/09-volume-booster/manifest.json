@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Volume Booster – Increase Sound up to 600%",
+  "short_name": "Editgoo Volume Booster",
+  "description": "Volume Booster raises or lowers the sound of one tab from 0% to 600%, with a soft limiter, mute buttons and a list of audio tabs.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "author": "Editgoo",
+  "homepage_url": "https://www.editgoo.com/",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Editgoo Volume Booster",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "tabs",
+    "storage"
+  ]
+}

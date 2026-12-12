@@ -1,0 +1,11 @@
+/* Editgoo Highlighter: highlight marks on the page. The palette and toolbar live in a shadow root (see highlighter.js). */
+mark.eg-hl{color:inherit !important;border-radius:2px;padding:0 !important;margin:0 !important;cursor:pointer;box-shadow:none;text-decoration:inherit}
+mark.eg-hl[data-color="yellow"]{background:rgba(255,235,59,.55) !important}
+mark.eg-hl[data-color="green"]{background:rgba(129,199,132,.5) !important}
+mark.eg-hl[data-color="blue"]{background:rgba(100,181,246,.45) !important}
+mark.eg-hl[data-color="pink"]{background:rgba(244,143,177,.5) !important}
+mark.eg-hl[data-color="purple"]{background:rgba(186,104,200,.4) !important}
+mark.eg-hl.eg-hl-note{border-bottom:2px dotted rgba(0,0,0,.45)}
+mark.eg-hl.eg-hl-flash{animation:eg-hl-flash 1s ease-in-out 2}
+@keyframes eg-hl-flash{50%{outline:3px solid rgba(255,107,53,.85);outline-offset:1px}}
+@media print{mark.eg-hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

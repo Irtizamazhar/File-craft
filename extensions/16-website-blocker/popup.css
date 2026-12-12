@@ -1,0 +1,33 @@
+/* Site Blocker popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.wb-timer{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;text-align:center}
+.wb-timer[data-phase="focus"]{background:var(--blush);border-color:var(--coral-soft)}
+.wb-timer[data-phase="short"],.wb-timer[data-phase="long"]{background:var(--success-soft);border-color:#cbe7d4}
+.wb-timer-top{display:flex;gap:8px;align-items:baseline;justify-content:center;flex-wrap:wrap}
+.wb-phase{font-weight:750;font-size:13px}
+.wb-timer[data-phase="focus"] .wb-phase{color:var(--coral-dark)}
+.wb-timer[data-phase="short"] .wb-phase,.wb-timer[data-phase="long"] .wb-phase{color:var(--success)}
+.wb-clock{font-size:40px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.wb-timer-btns{justify-content:center}
+.wb-status{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.wb-state{font-weight:750;font-size:13.5px}
+.wb-panel{display:flex;flex-direction:column;gap:9px}
+.wb-sites{max-height:190px}
+.wb-site{gap:8px}
+.wb-site .eg-icon-btn{width:26px;height:26px}
+.wb-site .eg-icon-btn svg{width:15px;height:15px}
+.wb-access{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.wb-access p{margin:0;font-size:12px}
+.wb-modes{display:flex;flex-direction:column;gap:6px}
+.wb-schedule{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--soft)}
+.wb-schedule[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.wb-days{display:flex;gap:4px;flex-wrap:wrap}
+.wb-day{min-width:38px;padding:5px 6px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;font:inherit;font-size:12px;font-weight:650;cursor:pointer;color:var(--muted)}
+.wb-day[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+.wb-day:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.wb-ranges{display:flex;flex-direction:column;gap:6px}
+.wb-range{display:flex;align-items:center;gap:6px}
+.wb-range .eg-input{width:auto;flex:1;padding:5px 8px}
+.wb-range .eg-icon-btn{width:26px;height:26px;flex:none}
+.wb-range .eg-icon-btn svg{width:15px;height:15px}
+.eg-switch input:disabled+span{opacity:.45;cursor:not-allowed}
+.wb-site .eg-icon-btn:disabled,.wb-range .eg-icon-btn:disabled{opacity:.35;cursor:not-allowed}

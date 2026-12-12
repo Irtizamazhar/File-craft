@@ -1,0 +1,17 @@
+/* History Cleaner popup. Shared styles live in ui/brand.css (do not edit that copy). */
+#app{display:flex;flex-direction:column;gap:12px}
+.hc-panel{display:flex;flex-direction:column;gap:12px}
+.hc-access{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.hc-access-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--blush);color:var(--coral-dark)}
+.hc-access-icon svg{width:20px;height:20px}
+.hc-h2{font-size:15px}
+.hc-site{padding:11px 12px}
+.hc-site-host{font-weight:750;font-size:14px}
+.hc-results{max-height:290px}
+.hc-result{align-items:flex-start;cursor:pointer}
+.hc-result input{margin-top:3px;accent-color:var(--coral)}
+.hc-result-body{display:flex;flex-direction:column;min-width:0;flex:1}
+.hc-result-title{font-weight:650;font-size:12.5px}
+.hc-result-url{font-size:11px;color:var(--muted)}
+.eg-btn[data-armed="1"]{background:var(--danger);border-color:var(--danger);color:#fff}
+.hc-keep{justify-content:space-between}

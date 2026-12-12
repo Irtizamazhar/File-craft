@@ -1,0 +1,28 @@
+{
+  "name": "editgoo-extensions-dev-tools",
+  "private": true,
+  "description": "Development-only tools for the Editgoo Chrome extensions: icon generation, browser smoke tests and the source packages of the libraries copied into extension lib/ folders. Not part of the website and never shipped as a whole.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "@tesseract.js-data/ara": "^1.0.0",
+    "@tesseract.js-data/deu": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/fra": "^1.0.0",
+    "@tesseract.js-data/hin": "^1.0.0",
+    "@tesseract.js-data/spa": "^1.0.0",
+    "@tesseract.js-data/urd": "^1.0.0",
+    "diff": "^9.0.0",
+    "fflate": "^0.8.4",
+    "lucide-static": "^1.89.0",
+    "mediabunny": "^1.66.7",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "playwright-core": "^1.66.0",
+    "puppeteer-core": "^26.1.0",
+    "qrcode-generator": "^2.0.4",
+    "sharp": "^0.35.6",
+    "tesseract.js": "^7.0.0",
+    "tesseract.js-core": "^7.0.0"
+  }
+}

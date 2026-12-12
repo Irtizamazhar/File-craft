@@ -1,0 +1,28 @@
+/* Diff views (popup + full page). Green = added, red = removed. */
+.dv-table{border-collapse:collapse;width:100%;table-layout:fixed;font:12px/1.55 var(--mono);color:var(--ink)}
+.dv-col-no{width:46px}
+.dv-col-sign{width:20px}
+.dv-table td{padding:0 8px;vertical-align:top}
+.dv-no{color:#8a909e;text-align:right;white-space:nowrap;user-select:none;font-size:11px}
+.dv-sign{color:#8a909e;user-select:none;padding:0 4px!important;text-align:center}
+.dv-code{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.dv-split .dv-code:nth-child(2){border-right:1px solid var(--line)}
+.dv-del{background:#ffebe9}
+.dv-ins{background:#e6ffec}
+.dv-del.dv-no,.dv-del.dv-sign{background:#ffd7d5;color:#a4313d}
+.dv-ins.dv-no,.dv-ins.dv-sign{background:#ccffd8;color:#18733a}
+.dv-empty{background:repeating-linear-gradient(-45deg,#f7f5f6,#f7f5f6 6px,#fbfafb 6px,#fbfafb 12px)}
+.dv-del-word{background:#ffb8b5;border-radius:2px}
+.dv-ins-word{background:#9be9a8;border-radius:2px}
+.dv-ignored .dv-code{color:var(--muted)}
+.dv-fold td{padding:3px 8px;background:#f4f1f8;text-align:center}
+.dv-fold-btn{border:0;background:transparent;color:#5b4fa0;font:700 11.5px var(--font);cursor:pointer;padding:2px 8px;border-radius:6px}
+.dv-fold-btn:hover{background:#e7e1f5}
+.dv-text{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-size:13px;line-height:1.65}
+.dv-del-text{background:#ffd7d5;color:#82071e;text-decoration:line-through;text-decoration-color:rgba(130,7,30,.55);border-radius:2px}
+.dv-ins-text{background:#ccffd8;color:#055d20;text-decoration:none;border-radius:2px}
+.dv-panes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dv-pane{min-width:0;border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;background:#fff}
+.dv-pane-title{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.dv-stat-add{background:var(--success-soft);color:var(--success)}
+.dv-stat-del{background:#ffe4e7;color:var(--danger)}

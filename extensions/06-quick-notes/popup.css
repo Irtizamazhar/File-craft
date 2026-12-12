@@ -1,0 +1,62 @@
+/* Quick Notes popup. Shared styles live in ui/brand.css (do not edit that copy). */
+body.eg-popup{display:flex;flex-direction:column;height:500px;overflow:hidden}
+.eg-main{flex:1;min-height:0}
+
+/* search */
+.search-box{position:relative;display:block}
+.search-box svg{position:absolute;left:9px;top:50%;width:15px;height:15px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-box .eg-input{padding-left:30px}
+
+/* tag filter chips */
+.tag-filter{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin;flex:none}
+.filter-chip{flex:none;border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.filter-chip:hover{border-color:var(--ink);color:var(--ink)}
+.filter-chip[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.filter-chip .n{opacity:.7;font-weight:600;margin-left:3px}
+
+/* note list */
+.notes{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;margin:0 -4px;padding:0 4px 4px}
+.note-item{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:9px 11px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.note-item:hover{border-color:var(--line-strong);box-shadow:var(--shadow-sm)}
+.note-item.pinned{border-color:#f6c3ca;background:#fffafb}
+.note-top{display:flex;align-items:center;gap:6px;min-width:0}
+.note-title{font-weight:750;font-size:13px;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-date{flex:none;font-size:11px;color:var(--muted)}
+.pin-mark{flex:none;width:13px;height:13px;color:var(--coral)}
+.note-snippet{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-tags{display:flex;gap:4px;flex-wrap:wrap}
+.note-tags .eg-badge{font-size:10.5px;padding:1px 7px}
+.list-empty{margin-top:4px}
+
+/* editor */
+.editor-bar{display:flex;align-items:center;gap:6px;flex:none}
+.editor-bar #back{padding-left:4px}
+.save-state{font-size:11.5px;color:var(--muted);margin-left:auto}
+.save-state.ok{color:var(--success)}
+.editor-actions{display:flex;gap:2px;align-items:center}
+#pin[aria-pressed=true]{color:var(--coral);background:var(--blush)}
+.icon-danger:hover{color:var(--danger);background:#fff0f2}
+#body{flex:1;min-height:200px;resize:none;font-size:13.5px;line-height:1.55}
+.tags-editor{display:flex;flex-wrap:wrap;align-items:center;gap:5px;border:1px solid var(--line-strong);border-radius:9px;padding:5px 8px;min-height:36px;background:#fff;flex:none}
+.tags-editor:focus-within{border-color:var(--coral);box-shadow:0 0 0 3px rgba(240,68,87,.15)}
+.tag-icon{width:14px;height:14px;color:var(--muted);flex:none}
+.chips{display:contents}
+.chip{display:inline-flex;align-items:center;gap:2px;padding:1px 4px 1px 8px;border-radius:999px;background:var(--blush);color:var(--coral-dark);font-size:11.5px;font-weight:700}
+.chip button{display:inline-grid;place-items:center;width:16px;height:16px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;padding:0;font-size:13px;line-height:1}
+.chip button:hover{background:#f9c9cf}
+#tag-input{flex:1;min-width:90px;border:0;outline:none;padding:3px 2px;font-size:12.5px;background:transparent}
+#tag-input::-webkit-calendar-picker-indicator{display:none!important}
+.meta{margin:0;font-size:11.5px;color:var(--muted);flex:none;display:flex;gap:6px;flex-wrap:wrap}
+.meta a{display:inline-flex;align-items:center;gap:3px}
+
+/* small dropdown menus */
+.menu-wrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 4px);z-index:40;min-width:190px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:5px;display:flex;flex-direction:column}
+.menu-label{margin:2px 8px 4px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.menu button{border:0;background:transparent;text-align:left;padding:7px 9px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer}
+.menu button:hover,.menu button:focus-visible{background:var(--blush)}
+
+/* undo bar */
+.undo-bar{position:fixed;left:12px;right:12px;bottom:44px;z-index:50;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:10px;padding:8px 8px 8px 13px;box-shadow:var(--shadow);font-size:12.5px;font-weight:600}
+.undo-bar span{flex:1}
+.undo-bar .eg-btn{background:#fff;color:var(--ink);border-color:#fff}

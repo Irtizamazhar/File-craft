@@ -1,0 +1,48 @@
+/* Multi Search popup. Shared styles live in ui/brand.css (do not edit that copy). */
+body.eg-popup{display:flex;flex-direction:column;height:500px;overflow:hidden}
+.eg-main{flex:1;min-height:0;gap:10px}
+.panel{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0}
+.manage{overflow-y:auto;margin:0 -14px -14px;padding:2px 14px 14px}
+.manage>*{flex-shrink:0}
+
+.search-box{position:relative;display:block}
+.search-box svg{position:absolute;left:9px;top:50%;width:15px;height:15px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-box .eg-input{padding-left:30px}
+
+.confirm{display:flex;flex-direction:column;gap:7px}
+
+.groups{display:flex;gap:6px;flex-wrap:wrap}
+.group-chip{border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.group-chip:hover{border-color:var(--ink);color:var(--ink)}
+.group-chip[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.group-chip .n{opacity:.7;font-weight:600;margin-left:3px}
+
+.sel-bar{display:flex;align-items:center;gap:10px;font-size:12px}
+.sel-count{font-weight:700;margin-right:auto}
+.link-btn{border:0;background:none;padding:0;color:var(--coral-dark);font-weight:700;font-size:12px;cursor:pointer}
+.link-btn:hover{text-decoration:underline}
+
+.engine-list{flex:1;min-height:0;overflow-y:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.cat-title{position:sticky;top:0;z-index:1;background:var(--soft);border-bottom:1px solid var(--line);padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.engine-row{display:flex;align-items:center;gap:9px;padding:6px 10px;cursor:pointer;border-bottom:1px solid #f3edf0}
+.engine-row:hover{background:var(--soft)}
+.engine-row input{accent-color:var(--coral);width:15px;height:15px;margin:0;flex:none}
+.avatar{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;color:#fff;font-size:11px;font-weight:800;flex:none}
+.engine-name{font-weight:650;white-space:nowrap}
+.engine-host{color:var(--muted);font-size:11.5px;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+.form-card{display:flex;flex-direction:column;gap:9px;padding:12px}
+.form-title{font-weight:800;font-size:13px}
+.form-error{margin:0;color:var(--danger);font-size:12px;font-weight:600}
+.eg-list .eg-list-item{padding:6px 8px 6px 10px}
+.item-main{display:flex;flex-direction:column;min-width:0;flex:1}
+.item-main .eg-truncate:last-child{color:var(--muted);font-size:11px}
+.item-actions{display:flex;gap:2px;flex:none}
+.eg-icon-btn.armed{width:auto;padding:0 8px;color:#fff;background:var(--danger);font-weight:700;font-size:11.5px}
+.options{display:flex;flex-direction:column;gap:8px;padding:12px}
+.confirm-over{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.confirm-over .eg-input{width:64px;min-height:30px;padding:4px 8px}
+.restore-row{gap:10px}
+.empty-small{padding:10px;color:var(--muted);font-size:12px}
+/* Toasts never block clicks on the controls under them. */
+.eg-toast{pointer-events:none}

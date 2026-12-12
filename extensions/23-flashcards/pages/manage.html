@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage cards – Editgoo Flashcards</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Flashcards</h1>
+    <a class="eg-btn eg-btn-sm eg-btn-primary" id="study-link" href="study.html?deck=all">Study</a>
+  </header>
+  <main class="eg-container manage">
+    <aside class="sidebar">
+      <div class="eg-card">
+        <div class="eg-section-title">Decks</div>
+        <nav id="deck-nav" aria-label="Decks"></nav>
+        <form class="eg-row" id="deck-form" autocomplete="off">
+          <input class="eg-input" id="deck-name" maxlength="60" placeholder="New deck name" aria-label="New deck name">
+          <button class="eg-btn eg-btn-sm" type="submit">Add</button>
+        </form>
+      </div>
+      <div class="eg-card deck-tools" id="deck-tools" hidden>
+        <button class="eg-btn eg-btn-sm" id="rename-deck" type="button">Rename deck</button>
+      </div>
+    </aside>
+
+    <section class="eg-section">
+      <div class="toolbar">
+        <input class="eg-input" id="search" type="search" placeholder="Search cards" aria-label="Search cards">
+        <label class="eg-check"><input type="checkbox" id="only-needs"> Needs an answer</label>
+        <span class="eg-grow"></span>
+        <button class="eg-btn eg-btn-primary" id="new-card" type="button">Add card</button>
+        <label class="eg-btn" for="csv-file">Import CSV</label>
+        <input type="file" id="csv-file" accept=".csv,text/csv,text/plain" hidden>
+        <button class="eg-btn" id="export" type="button">Export CSV</button>
+      </div>
+
+      <form class="eg-card card-form" id="card-form" hidden autocomplete="off">
+        <label class="eg-field"><span class="eg-label">Front</span><textarea class="eg-textarea" id="f-front" maxlength="2000"></textarea></label>
+        <label class="eg-field"><span class="eg-label">Back</span><textarea class="eg-textarea" id="f-back" maxlength="4000"></textarea></label>
+        <label class="eg-field"><span class="eg-label">Deck</span><select class="eg-select" id="f-deck"></select></label>
+        <label class="eg-field"><span class="eg-label">Tags</span><input class="eg-input" id="f-tags" placeholder="biology chapter-2"></label>
+        <div class="eg-row wide">
+          <button class="eg-btn eg-btn-primary" type="submit" id="f-save">Save card</button>
+          <button class="eg-btn" type="button" id="f-cancel">Cancel</button>
+        </div>
+      </form>
+
+      <div class="eg-card import-box" id="import-box" hidden>
+        <b id="import-title">Import</b>
+        <p class="eg-muted eg-small" id="import-info"></p>
+        <div class="eg-scroll" style="max-height:260px"><table class="preview-table" id="import-table"></table></div>
+        <div class="eg-row">
+          <label class="eg-field"><span class="eg-label">Cards without a deck go to</span><select class="eg-select" id="import-deck"></select></label>
+          <label class="eg-check"><input type="checkbox" id="skip-dupes" checked> Skip cards that already exist (same front and deck)</label>
+        </div>
+        <div class="eg-row">
+          <button class="eg-btn eg-btn-primary" id="import-go" type="button">Import</button>
+          <button class="eg-btn" id="import-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <p class="eg-small eg-muted" id="list-info"></p>
+      <div class="eg-card cards" id="cards" style="padding:0"></div>
+    </section>
+  </main>
+  <script src="../ui/ui.js"></script>
+  <script src="../js/fc-core.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="manage.js"></script>
+</body>
+</html>

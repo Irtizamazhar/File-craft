@@ -1,0 +1,22 @@
+/* Sticky Notes popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.eg-main{gap:10px}
+.eg-toast{pointer-events:none}
+.panel{display:flex;flex-direction:column;gap:8px}
+.notes{max-height:190px;overflow-y:auto}
+.pages{max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.swatch{width:12px;height:12px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.15)}
+.note-main{display:flex;flex-direction:column;min-width:0;flex:1}
+.note-text{font-weight:650}
+.note-time{font-size:11px;color:var(--muted)}
+.item-actions{display:flex;gap:2px;flex:none}
+.eg-icon-btn.armed{width:auto;padding:0 8px;color:#fff;background:var(--danger);font-weight:700;font-size:11.5px}
+.page-group{border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.page-head{display:flex;align-items:center;gap:6px}
+.page-head a{font-weight:750;min-width:0;flex:1}
+.page-sub{font-size:11px;color:var(--muted)}
+.mini{display:flex;gap:6px;align-items:center;font-size:12px;min-width:0}
+.mini .eg-truncate{flex:1}
+.auto{display:flex;flex-direction:column;gap:8px;padding:11px 12px}
+.auto .eg-switch b{font-weight:650}
+.eg-switch input:disabled+span{opacity:.5}
+.empty-small{padding:12px;color:var(--muted);font-size:12px;text-align:center}

@@ -1,0 +1,54 @@
+/* Flashcards study and manage pages. Shared styles live in ../ui/brand.css (do not edit that copy). */
+.eg-toast{pointer-events:none}
+.eg-header a.eg-btn{margin-left:auto}
+kbd{font-family:var(--mono);font-size:10.5px;padding:0 5px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;background:#fff;color:var(--muted)}
+
+/* study */
+.study{width:min(760px,calc(100% - 40px))}
+.study-top{display:flex;align-items:baseline;gap:12px}
+.study-top h2{font-size:20px;flex:1}
+.progress{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--coral);transition:width .2s}
+.flashcard{min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center;padding:34px 30px!important}
+.side{white-space:pre-wrap;word-break:break-word;font-size:22px;line-height:1.45;font-weight:650}
+.side.back{font-size:18px;font-weight:500;color:#2b3045}
+.flashcard hr{border:0;border-top:1px dashed var(--line-strong);width:100%;margin:0}
+.card-tags{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.actions{display:flex;gap:10px;justify-content:center}
+.grades .grade{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px}
+.grade small{font-weight:600;color:var(--muted);font-size:11.5px}
+.grade.again{border-color:#f0b9c1}.grade.again:hover{background:#fff0f2}
+.grade.hard{border-color:#f3d39b}.grade.hard:hover{background:var(--warning-soft)}
+.grade.good{border-color:#a9d9b8}.grade.good:hover{background:var(--success-soft)}
+.grade.easy{border-color:#c6b8f2}.grade.easy:hover{background:var(--lavender)}
+.done{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;padding:30px!important}
+.done h2{font-size:22px}
+.summary{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.keys{text-align:center}
+
+/* manage */
+.manage{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
+.sidebar{display:flex;flex-direction:column;gap:10px;position:sticky;top:76px}
+.deck-btn{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:9px;cursor:pointer;font-weight:650}
+.deck-btn:hover{background:var(--blush)}
+.deck-btn[aria-current=true]{background:var(--coral-soft);color:var(--coral-dark)}
+.deck-btn .n{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:600}
+.deck-tools{display:flex;gap:6px;flex-wrap:wrap}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar .eg-input{max-width:260px}
+.card-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card-form .wide{grid-column:1/-1}
+.card-form .eg-textarea{min-height:70px}
+.cards{display:flex;flex-direction:column}
+.card-row{display:grid;grid-template-columns:1fr 1fr 150px auto;gap:12px;align-items:start;padding:10px 12px;border-top:1px solid var(--line)}
+.card-row:first-child{border-top:0}
+.card-row .q{font-weight:700;white-space:pre-wrap;word-break:break-word}
+.card-row .a{white-space:pre-wrap;word-break:break-word;color:#2b3045}
+.card-row .meta{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+.card-row .row-actions{display:flex;gap:2px}
+.eg-icon-btn.armed{width:auto;padding:0 8px;color:#fff;background:var(--danger);font-weight:700;font-size:11.5px}
+.preview-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.preview-table th,.preview-table td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top;white-space:pre-wrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.preview-table th{background:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.import-box{display:flex;flex-direction:column;gap:10px}
+@media (max-width:760px){.manage{grid-template-columns:1fr}.sidebar{position:static}.card-row{grid-template-columns:1fr}}

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Broken Link Checker – Find Dead Links",
+  "short_name": "Editgoo Link Checker",
+  "description": "Broken link checker that tests every link on a page, finds dead and redirected links, and exports a CSV or HTML report.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "author": "Editgoo",
+  "homepage_url": "https://www.editgoo.com/",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Editgoo Link Checker",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "optional_host_permissions": ["<all_urls>"]
+}

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Notes – Notepad in Your Browser",
+  "short_name": "Editgoo Quick Notes",
+  "description": "Quick notes in your browser: a simple notepad with tags, search, pinned notes and TXT or Markdown export.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "author": "Editgoo",
+  "homepage_url": "https://www.editgoo.com/",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Editgoo Quick Notes",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "unlimitedStorage", "contextMenus"]
+}

@@ -1,0 +1,26 @@
+/* Color Picker popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.eg-main{gap:10px}
+.cp-center{text-align:center;margin:0}
+.cp-current{display:flex;gap:12px;align-items:stretch;padding:10px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--soft)}
+.cp-swatch{width:78px;flex:none;border-radius:10px;border:1px solid rgba(0,0,0,.1);background:#fff}
+.cp-codes{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cp-code{display:flex;align-items:center;gap:8px}
+.cp-code-label{width:30px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.cp-code-value{flex:1;min-width:0;text-align:left;border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 8px;font:600 12px var(--mono);color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-code-value:hover{border-color:var(--ink)}
+.cp-code-value:empty::before{content:"–";color:var(--muted)}
+#color-native{flex:none}
+
+.cp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cp-chip{position:relative;aspect-ratio:1;border-radius:9px;border:1px solid rgba(0,0,0,.1);cursor:pointer;padding:0}
+.cp-chip.is-current{outline:2px solid var(--ink);outline-offset:2px}
+.cp-chip .cp-del{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:1px solid var(--line-strong);background:#fff;color:var(--muted);display:none;place-items:center;padding:0;cursor:pointer;font-size:12px;line-height:1}
+.cp-chip:hover .cp-del,.cp-chip:focus-within .cp-del{display:grid}
+.cp-del:hover{color:var(--danger);border-color:var(--danger)}
+.cp-grid .eg-empty{grid-column:1/-1}
+
+.cp-palette{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.cp-pal{display:flex;flex-direction:column;justify-content:flex-end;height:50px;min-width:0;border-radius:8px;border:1px solid rgba(0,0,0,.1);padding:3px 4px;cursor:pointer;text-align:left;font:700 9.5px var(--mono);overflow:hidden}
+.cp-pal span{opacity:.8;font-weight:600}
+.cp-palette .eg-empty{grid-column:1/-1}
+.cp-bad,.cp-bad:focus{border-color:var(--danger)}

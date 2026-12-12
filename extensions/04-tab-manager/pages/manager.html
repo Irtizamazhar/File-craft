@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editgoo Tab Manager</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Tab Manager</h1>
+  </header>
+
+  <main class="eg-container">
+    <div class="eg-tabs" id="views" role="tablist" aria-label="Views">
+      <button class="eg-tab" type="button" data-tab="tabs" aria-selected="true">Tabs <span class="count" id="tab-count"></span></button>
+      <button class="eg-tab" type="button" data-tab="domains">Sites</button>
+      <button class="eg-tab" type="button" data-tab="saved">Saved</button>
+    </div>
+
+    <section class="eg-section" data-panel="tabs">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        <input class="eg-input" id="search" type="search" placeholder="Search tabs by title or address" aria-label="Search tabs" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="toolbar">
+        <label class="eg-check select-all"><input type="checkbox" id="select-all"> <span>All</span></label>
+        <select class="eg-select sort" id="sort" aria-label="Sort tabs">
+          <option value="index">Tab order</option>
+          <option value="title">Title</option>
+          <option value="domain">Site</option>
+          <option value="recent">Last used</option>
+        </select>
+        <button class="eg-btn eg-btn-sm" id="group-domain" type="button" title="Group the tabs of this window by site">Group by site</button>
+      </div>
+      <div class="selection" id="selection" hidden>
+        <div class="selection-bar">
+          <b id="selection-count">0 selected</b>
+          <button class="eg-btn eg-btn-sm" id="sel-group" type="button">Group</button>
+          <button class="eg-btn eg-btn-sm" id="sel-move" type="button">New window</button>
+          <button class="eg-btn eg-btn-sm eg-btn-danger" id="sel-close" type="button">Close</button>
+          <button class="eg-icon-btn" id="sel-clear" type="button" title="Clear selection" aria-label="Clear selection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <form class="group-form" id="group-form" hidden>
+          <input class="eg-input eg-grow" id="group-name" type="text" placeholder="Group name" aria-label="Group name" maxlength="60">
+          <select class="eg-select color" id="group-color" aria-label="Group colour"></select>
+          <button class="eg-btn eg-btn-sm eg-btn-primary" type="submit">Create</button>
+        </form>
+      </div>
+      <div class="tab-list eg-scroll" id="tab-list"></div>
+    </section>
+
+    <section class="eg-section" data-panel="domains" hidden>
+      <p class="eg-hint">Open tabs per site. "Close all" asks once more before closing.</p>
+      <div class="eg-list domain-list eg-scroll" id="domain-list"></div>
+    </section>
+
+    <section class="eg-section" data-panel="saved" hidden>
+      <form class="eg-row" id="save-form">
+        <input class="eg-input eg-grow" id="save-name" type="text" placeholder="Name (optional)" aria-label="Name for this window" maxlength="80">
+        <button class="eg-btn eg-btn-primary" type="submit">Save this window</button>
+      </form>
+      <p class="eg-hint">Saves the tabs of this window with their groups. Use the save icon on a group to save just that group.</p>
+      <div class="eg-list saved-list eg-scroll" id="saved-list" hidden></div>
+      <div class="eg-empty" id="saved-empty">Nothing saved yet.</div>
+    </section>
+  </main>
+
+  <footer class="eg-footer"><span>Runs on your device. Nothing is uploaded.</span></footer>
+  <script src="../ui/ui.js"></script>
+  <script src="../js/tabs-core.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* Keyword Blocker popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.site-card{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.site-row{display:flex;align-items:center;gap:10px}
+.site-host{font-weight:750;font-size:14px;letter-spacing:-.01em}
+.count{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.count b{font-size:22px;letter-spacing:-.03em;color:var(--coral-dark)}
+.count span{font-size:11px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:10px;padding:12px 14px}
+.sw-text{font-style:normal;font-size:12.5px;min-width:0;overflow-wrap:anywhere}
+.add-row{display:flex;gap:6px}
+.add-row .eg-input{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:132px;overflow:auto}
+.chip{display:inline-flex;align-items:center;gap:2px;padding:3px 3px 3px 10px;border-radius:999px;background:var(--blush);color:var(--coral-dark);font-weight:700;font-size:12px;max-width:100%}
+.chip-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{all:unset;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:14px;line-height:1}
+.chip button:hover{background:#f9c9cf;color:var(--ink)}
+.chip button:focus-visible{outline:2px solid var(--focus)}
+.chips .eg-empty{width:100%;padding:12px}
+.eg-hint{margin:0}
+.opt-row{display:flex;align-items:center;gap:10px}
+.opt-label{font-size:12px;font-weight:700;flex:none}
+.mode{flex:1}
+.eg-check{font-size:12px}
+.advanced summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--muted)}
+.advanced summary:hover{color:var(--ink)}
+.advanced[open] summary{margin-bottom:7px}
+.advanced .eg-hint{margin-top:5px}
+.master span{width:34px}
+body.is-restricted .site-card{opacity:.55;pointer-events:none}

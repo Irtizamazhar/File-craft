@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image to Text (OCR) – Editgoo</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="ocr.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Image to Text (OCR)</h1>
+    <div class="eg-header-actions"><span class="eg-badge eg-badge-ok">Offline · nothing is uploaded</span></div>
+  </header>
+
+  <main class="eg-container oc-grid">
+    <div class="oc-col">
+      <section class="eg-card oc-image" aria-labelledby="image-title">
+        <div class="oc-card-head">
+          <h2 class="eg-section-title" id="image-title">Image</h2>
+          <div class="oc-actions">
+            <button class="eg-btn eg-btn-sm" id="choose" type="button">Open file</button>
+            <button class="eg-btn eg-btn-sm" id="paste" type="button">Paste</button>
+          </div>
+        </div>
+        <input id="file" type="file" accept="image/*" hidden>
+        <div class="oc-drop" id="drop">
+          <p class="oc-drop-empty" id="drop-empty">Drop an image here, paste one with <kbd class="eg-kbd">Ctrl</kbd>+<kbd class="eg-kbd">V</kbd>, or click <b>Open file</b>.<br><span class="eg-muted">PNG, JPG, WebP, GIF, BMP or AVIF.</span></p>
+          <img id="preview" alt="Image to read" hidden>
+        </div>
+        <p class="eg-small eg-muted" id="image-info"></p>
+      </section>
+
+      <section class="eg-card" aria-labelledby="settings-title">
+        <h2 class="eg-section-title" id="settings-title">Languages in the image</h2>
+        <div class="oc-langs" id="langs"></div>
+        <p class="eg-hint">Choose only the languages that appear in the image: each extra language makes reading slower.</p>
+        <div class="oc-options">
+          <label class="eg-field oc-layout"><span class="eg-label">Layout</span>
+            <select class="eg-select" id="psm">
+              <option value="3">Automatic</option>
+              <option value="6">One block of text</option>
+              <option value="7">A single line</option>
+              <option value="11">Scattered text</option>
+            </select>
+          </label>
+          <label class="eg-check oc-enhance"><input type="checkbox" id="enhance" checked> Enlarge small text first (better for screenshots)</label>
+        </div>
+        <button class="eg-btn eg-btn-primary eg-btn-block eg-btn-lg" id="run" type="button" disabled>Extract text</button>
+        <div class="oc-progress" id="progress" hidden>
+          <progress id="bar" max="1" value="0"></progress>
+          <span id="status" class="eg-small eg-muted"></span>
+        </div>
+      </section>
+    </div>
+
+    <section class="eg-card oc-result" aria-labelledby="text-title">
+      <div class="oc-card-head">
+        <h2 class="eg-section-title" id="text-title">Text</h2>
+        <div class="oc-actions">
+          <button class="eg-btn eg-btn-sm" id="copy" type="button" disabled>Copy</button>
+          <button class="eg-btn eg-btn-sm eg-btn-primary" id="save" type="button" disabled>Download .txt</button>
+        </div>
+      </div>
+      <textarea class="eg-textarea oc-text" id="text" dir="auto" spellcheck="false" placeholder="The text from the image appears here. You can edit it before copying or saving." aria-label="Extracted text"></textarea>
+      <p class="eg-small eg-muted" id="meta"></p>
+    </section>
+  </main>
+  <script src="../ui/ui.js"></script>
+  <script src="../js/idb.js"></script>
+  <script src="../js/langs.js"></script>
+  <script src="../lib/tesseract/tesseract.min.js"></script>
+  <script src="ocr.js"></script>
+</body>
+</html>

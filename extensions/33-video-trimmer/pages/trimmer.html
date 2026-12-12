@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Trimmer – Editgoo</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="trimmer.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Video Trimmer</h1>
+    <div class="eg-header-actions">
+      <span class="eg-muted eg-small vt-hide-narrow">Runs on your device. Nothing is uploaded.</span>
+      <button class="eg-btn eg-btn-sm" type="button" id="open-btn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>
+        Open another video
+      </button>
+      <input type="file" id="file" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.ts" hidden>
+    </div>
+  </header>
+
+  <main class="eg-container vt-main">
+    <div class="eg-notice eg-notice-error" id="error" role="alert" hidden></div>
+
+    <section class="vt-empty" id="empty">
+      <div class="vt-drop" id="drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+        <h2>Trim a video</h2>
+        <p class="eg-muted">Drop a video here, or</p>
+        <button class="eg-btn eg-btn-primary" type="button" id="choose-btn">Choose video</button>
+        <p class="eg-small eg-muted">MP4, MOV, WebM, MKV and TS files. The video is processed by Chrome on your computer and never uploaded.</p>
+      </div>
+    </section>
+
+    <section class="vt-editor" id="editor" hidden>
+      <div class="eg-card vt-player">
+        <div class="vt-video-wrap">
+          <video id="video" playsinline preload="auto"></video>
+          <p class="vt-no-preview" id="no-preview" hidden>Chrome can't play this file here, but you can still trim it: type the start and end times below.</p>
+        </div>
+        <p class="vt-info eg-small eg-muted" id="info"></p>
+
+        <div class="vt-timeline" id="timeline" aria-label="Timeline">
+          <div class="vt-strip" id="strip" aria-hidden="true"></div>
+          <div class="vt-shade vt-shade-left" id="shade-left"></div>
+          <div class="vt-shade vt-shade-right" id="shade-right"></div>
+          <div class="vt-range" id="range"></div>
+          <div class="vt-handle vt-handle-start" id="handle-start" role="slider" tabindex="0" aria-label="Start point" aria-valuemin="0"></div>
+          <div class="vt-handle vt-handle-end" id="handle-end" role="slider" tabindex="0" aria-label="End point" aria-valuemin="0"></div>
+          <div class="vt-playhead" id="playhead" aria-hidden="true"></div>
+        </div>
+
+        <div class="vt-controls">
+          <button class="eg-btn eg-btn-dark vt-play" type="button" id="play" aria-label="Play">
+            <svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>
+          </button>
+          <span class="vt-time eg-mono" id="current">0:00.00</span>
+          <button class="eg-btn" type="button" id="preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview selection
+          </button>
+          <span class="eg-grow"></span>
+          <span class="eg-small eg-muted">Selection: <strong class="vt-length" id="length">0:00.00</strong></span>
+        </div>
+
+        <div class="vt-points">
+          <div class="eg-field">
+            <label class="eg-label" for="start">Start</label>
+            <div class="vt-point">
+              <input class="eg-input eg-mono" id="start" inputmode="decimal" autocomplete="off" spellcheck="false">
+              <button class="eg-btn eg-btn-sm" type="button" id="set-start">Set to current time</button>
+            </div>
+          </div>
+          <div class="eg-field">
+            <label class="eg-label" for="end">End</label>
+            <div class="vt-point">
+              <input class="eg-input eg-mono" id="end" inputmode="decimal" autocomplete="off" spellcheck="false">
+              <button class="eg-btn eg-btn-sm" type="button" id="set-end">Set to current time</button>
+            </div>
+          </div>
+        </div>
+        <p class="eg-hint">Times are minutes:seconds (for example 1:05.5). Drag the handles, or use the arrow keys on a handle (Shift for 1 second steps).</p>
+      </div>
+
+      <div class="eg-card vt-export">
+        <h2 class="eg-section-title">Export</h2>
+        <fieldset class="vt-modes">
+          <legend class="eg-label">Cutting</legend>
+          <label class="vt-mode"><input type="radio" name="mode" value="fast" checked>
+            <span><strong>Fast, original quality</strong><span class="eg-small eg-muted">Copies the video without re-encoding. The cut starts at the nearest key frame at or before your start point, so it can begin a little early.</span></span>
+          </label>
+          <label class="vt-mode"><input type="radio" name="mode" value="exact">
+            <span><strong>Exact cut</strong><span class="eg-small eg-muted">Re-encodes the clip so it starts and ends exactly where you chose. Slower, and the quality can change slightly.</span></span>
+          </label>
+        </fieldset>
+        <p class="eg-small" id="format-note"></p>
+        <div class="vt-export-row">
+          <button class="eg-btn eg-btn-primary eg-btn-lg" type="button" id="export">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+            Trim and save
+          </button>
+          <div class="vt-progress" id="progress-wrap" hidden>
+            <div class="vt-bar"><span id="progress-bar"></span></div>
+            <span class="eg-small eg-mono" id="progress-text">0%</span>
+            <button class="eg-btn eg-btn-sm" type="button" id="cancel">Cancel</button>
+          </div>
+        </div>
+        <div class="eg-notice" id="result" role="status" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../ui/ui.js"></script>
+  <script src="../js/trim-core.js"></script>
+  <script type="module" src="trimmer.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* Show Password popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.sp-hero{display:flex;flex-direction:column;gap:12px}
+.sp-status{display:flex;align-items:center;gap:12px}
+.sp-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--blush);color:var(--coral-dark);flex:none}
+.sp-icon svg{width:20px;height:20px}
+.sp-count{font-size:14px;font-weight:750;letter-spacing:-.01em}
+.sp-shortcut{margin:0;text-align:center}
+.sp-host{max-width:150px;display:inline-block;vertical-align:bottom}
+.sp-after{justify-content:space-between}
+.sp-after .eg-label{font-weight:600}
+.sp-select{width:auto;min-width:130px}
+.eg-switch{font-size:12.5px}

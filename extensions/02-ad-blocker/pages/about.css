@@ -1,0 +1,6 @@
+/* Ad Blocker about/settings page. */
+.eg-container{max-width:820px}
+.ab-h2{font-size:16px}
+.eg-card p{color:var(--muted);font-size:13px}
+.ab-cats{display:flex;flex-wrap:wrap;gap:6px}
+.ab-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px}

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Case Converter – Uppercase, Lowercase & Title Case",
+  "short_name": "Editgoo Case Converter",
+  "description": "Case converter for any text: switch to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case or kebab-case.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "author": "Editgoo",
+  "homepage_url": "https://www.editgoo.com/",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Editgoo Case Converter",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["contextMenus", "activeTab", "scripting", "storage"]
+}

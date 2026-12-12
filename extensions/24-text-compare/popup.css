@@ -1,0 +1,8 @@
+/* Text Compare popup (quick mode). Shared styles: ui/brand.css (do not edit), css/diff.css */
+.tp-text{min-height:62px;height:66px;font-family:var(--mono);font-size:12px}
+.tp-bar{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tp-seg .eg-tab{padding:5px 10px}
+.tp-stats{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.tp-result{min-height:60px;max-height:158px;overflow:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.tp-result>.dv-text{padding:8px 10px;font-size:12px}
+.tp-result>.eg-empty{border:0;padding:20px 10px}

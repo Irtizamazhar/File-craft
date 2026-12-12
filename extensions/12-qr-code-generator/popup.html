@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editgoo QR Code</title>
+  <link rel="stylesheet" href="ui/brand.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="eg-popup">
+  <header class="eg-header">
+    <img class="eg-logo" src="ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">QR Code Generator</h1>
+    <div class="eg-header-actions">
+      <button class="eg-icon-btn" id="open-tab" type="button" title="Open in a tab" aria-label="Open in a tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="eg-main">
+    <nav class="eg-tabs" id="tabs" role="tablist" aria-label="QR code type">
+      <button class="eg-tab" data-tab="page" type="button">Page</button>
+      <button class="eg-tab" data-tab="text" type="button">Text</button>
+      <button class="eg-tab" data-tab="url" type="button">URL</button>
+      <button class="eg-tab" data-tab="wifi" type="button">Wi-Fi</button>
+      <button class="eg-tab" data-tab="contact" type="button">Contact</button>
+    </nav>
+
+    <section data-panel="page" class="qr-fields">
+      <div class="qr-page">
+        <b class="eg-truncate" id="page-title">Current page</b>
+        <span class="eg-truncate eg-mono eg-muted" id="page-url"></span>
+      </div>
+    </section>
+
+    <section data-panel="text" class="qr-fields" hidden>
+      <textarea class="eg-textarea qr-textarea" id="text-input" rows="3" placeholder="Type or paste any text" aria-label="Text for the QR code"></textarea>
+    </section>
+
+    <section data-panel="url" class="qr-fields" hidden>
+      <input class="eg-input" id="url-input" type="url" placeholder="https://example.com" aria-label="Web address" autocomplete="off" spellcheck="false">
+    </section>
+
+    <section data-panel="wifi" class="qr-fields" hidden>
+      <input class="eg-input" id="wifi-ssid" type="text" placeholder="Network name (SSID)" aria-label="Network name (SSID)" autocomplete="off" spellcheck="false">
+      <div class="eg-row">
+        <input class="eg-input eg-grow" id="wifi-pass" type="password" placeholder="Password" aria-label="Wi-Fi password" autocomplete="off" spellcheck="false">
+        <button class="eg-icon-btn" id="wifi-show" type="button" title="Show password" aria-label="Show password" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="eg-row">
+        <select class="eg-select eg-grow" id="wifi-security" aria-label="Security">
+          <option value="WPA">WPA / WPA2 / WPA3</option>
+          <option value="WEP">WEP</option>
+          <option value="nopass">None (open network)</option>
+        </select>
+        <label class="eg-check qr-nowrap"><input type="checkbox" id="wifi-hidden"> Hidden network</label>
+      </div>
+    </section>
+
+    <section data-panel="contact" class="qr-fields" hidden>
+      <div class="eg-grid-2">
+        <input class="eg-input" id="c-first" type="text" placeholder="First name" aria-label="First name" autocomplete="off">
+        <input class="eg-input" id="c-last" type="text" placeholder="Last name" aria-label="Last name" autocomplete="off">
+        <input class="eg-input" id="c-phone" type="tel" placeholder="Phone" aria-label="Phone" autocomplete="off">
+        <input class="eg-input" id="c-email" type="email" placeholder="Email" aria-label="Email" autocomplete="off">
+        <input class="eg-input" id="c-org" type="text" placeholder="Company" aria-label="Company" autocomplete="off">
+        <input class="eg-input" id="c-title" type="text" placeholder="Job title" aria-label="Job title" autocomplete="off">
+      </div>
+      <input class="eg-input" id="c-url" type="url" placeholder="Website" aria-label="Website" autocomplete="off">
+      <input class="eg-input" id="c-address" type="text" placeholder="Address" aria-label="Address" autocomplete="off">
+    </section>
+
+    <section class="qr-preview" aria-label="QR code preview">
+      <div class="qr-stage">
+        <canvas id="qr-canvas" width="352" height="352" role="img" aria-label="QR code"></canvas>
+        <p class="qr-placeholder" id="qr-placeholder" hidden></p>
+      </div>
+      <p class="eg-hint qr-info" id="qr-info"></p>
+      <div class="eg-notice eg-notice-warn" id="qr-warning" hidden></div>
+      <div class="eg-grid-3">
+        <button class="eg-btn eg-btn-primary" id="dl-png" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>PNG</button>
+        <button class="eg-btn" id="dl-svg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>SVG</button>
+        <button class="eg-btn" id="copy-png" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy</button>
+      </div>
+    </section>
+
+    <details class="qr-style" id="style-box">
+      <summary>Colours, size and logo</summary>
+      <div class="qr-style-body">
+        <div class="eg-grid-2">
+          <div class="eg-field"><span class="eg-label">Code colour</span>
+            <span class="eg-row"><input class="eg-input" id="fg" type="color" value="#000000" aria-label="Code colour"><input class="eg-input eg-mono qr-hex" id="fg-hex" type="text" maxlength="7" aria-label="Code colour (hex)"></span></div>
+          <div class="eg-field"><span class="eg-label">Background</span>
+            <span class="eg-row"><input class="eg-input" id="bg" type="color" value="#ffffff" aria-label="Background colour"><input class="eg-input eg-mono qr-hex" id="bg-hex" type="text" maxlength="7" aria-label="Background colour (hex)"></span></div>
+          <label class="eg-field"><span class="eg-label">PNG size</span>
+            <select class="eg-select" id="size">
+              <option value="256">256 × 256 px</option>
+              <option value="512">512 × 512 px</option>
+              <option value="1024">1024 × 1024 px</option>
+              <option value="2048">2048 × 2048 px</option>
+            </select></label>
+          <label class="eg-field"><span class="eg-label">Error correction</span>
+            <select class="eg-select" id="ec">
+              <option value="L">L – 7% (smallest)</option>
+              <option value="M">M – 15%</option>
+              <option value="Q">Q – 25%</option>
+              <option value="H">H – 30% (sturdiest)</option>
+            </select></label>
+        </div>
+        <label class="eg-field"><span class="eg-label">Margin <span class="eg-muted" id="margin-value"></span></span>
+          <input class="eg-range" id="margin" type="range" min="0" max="8" step="1"></label>
+        <div class="eg-field">
+          <span class="eg-label">Logo in the middle</span>
+          <div class="eg-row">
+            <button class="eg-btn eg-btn-sm" id="logo-pick" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>Choose image</button>
+            <button class="eg-btn eg-btn-sm eg-btn-ghost" id="logo-remove" type="button" hidden>Remove</button>
+            <img class="qr-logo-thumb" id="logo-thumb" alt="Logo preview" hidden>
+            <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden>
+          </div>
+          <span class="eg-hint" id="logo-hint">PNG, JPG, WebP or SVG. You can also paste an image (Ctrl+V).</span>
+          <label class="eg-field" id="logo-size-field" hidden><span class="eg-hint">Logo size <span id="logo-size-value"></span></span>
+            <input class="eg-range" id="logo-size" type="range" min="10" max="30" step="1"></label>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <footer class="eg-footer"><span>Made on your device. Nothing is uploaded.</span></footer>
+  <script src="ui/ui.js"></script>
+  <script src="lib/qrcode/qrcode.js"></script>
+  <script src="lib/qrcode/qrcode_UTF8.js"></script>
+  <script src="js/payload.js"></script>
+  <script src="js/qr-render.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

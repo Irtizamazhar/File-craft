@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Manager – Organize, Group & Save Tabs",
+  "short_name": "Editgoo Tab Manager",
+  "description": "Tab Manager lists all your open tabs so you can search, sort, group and close them, and save tab groups to restore later.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "author": "Editgoo",
+  "homepage_url": "https://www.editgoo.com/",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Editgoo Tab Manager",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["tabs", "tabGroups", "storage"]
+}

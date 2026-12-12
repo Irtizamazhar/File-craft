@@ -1,0 +1,26 @@
+/* Website Time Tracker popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.panel{display:flex;flex-direction:column;gap:10px}
+.total-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-lg);background:linear-gradient(135deg,#fff,var(--blush))}
+.total-card b{font-size:24px;letter-spacing:-.03em;margin-right:4px}
+.total-card .eg-badge{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.site-list{display:flex;flex-direction:column;max-height:300px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.site-list .eg-empty{border:0}
+#week-list{max-height:150px}
+.site-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-top:1px solid var(--line)}
+.site-row:first-child{border-top:0}
+.avatar{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--coral-soft);color:var(--coral-dark);font-weight:800;font-size:12px}
+.site-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.site-line{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.site-host{font-weight:700;font-size:12.5px}
+.site-time{flex:none;font-size:12px;font-weight:700;color:var(--muted)}
+.bar{height:5px;border-radius:5px;background:#f3edf0;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--coral);border-radius:5px}
+.site-row.over .bar span{background:var(--danger)}
+.site-row.over .site-time{color:var(--danger)}
+.limit-row .remove{flex:none;width:28px;height:28px}
+.limit-row .remove:hover{color:var(--danger);background:#fff0f2}
+.week-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.week-head b{font-size:18px}
+#week-chart{width:100%;height:150px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.limit-form{display:grid;grid-template-columns:1fr 64px auto;gap:6px}
+.eg-hint{margin:0}

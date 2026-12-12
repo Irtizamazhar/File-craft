@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Flashcards – Study with Spaced Repetition",
+  "short_name": "Editgoo Flashcards",
+  "description": "Flashcards with spaced repetition: make cards from selected text, study with SM-2 scheduling and import or export CSV.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "author": "Editgoo",
+  "homepage_url": "https://www.editgoo.com/",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Editgoo Flashcards",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "unlimitedStorage", "contextMenus"]
+}

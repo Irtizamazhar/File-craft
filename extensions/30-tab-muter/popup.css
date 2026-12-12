@@ -1,0 +1,24 @@
+/* Editgoo Tab Muter – popup styles (shared styles live in ui/brand.css). */
+.current{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.current-info{flex:1;min-width:0}
+.current-title{font-weight:750;font-size:13.5px}
+.current-meta{margin-top:2px}
+.current .eg-btn{flex:none;min-width:96px}
+.sound-list{max-height:260px}
+.sound-row{gap:9px}
+.fav{width:16px;height:16px;flex:none;border-radius:4px;object-fit:contain}
+.fav-letter{display:inline-grid;place-items:center;background:var(--blush);color:var(--coral-dark);font-size:10px;font-weight:800}
+.row-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.row-title{border:0;background:none;padding:0;text-align:left;font-weight:650;color:var(--ink);cursor:pointer}
+.row-title:hover{color:var(--coral-dark);text-decoration:underline}
+.row-host{font-size:11px;color:var(--muted)}
+.sound-row .eg-badge{flex:none;font-size:10.5px;padding:1px 7px}
+.row-toggle{flex:none;color:var(--ink);border-color:var(--line)}
+.row-toggle.is-muted{color:var(--coral-dark);background:var(--blush)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border:1px solid var(--line-strong);border-radius:999px;background:#fff;font-size:12px;font-weight:600}
+.chip-x{border:0;background:transparent;color:var(--muted);width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center}
+.chip-x:hover{background:var(--blush);color:var(--danger)}
+.allow-current{align-self:flex-start;color:var(--coral-dark)}
+.shortcut{margin:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.shortcut-link{font-weight:650}

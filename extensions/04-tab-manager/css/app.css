@@ -1,0 +1,55 @@
+/* Editgoo Tab Manager – styles for the popup and the full-page manager (shared styles live in ui/brand.css). */
+.count{font-weight:600;color:var(--muted);margin-left:2px}
+.search-wrap{position:relative}
+.search-wrap .eg-input{padding-left:32px}
+.search-icon{position:absolute;left:10px;top:50%;width:15px;height:15px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.toolbar{display:flex;align-items:center;gap:8px}
+.toolbar .sort{width:auto;flex:1;min-height:30px;padding:4px 8px}
+.select-all{font-size:12px;font-weight:600}
+.selection{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:var(--radius);background:var(--blush)}
+.selection-bar{display:flex;align-items:center;gap:6px}
+.selection-bar b{flex:1;font-size:12px}
+.selection-bar .eg-btn{background:#fff}
+.group-form{display:flex;gap:6px;align-items:center}
+.group-form .color{width:auto;min-height:28px;padding:3px 6px}
+.group-form .eg-input{min-height:28px;padding:4px 8px}
+.tab-list{display:flex;flex-direction:column;gap:10px;max-height:330px;padding-right:2px}
+.window{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.window-head{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;background:var(--soft);border-bottom:1px solid var(--line)}
+.window-title{font-weight:800;font-size:12px}
+.window-head .act-save-window{margin-left:auto;min-height:24px;padding:2px 7px;font-size:11.5px}
+.window-head .act-save-window svg{width:13px;height:13px}
+.group-head{display:flex;align-items:center;gap:7px;padding:4px 6px 4px 10px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--group) 9%,#fff)}
+.group-dot{width:10px;height:10px;border-radius:50%;background:var(--group);flex:none}
+.group-title{font-weight:750;font-size:12px;flex:1}
+.group-count{font-size:11px;color:var(--muted);font-weight:700}
+.group-head .eg-icon-btn{width:24px;height:24px}
+.group-head .eg-icon-btn svg{width:14px;height:14px}
+.tab-row{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;border-top:1px solid var(--line);min-width:0}
+.tab-row:hover{background:var(--soft)}
+.tab-row.in-group{box-shadow:inset 3px 0 0 var(--group)}
+.tab-row.is-active .tab-title{color:var(--coral-dark)}
+.tab-row .pick{accent-color:var(--coral);width:15px;height:15px;margin:0;flex:none;cursor:pointer}
+.fav{width:16px;height:16px;flex:none;border-radius:4px;object-fit:contain}
+.fav-letter{display:inline-grid;place-items:center;background:var(--blush);color:var(--coral-dark);font-size:10px;font-weight:800}
+.tab-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.tab-title{border:0;background:none;padding:0;text-align:left;font-weight:600;color:var(--ink);cursor:pointer}
+.tab-title:hover{text-decoration:underline}
+.tab-host{font-size:11px;color:var(--muted)}
+.mark{display:inline-grid;color:var(--muted);flex:none}
+.mark svg{width:13px;height:13px}
+.mark-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.tab-row .act-close{width:24px;height:24px;flex:none;opacity:.55}
+.tab-row:hover .act-close,.tab-row .act-close:focus-visible{opacity:1}
+.tab-row .act-close svg{width:14px;height:14px}
+.domain-list,.saved-list{max-height:380px}
+.domain-row{gap:8px}
+.domain-name{font-weight:650}
+.saved-row{gap:9px}
+.saved-kind{width:10px;height:28px;border-radius:4px;background:var(--ink);flex:none}
+.saved-text{flex:1;min-width:0}
+.saved-name{font-weight:700}
+/* Full page: more room */
+.eg-page .tab-list,.eg-page .domain-list,.eg-page .saved-list{max-height:none}
+.eg-page .eg-container{max-width:900px}
+.eg-page .eg-footer{justify-content:center}

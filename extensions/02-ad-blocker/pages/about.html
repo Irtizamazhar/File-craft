@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad Blocker – Filter list and settings</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="about.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Ad Blocker – Filter list and settings</h1>
+  </header>
+  <div class="eg-container">
+    <section class="eg-card eg-section">
+      <h2 class="ab-h2">How it works</h2>
+      <p>The extension gives Chrome a list of known ad, pop-under and tracker domains. Chrome itself blocks requests to them (declarativeNetRequest), so the extension never reads the pages you visit. Blocked requests are counted on the toolbar icon.</p>
+      <div class="eg-grid-3">
+        <div class="eg-stat"><b id="stat-rules">–</b><span>rules in the list</span></div>
+        <div class="eg-stat"><b id="stat-cats">–</b><span>categories</span></div>
+        <div class="eg-stat"><b id="stat-allowed">0</b><span>sites where ads are allowed</span></div>
+      </div>
+      <div class="ab-cats" id="cats"></div>
+      <p class="eg-hint">The list is Editgoo's own, curated by hand (MIT licence): only domains used for ads or tracking, never content delivery networks or sites' own content. <a href="../rules/README.md" target="_blank" id="full-list">See every domain</a>.</p>
+    </section>
+
+    <section class="eg-card eg-section">
+      <h2 class="ab-h2">Sites where ads are allowed</h2>
+      <p class="eg-hint">Turn blocking off for a site from the popup while you are on it. Remove a site here to block ads there again.</p>
+      <div class="eg-list" id="allowed"></div>
+      <div class="eg-empty" id="allowed-empty">No sites allowed. Ads and trackers are blocked everywhere.</div>
+    </section>
+
+    <section class="eg-card eg-section">
+      <h2 class="ab-h2">What a filter list can and cannot do</h2>
+      <ul class="ab-list">
+        <li>It blocks requests to the listed domains. Ads served from the same domain as the page (for example video ads inside a video site, or sponsored posts in a social feed) cannot be told apart from the content and are not blocked.</li>
+        <li>The list is smaller than community lists, so some ads from networks not on it will still show.</li>
+        <li>Pop-under tabs from the serving domains of the listed pop-under networks are blocked. Pop-ups opened by a site's own scripts are not.</li>
+        <li>Empty ad spaces can stay on the page. Turn on "Hide empty ad boxes" in the popup to hide common ones (this needs access to all sites).</li>
+        <li>Some sites show a message or stop working when ads are blocked. Turn blocking off for that site from the popup.</li>
+        <li>The list is updated with new versions of the extension; it does not download lists from the internet.</li>
+      </ul>
+    </section>
+  </div>
+  <script src="../ui/ui.js"></script>
+  <script src="about.js"></script>
+</body>
+</html>

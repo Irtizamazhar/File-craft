@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Password Generator – Strong & Secure Passwords",
+  "short_name": "Editgoo Passwords",
+  "description": "Password generator that creates strong, random passwords on your device, with length options and a strength meter.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "author": "Editgoo",
+  "homepage_url": "https://www.editgoo.com/",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Editgoo Passwords",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "permissions": ["storage"]
+}

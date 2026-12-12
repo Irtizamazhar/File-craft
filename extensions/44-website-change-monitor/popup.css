@@ -1,0 +1,26 @@
+/* Website Change Monitor popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.here{display:flex;flex-direction:column;gap:9px;padding:12px;background:linear-gradient(135deg,#fff,var(--blush))}
+.here-title{font-weight:700;font-size:12.5px}
+.picked{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px;border:1px dashed var(--line-strong);border-radius:var(--radius);background:#fff}
+.picked-preview{font-size:12px;line-height:1.4;max-height:50px;overflow:hidden}
+.picked-sel{font-family:var(--mono);font-size:11px;color:var(--muted);word-break:break-all}
+.opts{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.login{font-size:12px;padding-bottom:8px}
+#watch-section{width:100%}
+.list{display:flex;flex-direction:column;gap:8px;max-height:300px}
+.watch{display:flex;flex-direction:column;gap:6px;padding:10px 10px 9px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.watch.status-changed{border-color:#f7c3ca;background:#fffafb}
+.watch-top{display:flex;align-items:center;gap:4px}
+.watch-title{flex:1;min-width:0;font-weight:700;font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.watch-title:hover{color:var(--coral-dark)}
+.watch-top .eg-icon-btn{width:26px;height:26px;flex:none}
+.watch-top .eg-icon-btn svg{width:14px;height:14px}
+.watch-top .trash:hover{color:var(--danger);background:#fff0f2}
+.watch-mid{display:flex;align-items:center;gap:6px;min-width:0}
+.watch-mid .eg-badge{font-size:10.5px;padding:1px 7px;flex:none}
+.watch-what{font-size:11.5px;color:var(--muted)}
+.watch-status{font-size:11px;color:var(--muted)}
+.watch-status.error,.watch-status.empty{color:var(--danger)}
+.watch-status.no-access{color:var(--warning)}
+.watch-status .eg-btn{min-height:22px;padding:1px 7px;font-size:11px;margin-left:4px}
+.view{font-size:12px;font-weight:700;align-self:flex-start}

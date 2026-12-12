@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Link Extractor – Grab All Links from a Page",
+  "short_name": "Editgoo Link Extractor",
+  "description": "Link extractor that lists every link on a page, filters internal and external links, and copies or exports them to CSV.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "author": "Editgoo",
+  "homepage_url": "https://www.editgoo.com/",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Editgoo Link Extractor",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "permissions": ["activeTab", "scripting"]
+}

@@ -1,0 +1,24 @@
+/* Editgoo Snooze Tabs – popup styles (shared styles live in ui/brand.css). */
+.count-pill{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:3px;border-radius:999px;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800;line-height:1}
+.current{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--soft)}
+.current-text{flex:1;min-width:0}
+.current-title{font-weight:750}
+.fav{width:16px;height:16px;flex:none;border-radius:4px;object-fit:contain}
+.fav-letter{display:inline-grid;place-items:center;background:var(--blush);color:var(--coral-dark);font-size:10px;font-weight:800}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preset{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 11px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.preset b{font-size:12.5px}
+.preset span{font-size:11.5px;color:var(--muted)}
+.preset:hover:not(:disabled){border-color:var(--coral);background:var(--blush)}
+.preset:disabled{opacity:.5;cursor:not-allowed}
+.custom{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.snoozed{max-height:380px}
+.snoozed-row{gap:9px}
+.row-text{flex:1;min-width:0}
+.row-title{font-weight:650}
+.row-meta{font-size:11.5px;color:var(--muted)}
+.row-actions{display:flex;gap:2px;flex:none}
+.row-actions .eg-icon-btn{width:28px;height:28px}
+.act-delete:hover{color:var(--danger)}
+.edit-row{gap:6px;background:var(--soft)}
+.preset:last-child:nth-child(odd){grid-column:1 / -1}

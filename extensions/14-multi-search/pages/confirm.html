@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open many tabs? – Editgoo Multi Search</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="confirm.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Multi Search</h1>
+  </header>
+  <main class="eg-container narrow">
+    <section class="eg-card" aria-labelledby="title">
+      <h2 id="title">Open these tabs?</h2>
+      <p class="eg-muted" id="intro">You asked to search several sites.</p>
+      <ul class="sites" id="sites"></ul>
+      <div class="eg-row">
+        <button class="eg-btn eg-btn-primary eg-btn-lg" id="open" type="button">Open tabs</button>
+        <button class="eg-btn eg-btn-lg" id="cancel" type="button">Cancel</button>
+      </div>
+      <p class="eg-hint">Multi Search asks before opening more tabs than your limit. Change the limit in the popup under “Sites &amp; settings”.</p>
+    </section>
+  </main>
+  <script src="../ui/ui.js"></script>
+  <script src="../js/engines.js"></script>
+  <script src="confirm.js"></script>
+</body>
+</html>

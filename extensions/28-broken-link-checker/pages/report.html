@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Link report – Editgoo Broken Link Checker</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="report.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Broken Link Checker</h1>
+  </header>
+
+  <main class="eg-container">
+    <div id="fatal" class="eg-notice eg-notice-error" hidden></div>
+
+    <section class="eg-card summary" id="summary" hidden>
+      <div class="page-info">
+        <h2 id="page-title"></h2>
+        <a id="page-url" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <div class="progress" aria-live="polite">
+        <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" id="bar-wrap"><span id="bar"></span></div>
+        <span id="progress-text" class="eg-small eg-muted"></span>
+      </div>
+      <div class="stats">
+        <button class="eg-stat stat-broken" type="button" data-filter="broken"><b id="n-broken">0</b><span>Broken</span></button>
+        <button class="eg-stat stat-redirected" type="button" data-filter="redirected"><b id="n-redirected">0</b><span>Redirected</span></button>
+        <button class="eg-stat stat-ok" type="button" data-filter="ok"><b id="n-ok">0</b><span>OK</span></button>
+        <button class="eg-stat stat-unknown" type="button" data-filter="unknown"><b id="n-unknown">0</b><span>Reachable, status hidden</span></button>
+        <button class="eg-stat stat-skipped" type="button" data-filter="skipped"><b id="n-skipped">0</b><span>Skipped</span></button>
+      </div>
+    </section>
+
+    <div id="access" class="eg-notice eg-notice-warn access" hidden>
+      <p><b>Status codes are hidden for sites the extension has no access to.</b> For those links Chrome only tells whether the server answered, so a missing page (404) can look "reachable". Allow checking to see exact status codes and redirects. Requests are sent without cookies.</p>
+      <div class="eg-row-wrap">
+        <button class="eg-btn eg-btn-primary eg-btn-sm" id="allow-all" type="button">Allow checking all sites</button>
+        <button class="eg-btn eg-btn-sm" id="allow-site" type="button">Only this site</button>
+      </div>
+    </div>
+
+    <section class="eg-card results-card" id="results" hidden>
+      <div class="toolbar">
+        <div class="eg-tabs filters" id="filters" role="tablist" aria-label="Filter results">
+          <button class="eg-tab" type="button" data-tab="all" aria-selected="true">All <b id="f-all"></b></button>
+          <button class="eg-tab" type="button" data-tab="broken">Broken <b id="f-broken"></b></button>
+          <button class="eg-tab" type="button" data-tab="redirected">Redirected <b id="f-redirected"></b></button>
+          <button class="eg-tab" type="button" data-tab="ok">OK <b id="f-ok"></b></button>
+          <button class="eg-tab" type="button" data-tab="unknown">Reachable <b id="f-unknown"></b></button>
+          <button class="eg-tab" type="button" data-tab="skipped">Skipped <b id="f-skipped"></b></button>
+        </div>
+        <input class="eg-input search" id="search" type="search" placeholder="Search links" aria-label="Search links">
+      </div>
+      <div class="eg-row-wrap actions">
+        <button class="eg-btn eg-btn-sm" id="recheck-broken" type="button">Re-check broken</button>
+        <button class="eg-btn eg-btn-sm" id="recheck-all" type="button">Re-check all</button>
+        <span class="eg-grow"></span>
+        <button class="eg-btn eg-btn-sm" id="export-csv" type="button">Export CSV</button>
+        <button class="eg-btn eg-btn-sm" id="export-html" type="button">Export HTML</button>
+      </div>
+      <div class="table-wrap">
+        <table class="results">
+          <thead><tr><th class="c-state">Result</th><th>Link</th><th class="c-note">Details</th><th class="c-ms">Time</th><th class="c-act"><span class="sr">Actions</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="eg-empty" hidden>No links match this filter.</div>
+    </section>
+
+    <section class="eg-card about">
+      <h2>About these results</h2>
+      <ul>
+        <li><b>Broken</b>: the server answered with an error status (4xx or 5xx), the address could not be reached (DNS error, connection refused, certificate problem) or there was no answer within 15 seconds.</li>
+        <li><b>Redirected</b>: the link works but sends visitors to another address. Updating the link to the final URL saves a hop.</li>
+        <li><b>Reachable, status hidden</b>: the extension has no access to that site, so Chrome only reveals that the server answered, not the status code. Allow checking to see the exact result.</li>
+        <li>Links are checked with a HEAD request (a GET request when a server refuses HEAD), without cookies, so pages that need your login may show as redirected or broken. Some sites block automated requests or rate-limit them (403, 429).</li>
+        <li>Email, phone, script and same-page links are listed as skipped.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="../ui/ui.js"></script>
+  <script src="../js/check.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

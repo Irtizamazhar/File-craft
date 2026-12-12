@@ -1,0 +1,39 @@
+/* Unit Price Calculator popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.add-row{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-title{font-size:13px;font-weight:800}
+.eg-card.form,.eg-card.found{display:flex;flex-direction:column;gap:9px;padding:12px;background:var(--soft)}
+.form-grid{display:grid;grid-template-columns:1fr 84px;gap:8px}
+.form-grid .size-field{grid-column:1 / -1}
+.preview{margin:0;font-size:12px;color:var(--muted);min-height:18px}
+.preview.good{color:var(--success);font-weight:700}
+.preview.bad{color:var(--danger)}
+.found-list{display:flex;flex-direction:column;max-height:190px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.found-row{display:grid;grid-template-columns:18px 1fr;column-gap:8px;padding:7px 9px;border-top:1px solid var(--line);cursor:pointer;align-items:start}
+.found-row:first-child{border-top:0}
+.found-row input{accent-color:var(--coral);margin:2px 0 0;grid-row:span 2}
+.found-name{font-weight:700;font-size:12.5px;line-height:1.3}
+.found-meta{font-size:11.5px;color:var(--muted)}
+.table-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sort{width:auto;min-height:30px;padding:4px 8px;font-size:12px}
+.items{max-height:260px}
+.group-head{padding:6px 10px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft);border-top:1px solid var(--line)}
+.group-head:first-child{border-top:0}
+.item{align-items:center;gap:8px;padding:8px 6px 8px 10px}
+.item.is-best{background:var(--success-soft)}
+.item.is-best:hover{background:#d8eedf}
+.item-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.item-name{font-weight:700;font-size:12.5px;color:var(--ink);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.item-name:hover{color:var(--coral-dark)}
+.item-sub{font-size:11.5px;color:var(--muted)}
+.item .eg-badge{font-size:10.5px;padding:1px 7px}
+.unit{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+.unit-main{font-size:13.5px;letter-spacing:-.01em}
+.unit-label{font-size:11px;color:var(--muted)}
+.unit-line{white-space:nowrap}
+.unit-small{font-size:10.5px;color:var(--muted)}
+.item-actions{display:flex;flex-direction:column;gap:2px}
+.item-actions .eg-icon-btn{width:24px;height:24px}
+.item-actions .eg-icon-btn svg{width:13px;height:13px}
+.item-actions .remove:hover{color:var(--danger);background:#fff0f2}
+.clear{align-self:flex-end}

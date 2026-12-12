@@ -1,0 +1,61 @@
+/* Video Trimmer page. Shared styles live in ../ui/brand.css (do not edit that copy). */
+.vt-main{display:flex;flex-direction:column;gap:16px;padding-bottom:40px}
+.vt-empty[hidden],.vt-editor[hidden]{display:none}
+.vt-drop{max-width:520px;margin:40px auto;text-align:center;padding:44px 32px;border:2px dashed var(--line-strong);border-radius:var(--radius-lg);background:#fff}
+.vt-drop>svg{width:48px;height:48px;color:var(--coral)}
+.vt-drop h2{margin:12px 0 4px;font-size:20px}
+.vt-drop p{margin:6px 0 14px}
+.vt-drop .eg-small{margin:18px 0 0}
+body.drag-over .vt-drop,body.drag-over .vt-player{outline:3px dashed var(--coral);outline-offset:4px}
+
+.vt-editor{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media (max-width:980px){.vt-editor{grid-template-columns:1fr}.vt-hide-narrow{display:none}}
+.vt-player{display:flex;flex-direction:column;gap:12px;padding:14px}
+.vt-video-wrap{position:relative;background:#0b0f19;border-radius:10px;overflow:hidden;display:grid;place-items:center;min-height:200px}
+.vt-video-wrap video{display:block;width:100%;max-height:56vh;background:#0b0f19}
+.vt-no-preview{position:absolute;inset:auto 16px 16px;margin:0;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.92);font-size:13px}
+.vt-info{margin:0}
+
+/* timeline */
+.vt-timeline{position:relative;height:64px;border-radius:10px;background:#1f2433;cursor:pointer;user-select:none;touch-action:none;margin:0 8px}
+.vt-strip{position:absolute;inset:0;display:flex;overflow:hidden;border-radius:10px}
+.vt-strip canvas{flex:1;min-width:0;height:100%;object-fit:cover;display:block}
+.vt-shade{position:absolute;top:0;bottom:0;background:rgba(10,12,20,.62)}
+.vt-shade-left{left:0;border-radius:10px 0 0 10px}
+.vt-shade-right{right:0;border-radius:0 10px 10px 0}
+.vt-range{position:absolute;top:0;bottom:0;border-top:3px solid var(--coral);border-bottom:3px solid var(--coral);pointer-events:none}
+.vt-handle{position:absolute;top:-4px;bottom:-4px;width:14px;margin-left:-7px;background:var(--coral);border-radius:5px;cursor:ew-resize;box-shadow:0 1px 4px rgba(0,0,0,.35);z-index:2}
+.vt-handle::after{content:"";position:absolute;left:5px;right:5px;top:50%;height:18px;margin-top:-9px;border-left:2px solid rgba(255,255,255,.9);border-right:2px solid rgba(255,255,255,.9)}
+.vt-handle:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.vt-playhead{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none;z-index:1}
+
+.vt-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vt-play{width:42px;padding:0;justify-content:center}
+.vt-play .i-pause{display:none}
+.vt-play.is-playing .i-pause{display:block}
+.vt-play.is-playing .i-play{display:none}
+.vt-time{font-size:13px;min-width:72px}
+.vt-length{font-family:var(--mono)}
+.vt-points{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.vt-points{grid-template-columns:1fr}}
+.vt-point{display:flex;gap:8px}
+.vt-point .eg-input{flex:1;min-width:0}
+.vt-point .eg-input.is-invalid{border-color:var(--danger);box-shadow:0 0 0 3px #ffe4e7}
+
+/* export */
+.vt-export{display:flex;flex-direction:column;gap:12px;padding:16px}
+.vt-export .eg-section-title{margin:0}
+.vt-modes{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.vt-modes legend{margin-bottom:6px}
+.vt-mode{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer}
+.vt-mode:has(input:checked){border-color:var(--coral);background:var(--coral-soft)}
+.vt-mode input{margin-top:3px;accent-color:var(--coral)}
+.vt-mode>span{display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+#format-note{margin:0;color:var(--muted)}
+.vt-export-row{display:flex;flex-direction:column;gap:10px}
+.vt-export-row .eg-btn-lg{width:100%;justify-content:center}
+.vt-progress{display:flex;align-items:center;gap:10px}
+.vt-progress[hidden]{display:none}
+.vt-bar{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.vt-bar span{display:block;height:100%;width:0;background:var(--coral);transition:width .15s}
+#result{margin:0}

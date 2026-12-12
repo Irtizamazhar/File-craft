@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changes – Editgoo Change Monitor</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="diff.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Website Change Monitor</h1>
+  </header>
+
+  <main class="eg-container">
+    <div id="fatal" class="eg-notice eg-notice-error" hidden></div>
+
+    <section class="eg-card head" id="head" hidden>
+      <div class="head-info">
+        <h2 id="w-title"></h2>
+        <a id="w-url" target="_blank" rel="noopener noreferrer"></a>
+        <div class="meta">
+          <span id="w-what" class="eg-badge eg-badge-muted"></span>
+          <span id="w-status" class="eg-small eg-muted"></span>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button id="check" class="eg-btn eg-btn-primary" type="button">Check now</button>
+        <a id="open" class="eg-btn eg-btn-ghost" target="_blank" rel="noopener noreferrer">Open page</a>
+      </div>
+    </section>
+
+    <div id="none" class="eg-notice" hidden></div>
+
+    <section class="layout" id="layout" hidden>
+      <aside class="eg-card changes">
+        <span class="eg-section-title">Changes</span>
+        <div id="changes" class="change-list"></div>
+        <p class="eg-small eg-muted">The last 10 changes are kept.</p>
+      </aside>
+      <section class="eg-card view">
+        <div class="toolbar">
+          <div class="eg-tabs mode" role="tablist" aria-label="Diff mode">
+            <button class="eg-tab" id="mode-words" role="tab" type="button" aria-selected="true">Words</button>
+            <button class="eg-tab" id="mode-lines" role="tab" type="button" aria-selected="false">Lines</button>
+          </div>
+          <label class="eg-check eg-small"><input type="checkbox" id="full"> Show all unchanged text</label>
+          <span id="diff-stats" class="eg-small eg-muted"></span>
+        </div>
+        <div id="diff-when" class="eg-small eg-muted"></div>
+        <div id="diff-note" class="eg-notice eg-notice-warn" hidden></div>
+        <div id="diff" class="diff" aria-live="polite"></div>
+        <p class="legend eg-small"><del>Removed text</del> <ins>Added text</ins></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="../ui/ui.js"></script>
+  <script src="../lib/diff.min.js"></script>
+  <script src="../js/monitor.js"></script>
+  <script src="diff.js"></script>
+</body>
+</html>

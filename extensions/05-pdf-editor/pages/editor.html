@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Editor – Editgoo</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body class="eg-page pe">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">PDF Editor</h1>
+    <span class="pe-file eg-truncate" id="file-name"></span>
+    <div class="eg-header-actions">
+      <button class="eg-btn eg-btn-sm" type="button" id="open-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg>
+        Open PDF
+      </button>
+      <button class="eg-btn eg-btn-sm" type="button" id="add-btn" disabled title="Add the pages of another PDF at the end">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg>
+        Add PDF (merge)
+      </button>
+      <button class="eg-btn eg-btn-primary eg-btn-sm" type="button" id="save-btn" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+        Save PDF
+      </button>
+      <input type="file" id="open-file" accept="application/pdf,.pdf" hidden>
+      <input type="file" id="add-file" accept="application/pdf,.pdf" multiple hidden>
+    </div>
+  </header>
+
+  <div class="pe-toolbar" id="toolbar" role="toolbar" aria-label="Editing tools">
+    <div class="pe-tools" role="group" aria-label="Tool">
+      <button class="pe-tool" type="button" data-tool="select" aria-pressed="true" title="Select and move (V)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z"/></svg><span>Select</span>
+      </button>
+      <button class="pe-tool" type="button" data-tool="text" aria-pressed="false" title="Add text (T)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></svg><span>Text</span>
+      </button>
+      <button class="pe-tool" type="button" data-tool="highlight" aria-pressed="false" title="Highlight (H)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg><span>Highlight</span>
+      </button>
+      <button class="pe-tool" type="button" data-tool="draw" aria-pressed="false" title="Draw (D)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg><span>Draw</span>
+      </button>
+      <button class="pe-tool" type="button" data-tool="sign" aria-pressed="false" title="Signature (S)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/><path d="M3 21h18"/></svg><span>Sign</span>
+      </button>
+    </div>
+    <span class="pe-sep" aria-hidden="true"></span>
+    <div class="pe-options">
+      <div class="pe-opt" id="opt-color"><span class="pe-opt-label">Colour</span><div class="pe-swatches" id="swatches"></div><input type="color" id="color-custom" aria-label="Custom colour" title="Custom colour"></div>
+      <label class="pe-opt" id="opt-size"><span class="pe-opt-label">Size</span>
+        <select class="eg-select pe-mini" id="size">
+          <option>8</option><option>10</option><option>12</option><option selected>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>36</option><option>48</option><option>72</option>
+        </select>
+      </label>
+      <label class="pe-opt" id="opt-width"><span class="pe-opt-label">Line</span>
+        <select class="eg-select pe-mini" id="width">
+          <option value="1">Thin</option><option value="2" selected>Medium</option><option value="4">Thick</option><option value="8">Marker</option>
+        </select>
+      </label>
+      <button class="eg-btn eg-btn-sm" type="button" id="new-signature" hidden>New signature</button>
+    </div>
+    <span class="pe-sep" aria-hidden="true"></span>
+    <button class="eg-icon-btn" type="button" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+    </button>
+    <button class="eg-icon-btn" type="button" id="delete" title="Delete the selected item (Delete)" aria-label="Delete the selected item" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+    </button>
+    <div class="pe-zoom">
+      <button class="eg-icon-btn" type="button" id="zoom-out" title="Zoom out" aria-label="Zoom out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
+      </button>
+      <span class="pe-zoom-label" id="zoom-label">100%</span>
+      <button class="eg-icon-btn" type="button" id="zoom-in" title="Zoom in" aria-label="Zoom in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="pe-body">
+    <aside class="pe-sidebar" id="sidebar" aria-label="Pages">
+      <ol class="pe-thumbs" id="thumbs"></ol>
+    </aside>
+    <main class="pe-view" id="view">
+      <section class="pe-empty" id="empty">
+        <div class="pe-drop" id="drop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></svg>
+          <h2>Open a PDF to start editing</h2>
+          <p class="eg-muted">Drop a PDF here, or</p>
+          <button class="eg-btn eg-btn-primary" type="button" id="choose-btn">Choose PDF</button>
+          <p class="eg-small eg-muted">Add text, highlights, drawings and signatures. Rotate, delete, reorder and merge pages. The file never leaves your computer.</p>
+        </div>
+      </section>
+      <div class="pe-pages" id="pages"></div>
+    </main>
+  </div>
+  <div class="pe-status" id="status" role="status" aria-live="polite"><span id="status-text"></span><span class="pe-warn" id="status-warn" hidden></span></div>
+
+  <dialog class="pe-dialog" id="sign-dialog" aria-labelledby="sign-title">
+    <form method="dialog" class="pe-dialog-body" id="sign-form">
+      <h2 class="pe-dialog-title" id="sign-title">Create your signature</h2>
+      <div class="eg-tabs" id="sign-tabs">
+        <button class="eg-tab" type="button" data-tab="draw" aria-selected="true">Draw</button>
+        <button class="eg-tab" type="button" data-tab="type">Type</button>
+      </div>
+      <div data-panel="draw">
+        <canvas class="pe-pad" id="sign-pad" width="460" height="170" aria-label="Signature drawing area"></canvas>
+        <div class="pe-pad-row"><span class="eg-hint">Sign with your mouse, pen or finger.</span><button class="eg-btn eg-btn-sm eg-btn-ghost" type="button" id="sign-clear">Clear</button></div>
+      </div>
+      <div data-panel="type" hidden>
+        <input class="eg-input" id="sign-text" maxlength="60" placeholder="Type your name" autocomplete="name">
+        <select class="eg-select" id="sign-font" aria-label="Signature style">
+          <option value="'Segoe Script','Brush Script MT','Lucida Handwriting',cursive">Handwriting</option>
+          <option value="'Brush Script MT','Segoe Script',cursive">Brush</option>
+          <option value="Georgia,'Times New Roman',serif">Classic</option>
+        </select>
+        <canvas class="pe-pad" id="sign-preview" width="460" height="120" aria-label="Signature preview"></canvas>
+      </div>
+      <div class="pe-sign-colors" id="sign-colors" role="group" aria-label="Ink colour">
+        <button type="button" class="pe-swatch" data-color="#111827" aria-pressed="true" aria-label="Black ink"></button>
+        <button type="button" class="pe-swatch" data-color="#1d4ed8" aria-pressed="false" aria-label="Blue ink"></button>
+      </div>
+      <p class="eg-notice eg-notice-error" id="sign-error" hidden></p>
+      <div class="pe-dialog-actions">
+        <button class="eg-btn" type="button" id="sign-cancel">Cancel</button>
+        <button class="eg-btn eg-btn-primary" type="button" id="sign-use">Use signature</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="pe-busy" id="busy" hidden><span class="pe-spinner" aria-hidden="true"></span><span id="busy-text">Working…</span></div>
+
+  <script src="../ui/ui.js"></script>
+  <script src="../lib/pdf-lib.min.js"></script>
+  <script src="../js/pdf-save.js"></script>
+  <script src="../js/handoff.js"></script>
+  <script type="module" src="editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* Web Highlighter popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.eg-main{gap:10px}
+.eg-toast{pointer-events:none}
+.pick{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.pick-row{display:flex;align-items:center;gap:8px}
+.pick-title{font-weight:700;flex:1;font-size:13px}
+.colors{display:flex;gap:6px}
+.color-btn{width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,0,0,.12);cursor:pointer;padding:0}
+.color-btn:hover:not(:disabled),.color-btn:focus-visible{border-color:var(--ink, #1f2937);transform:scale(1.08)}
+.color-btn:disabled{opacity:.45;cursor:not-allowed}
+.pick .eg-hint{margin:0}
+.panel{display:flex;flex-direction:column;gap:8px}
+.list{max-height:236px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.hl-item{flex-direction:column;align-items:stretch;gap:6px}
+.hl-top{display:flex;gap:8px;align-items:flex-start}
+.swatch{width:12px;height:12px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.15);margin-top:3px}
+.hl-main{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.quote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.4;word-break:break-word}
+.note{font-size:11.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;border-left:2px solid var(--line);padding-left:6px;white-space:pre-wrap}
+.hl-main .eg-badge{align-self:flex-start}
+.item-actions{display:flex;gap:2px;flex:none}
+.eg-icon-btn.armed{width:auto;padding:0 8px;color:#fff;background:var(--danger);font-weight:700;font-size:11.5px}
+.note-edit{display:flex;flex-direction:column;gap:6px}
+.note-input{min-height:60px;resize:vertical}
+.note-actions{justify-content:flex-end}
+.export-row{gap:6px}
+.pages{max-height:220px}
+.page-group{border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;display:flex;flex-direction:column;gap:5px;flex-shrink:0}
+.page-head{display:flex;align-items:center;gap:6px}
+.page-head a{font-weight:750;min-width:0;flex:1}
+.page-sub{font-size:11px;color:var(--muted)}
+.mini{display:flex;gap:6px;align-items:center;font-size:12px;min-width:0}
+.mini .swatch{margin-top:0}
+.mini .eg-truncate{flex:1}
+.danger-link{align-self:flex-start;color:var(--danger)}
+.danger-link.armed{background:var(--danger);color:#fff}
+.settings{gap:10px}
+.set-card{display:flex;flex-direction:column;gap:8px;padding:11px 12px}
+.set-card .eg-hint{margin:0}
+.set-card .eg-switch b{font-weight:650}
+.eg-switch input:disabled+span{opacity:.5}
+.empty-small{padding:12px;color:var(--muted);font-size:12px;text-align:center}
+.list>*{flex-shrink:0}

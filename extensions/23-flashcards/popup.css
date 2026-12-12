@@ -1,0 +1,13 @@
+/* Flashcards popup. Shared styles live in ui/brand.css (do not edit that copy). */
+body.eg-popup{max-height:600px}
+.eg-main{gap:10px}
+.eg-stat{align-items:center;padding:8px}
+.eg-toast{pointer-events:none}
+.needs{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.decks{max-height:170px;overflow-y:auto}
+.deck-row{display:flex;align-items:center;gap:8px}
+.deck-name{font-weight:700;flex:1;min-width:0}
+.deck-counts{display:flex;gap:4px;flex:none}
+.add-card{display:flex;flex-direction:column;gap:7px;padding:11px}
+.add-card .eg-textarea{min-height:44px;resize:vertical}
+.empty-small{padding:10px;color:var(--muted);font-size:12px}

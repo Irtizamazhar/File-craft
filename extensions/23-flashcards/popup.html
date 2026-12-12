@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editgoo Flashcards</title>
+  <link rel="stylesheet" href="ui/brand.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="eg-popup">
+  <header class="eg-header">
+    <img class="eg-logo" src="ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Flashcards</h1>
+    <div class="eg-header-actions">
+      <button class="eg-icon-btn" id="open-manage" type="button" title="Manage cards, import and export" aria-label="Manage cards, import and export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></button>
+    </div>
+  </header>
+  <main class="eg-main">
+    <div class="eg-grid-3">
+      <div class="eg-stat"><b id="stat-due">0</b><span>Due today</span></div>
+      <div class="eg-stat"><b id="stat-new">0</b><span>New</span></div>
+      <div class="eg-stat"><b id="stat-total">0</b><span>Cards</span></div>
+    </div>
+    <button class="eg-btn eg-btn-primary eg-btn-lg eg-btn-block" id="study-all" type="button">Study all decks</button>
+    <div class="eg-notice eg-notice-warn needs" id="needs" hidden>
+      <span id="needs-text"></span>
+      <button class="eg-btn eg-btn-sm" id="open-needs" type="button">Add answers</button>
+    </div>
+    <section class="eg-section">
+      <div class="eg-section-title">Decks</div>
+      <div class="eg-list decks eg-scroll" id="decks"></div>
+    </section>
+    <form class="eg-card add-card" id="add-form" autocomplete="off">
+      <div class="eg-section-title">Quick add</div>
+      <textarea class="eg-textarea" id="front" rows="2" placeholder="Front: question or term" aria-label="Front of the card" maxlength="2000"></textarea>
+      <textarea class="eg-textarea" id="back" rows="2" placeholder="Back: answer (can be added later)" aria-label="Back of the card" maxlength="4000"></textarea>
+      <div class="eg-row">
+        <select class="eg-select eg-grow" id="deck-select" aria-label="Deck"></select>
+        <button class="eg-btn eg-btn-dark" type="submit" id="add">Add card</button>
+      </div>
+    </form>
+  </main>
+  <footer class="eg-footer"><span>Tip: right-click selected text → “Make flashcard”</span><a href="#" id="manage-link">Import / export</a></footer>
+  <script src="ui/ui.js"></script>
+  <script src="js/fc-core.js"></script>
+  <script src="js/store.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

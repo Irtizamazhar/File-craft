@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Organizer – Folders and rules</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Download Organizer – Folders and rules</h1>
+  </header>
+  <div class="eg-container">
+
+    <section class="eg-card eg-section">
+      <h2 class="op-h2">Automatic sorting</h2>
+      <label class="eg-switch"><input type="checkbox" id="enabled"><span></span> Sort new downloads automatically</label>
+      <div class="op-grid">
+        <div class="eg-field">
+          <label class="eg-label" for="base">Main folder</label>
+          <input class="eg-input" id="base" placeholder="Leave empty to sort straight into Downloads" maxlength="80">
+          <span class="eg-hint">Created inside your Chrome download folder.</span>
+        </div>
+        <div class="eg-field">
+          <span class="eg-label">Folder per website</span>
+          <label class="eg-switch"><input type="checkbox" id="siteFolders"><span></span> Add a folder for the site the file came from</label>
+          <span class="eg-hint">Example: Images/example.com/photo.png</span>
+        </div>
+      </div>
+      <p class="eg-notice" id="example"></p>
+    </section>
+
+    <section class="eg-card eg-section">
+      <div class="eg-row"><h2 class="op-h2 eg-grow">File types</h2>
+        <button class="eg-btn eg-btn-sm" id="add-category" type="button">Add type</button>
+        <button class="eg-btn eg-btn-sm eg-btn-ghost" id="reset-categories" type="button">Reset to defaults</button>
+      </div>
+      <p class="eg-hint">Each type becomes a folder. Files whose extension is not listed go to <b>Other</b>.</p>
+      <div id="categories" class="op-cats"></div>
+    </section>
+
+    <section class="eg-card eg-section">
+      <div class="eg-row"><h2 class="op-h2 eg-grow">Rename rules</h2>
+        <button class="eg-btn eg-btn-primary eg-btn-sm" id="add-rule" type="button">Add rule</button>
+      </div>
+      <p class="eg-hint">Rules are checked from top to bottom; the first one that matches decides the folder and the file name. Files that match no rule are sorted by type.</p>
+      <div id="rules" class="eg-list"></div>
+      <div class="eg-empty" id="rules-empty">No rules yet.</div>
+
+      <form class="op-rule-form eg-card" id="rule-form" hidden novalidate>
+        <h3 class="op-h3" id="rule-form-title">New rule</h3>
+        <div class="op-grid">
+          <div class="eg-field">
+            <label class="eg-label" for="r-type">When</label>
+            <select class="eg-select" id="r-type">
+              <option value="extension">File extension is</option>
+              <option value="site">Website is</option>
+              <option value="category">File type is</option>
+              <option value="regex">File name or link matches (regular expression)</option>
+            </select>
+          </div>
+          <div class="eg-field">
+            <label class="eg-label" for="r-value">Value</label>
+            <input class="eg-input" id="r-value" placeholder="pdf, docx">
+          </div>
+          <div class="eg-field">
+            <label class="eg-label" for="r-folder">Save in folder</label>
+            <input class="eg-input eg-mono" id="r-folder" value="{category}">
+          </div>
+          <div class="eg-field">
+            <label class="eg-label" for="r-name">File name</label>
+            <input class="eg-input eg-mono" id="r-name" value="{name}.{ext}">
+          </div>
+        </div>
+        <div class="eg-row-wrap">
+          <label class="eg-check"><input type="checkbox" id="r-lower"> lowercase file name</label>
+          <label class="eg-check"><input type="checkbox" id="r-dashes"> spaces → dashes</label>
+        </div>
+        <p class="eg-hint">Tokens: <span id="tokens"></span>. Folders are inside the main folder; use / for subfolders.</p>
+        <div class="eg-notice eg-notice-error" id="rule-errors" hidden></div>
+        <div class="eg-row">
+          <button class="eg-btn eg-btn-primary" id="save-rule" type="submit">Save rule</button>
+          <button class="eg-btn" id="cancel-rule" type="button">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="eg-card eg-section">
+      <h2 class="op-h2">Test where a file goes</h2>
+      <div class="op-grid">
+        <div class="eg-field">
+          <label class="eg-label" for="t-url">File link or name</label>
+          <input class="eg-input" id="t-url" placeholder="https://example.com/files/Report 2026.pdf">
+        </div>
+        <div class="eg-field">
+          <label class="eg-label" for="t-site">Downloaded from (optional)</label>
+          <input class="eg-input" id="t-site" placeholder="https://www.example.com/page">
+        </div>
+      </div>
+      <div class="op-result" id="t-result" aria-live="polite">Type a file link or name to see where it will be saved.</div>
+    </section>
+
+    <section class="eg-card eg-section op-about">
+      <h2 class="op-h2">About the downloads permission</h2>
+      <p>Chrome shows this permission as <b>"Manage your downloads"</b>. The extension uses it only to choose the folder and file name of new downloads, and to list, open, pause, resume, cancel and clear downloads in the popup. It never uploads files or sends your download history anywhere.</p>
+      <ul>
+        <li>Chrome only lets extensions save inside your download folder (set in Chrome settings → Downloads). Folders like Editgoo/Images are created there.</li>
+        <li>If <b>"Ask where to save each file before downloading"</b> is on in Chrome settings, Chrome shows the Save dialog with the sorted folder already filled in, and you can still change it.</li>
+        <li>Files that are already downloaded are not moved. Only new downloads are sorted.</li>
+        <li>If another extension also renames downloads, Chrome uses the extension that was installed last.</li>
+      </ul>
+    </section>
+  </div>
+  <script src="../ui/ui.js"></script>
+  <script src="../js/rules.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

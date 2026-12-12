@@ -1,0 +1,45 @@
+# Reader Mode – Distraction-Free Reading
+
+Reader mode for distraction-free reading: a clean view of any article with font, size, width and theme controls.
+
+## Main features
+- One click (or Alt+Shift+R) shows the article of the current page in a clean reading view: title, author, site name, text and images, without menus, sidebars, ads or comments.
+- Estimated reading time (about 230 words per minute) and word count.
+- Font: Serif, Sans-serif, Monospace or System; text size 14–30 px; line spacing; text width (narrow, medium, wide).
+- Light, Sepia and Dark themes.
+- Your choices are remembered for the next article.
+- Esc, the × button or another click on the icon closes the view and returns you to the page where you were.
+- Uses Mozilla's Readability library, bundled with the extension (no server, no download).
+- Article content is cleaned before it is shown: scripts, frames, forms, event handlers and `javascript:` links are removed.
+
+## How to use
+1. Open an article, blog post or news story.
+2. Click the Editgoo Reader Mode icon (or press Alt+Shift+R; change the shortcut at `chrome://extensions/shortcuts`).
+3. Adjust font, size, spacing, width and theme in the bar at the top.
+4. Press Esc to go back to the page.
+
+## Permissions
+| Permission | Why it is needed |
+|---|---|
+| `activeTab` | Gives access to the current tab only after you click the icon or use the shortcut. |
+| `scripting` | Runs Readability and draws the reading view in that tab. |
+| `storage` | Remembers your font, size, spacing, width and theme on this device. |
+
+The Editgoo logo shown in the reading view is listed in `web_accessible_resources` so the page can display it. The extension cannot see other tabs or your browsing history.
+
+## Privacy
+Everything runs on your device. The extension does not collect, send or sell any data and has no analytics or tracking. Only your display preferences are saved, locally.
+
+## Known limitations
+- Chrome does not allow extensions on `chrome://` pages, other extensions, the Chrome Web Store or the built-in PDF viewer; the icon then shows a red "!" for a few seconds.
+- Pages that are not articles (search results, shops, web apps) usually have no clean article; a short message says so.
+- Text that a page loads only after scrolling or behind a login or paywall is not included.
+- Videos and other embedded frames are removed from the reading view.
+- Reading time is an estimate based on word count; it is less accurate for languages written without spaces.
+
+## Files and libraries
+- `manifest.json`, `background.js`: toolbar click and keyboard shortcut.
+- `content/reader.js`: reading view, sanitising and preferences (injected only when you use the extension).
+- `ui/`: Editgoo brand files and logo.
+- Third-party: @mozilla/readability 0.6.0, Apache-2.0, `lib/Readability.js` (licence in `lib/LICENSES/readability-LICENSE.txt`).
+- Icons: Editgoo icon; UI glyphs from Lucide (ISC license).

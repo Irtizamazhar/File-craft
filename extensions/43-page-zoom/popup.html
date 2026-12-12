@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editgoo Page Zoom</title>
+  <link rel="stylesheet" href="ui/brand.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="eg-popup">
+  <header class="eg-header">
+    <img class="eg-logo" src="ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Page Zoom</h1>
+  </header>
+
+  <main class="eg-main">
+    <div class="eg-tabs" id="views" role="tablist" aria-label="Views">
+      <button class="eg-tab" type="button" data-tab="zoom" aria-selected="true">Zoom</button>
+      <button class="eg-tab" type="button" data-tab="hover">Image zoom</button>
+      <button class="eg-tab" type="button" data-tab="sites">Sites <span class="count" id="site-count"></span></button>
+    </div>
+
+    <section class="eg-section" data-panel="zoom">
+      <div class="site-line"><span class="site-host eg-truncate" id="site-host">This page</span><span class="eg-badge eg-badge-muted" id="site-state"></span></div>
+      <div class="zoom-row">
+        <button class="eg-btn zoom-step" id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+        <output class="zoom-value" id="zoom-value" aria-live="polite">100%</output>
+        <button class="eg-btn zoom-step" id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+        <button class="eg-btn" id="zoom-reset" type="button" title="Back to the default zoom and forget this site's zoom">Reset</button>
+      </div>
+      <div class="presets" id="presets" role="group" aria-label="Zoom presets"></div>
+      <button class="eg-btn eg-btn-sm eg-btn-ghost save-site" id="save-site" type="button" hidden>Use this zoom for this site</button>
+      <hr class="eg-divider">
+      <div class="eg-field">
+        <label class="eg-label" for="default-zoom">Default zoom for other sites</label>
+        <select class="eg-select" id="default-zoom"></select>
+      </div>
+      <label class="eg-switch"><input type="checkbox" id="remember"><span></span> Remember zoom changes for each site</label>
+      <p class="eg-hint shortcut" id="shortcut"></p>
+    </section>
+
+    <section class="eg-section" data-panel="hover" hidden>
+      <p class="eg-notice" id="hover-state">Checking…</p>
+      <div class="eg-grid-2">
+        <button class="eg-btn" id="hover-tab" type="button" title="Works until you reload or leave this page">Use on this tab</button>
+        <button class="eg-btn" id="hover-site" type="button">Always on this site</button>
+        <button class="eg-btn eg-btn-primary" id="hover-all" type="button">On all sites</button>
+        <button class="eg-btn eg-btn-danger" id="hover-off" type="button">Turn off</button>
+      </div>
+      <p class="eg-hint">Hover an image, or a link to an image, to see it large. Small icons are skipped. "Always on" asks Chrome for access to the site(s).</p>
+      <hr class="eg-divider">
+      <label class="eg-switch"><input type="checkbox" id="hover-enabled"><span></span> Show previews</label>
+      <div class="eg-grid-2">
+        <div class="eg-field">
+          <label class="eg-label" for="hover-modifier">Only while holding</label>
+          <select class="eg-select" id="hover-modifier">
+            <option value="none">No key</option>
+            <option value="shift">Shift</option>
+            <option value="alt">Alt</option>
+            <option value="ctrl">Ctrl</option>
+          </select>
+        </div>
+        <div class="eg-field">
+          <label class="eg-label" for="hover-delay">Delay</label>
+          <select class="eg-select" id="hover-delay">
+            <option value="0">None</option>
+            <option value="150">0.15 s</option>
+            <option value="300">0.3 s</option>
+            <option value="600">0.6 s</option>
+            <option value="1000">1 s</option>
+          </select>
+        </div>
+      </div>
+      <div class="eg-field">
+        <label class="eg-label" for="hover-min">Skip images smaller than</label>
+        <select class="eg-select" id="hover-min">
+          <option value="32">32 px</option>
+          <option value="48">48 px</option>
+          <option value="96">96 px</option>
+          <option value="160">160 px</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="eg-section" data-panel="sites" hidden>
+      <div class="eg-list site-list eg-scroll" id="site-list" hidden></div>
+      <div class="eg-empty" id="site-empty">No site has its own zoom yet. Zoom a page and it is remembered here.</div>
+      <button class="eg-btn eg-btn-sm eg-btn-danger" id="clear-sites" type="button" hidden>Forget all site zooms</button>
+    </section>
+  </main>
+
+  <footer class="eg-footer"><span>Runs on your device. Nothing is uploaded.</span></footer>
+  <script src="ui/ui.js"></script>
+  <script src="js/site-access.js"></script>
+  <script src="js/zoom-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

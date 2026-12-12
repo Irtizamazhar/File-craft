@@ -1,0 +1,8 @@
+/* Case Converter popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.cc-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#text{min-height:96px;max-height:200px}
+.cc-case{padding-left:6px;padding-right:6px}
+.cc-case[aria-pressed=true]{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-dark)}
+.cc-mono{font-family:var(--mono);font-size:12px;font-weight:600}
+.cc-tip{display:flex;gap:8px;align-items:flex-start}
+.cc-tip svg{width:16px;height:16px;flex:none;margin-top:1px}

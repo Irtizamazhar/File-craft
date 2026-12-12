@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study – Editgoo Flashcards</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Flashcards</h1>
+    <a class="eg-btn eg-btn-sm" href="manage.html">Manage cards</a>
+  </header>
+  <main class="eg-container study">
+    <div class="study-top"><h2 id="deck-name">Study</h2><span class="eg-muted" id="left" aria-live="polite"></span></div>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+    <section class="eg-card flashcard" id="card" hidden aria-live="polite">
+      <div class="side front" id="front"></div>
+      <hr id="divider" hidden>
+      <div class="side back" id="back" hidden></div>
+      <div class="card-tags" id="tags"></div>
+    </section>
+    <div class="actions" id="reveal-row" hidden>
+      <button class="eg-btn eg-btn-primary eg-btn-lg" id="show" type="button">Show answer <kbd>Space</kbd></button>
+    </div>
+    <div class="actions grades" id="grade-row" hidden>
+      <button class="eg-btn grade again" type="button" data-grade="again">Again <small data-iv="again"></small><kbd>1</kbd></button>
+      <button class="eg-btn grade hard" type="button" data-grade="hard">Hard <small data-iv="hard"></small><kbd>2</kbd></button>
+      <button class="eg-btn grade good" type="button" data-grade="good">Good <small data-iv="good"></small><kbd>3</kbd></button>
+      <button class="eg-btn grade easy" type="button" data-grade="easy">Easy <small data-iv="easy"></small><kbd>4</kbd></button>
+    </div>
+
+    <section class="eg-card done" id="done" hidden>
+      <h2 id="done-title">Session complete</h2>
+      <p class="eg-muted" id="done-text"></p>
+      <div class="summary" id="summary"></div>
+      <div class="eg-row">
+        <button class="eg-btn eg-btn-primary" id="more" type="button" hidden>Study more new cards</button>
+        <a class="eg-btn" href="manage.html" id="to-manage">Manage cards</a>
+      </div>
+    </section>
+    <p class="eg-hint keys">Keys: <kbd>Space</kbd> or <kbd>Enter</kbd> show the answer · <kbd>1</kbd> Again · <kbd>2</kbd> Hard · <kbd>3</kbd> Good · <kbd>4</kbd> Easy</p>
+  </main>
+  <script src="../ui/ui.js"></script>
+  <script src="../js/fc-core.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="study.js"></script>
+</body>
+</html>

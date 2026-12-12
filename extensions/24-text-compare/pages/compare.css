@@ -1,0 +1,20 @@
+/* Text Compare full page. Shared styles: ../ui/brand.css (do not edit), diff views: ../css/diff.css */
+.eg-container{width:min(1280px,calc(100% - 40px))}
+.tc-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tc-input-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+.tc-text{min-height:210px;height:260px;font-family:var(--mono);font-size:12.5px;line-height:1.55;white-space:pre;overflow:auto}
+.tc-text.tc-drop{border-color:var(--coral);background:var(--blush)}
+.tc-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 20px}
+.tc-group{display:flex;flex-direction:column;gap:6px}
+.tc-seg{min-width:0}
+.tc-seg .eg-tab{flex:none;padding:6px 12px}
+.tc-checks{flex-direction:row;gap:16px;padding-bottom:8px}
+.tc-actions{display:flex;gap:8px;margin-left:auto;align-items:center}
+.tc-result-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tc-result-title{font-size:15px}
+.tc-stats{display:flex;gap:6px;flex-wrap:wrap}
+.tc-result-body{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.tc-result-body>.dv-text{padding:12px 14px}
+.tc-result-body>.dv-panes{padding:12px}
+.tc-result-body>.eg-empty,.tc-result-body>.eg-notice{margin:14px;border-radius:var(--radius)}
+@media (max-width:820px){.tc-input-grid,.dv-panes{grid-template-columns:1fr}.tc-actions{margin-left:0}}

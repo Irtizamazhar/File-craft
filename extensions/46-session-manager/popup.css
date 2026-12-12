@@ -1,0 +1,23 @@
+/* Editgoo Session Manager – popup styles (shared styles live in ui/brand.css). */
+.count{font-weight:600;color:var(--muted);margin-left:2px}
+.previous{display:flex;flex-direction:column;gap:8px}
+.save-card{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--soft)}
+.sessions{display:flex;flex-direction:column;gap:8px;max-height:300px;padding-right:2px}
+.session{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:9px 10px;display:flex;flex-direction:column;gap:4px}
+.session-head{display:flex;align-items:center;gap:8px}
+.session-text{flex:1;min-width:0}
+.session-name{font-weight:750}
+.session-meta{font-size:11.5px;color:var(--muted)}
+.session-actions{display:flex;align-items:center;gap:2px;flex:none}
+.session-actions .eg-btn{margin-right:3px}
+.session-actions .eg-icon-btn{width:26px;height:26px}
+.session-actions .eg-icon-btn svg{width:14px;height:14px}
+.act-delete:hover{color:var(--danger)}
+.rename-form{display:flex;gap:6px}
+.rename-input{min-height:28px;padding:3px 8px}
+.session-tabs summary{cursor:pointer;font-size:11.5px;color:var(--coral-dark);font-weight:650;width:max-content}
+.session-tabs[open]{display:flex;flex-direction:column;gap:2px}
+.win-head{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11.5px}
+.win-head .eg-btn{margin-left:auto;min-height:24px;padding:2px 8px;font-size:11.5px}
+.tab-link{border:0;background:none;text-align:left;padding:2px 0 2px 8px;font-size:12px;color:var(--ink);cursor:pointer;border-left:2px solid var(--line)}
+.tab-link:hover{color:var(--coral-dark);text-decoration:underline}

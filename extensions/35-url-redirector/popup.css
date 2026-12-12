@@ -1,0 +1,20 @@
+/* URL Redirector popup. Shared styles live in ui/brand.css (do not edit that copy). */
+.ur-master{display:flex;align-items:center;justify-content:space-between;padding:11px 14px}
+.ur-panel{display:flex;flex-direction:column;gap:10px}
+.ur-rule{align-items:flex-start}
+.ur-rule .eg-switch{margin-top:2px}
+.ur-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ur-from,.ur-to{font-family:var(--mono);font-size:11.5px}
+.ur-to{color:var(--muted)}
+.ur-type{align-self:flex-start;font-size:10px;padding:1px 7px}
+.ur-warn{font-size:11.5px;color:var(--warning)}
+.ur-warn button{border:0;background:none;color:var(--coral-dark);font-weight:700;cursor:pointer;padding:0;font-size:11.5px}
+.ur-err{font-size:11.5px;color:var(--danger)}
+.ur-rule.is-off .ur-body{opacity:.55}
+.ur-actions{display:flex;flex:none}
+.ur-actions .eg-icon-btn{width:26px;height:26px}
+.ur-actions .eg-icon-btn svg{width:15px;height:15px}
+.ur-access{padding-top:2px}
+.ur-result{padding:10px 12px;border:1px dashed var(--line-strong);border-radius:var(--radius);font-size:12px;word-break:break-all;display:flex;flex-direction:column;gap:6px}
+.ur-step{font-family:var(--mono);font-size:11.5px;color:var(--ink)}
+.ur-step small{display:block;font-family:var(--font);color:var(--muted)}

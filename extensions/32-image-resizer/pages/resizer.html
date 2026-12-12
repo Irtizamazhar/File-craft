@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Resizer & Compressor – Editgoo</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="resizer.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Image Resizer &amp; Compressor</h1>
+    <div class="eg-header-actions"><span class="eg-badge eg-badge-ok">Runs on your device · nothing is uploaded</span></div>
+  </header>
+
+  <div class="eg-container rz-layout">
+    <aside class="eg-card rz-settings" aria-label="Settings">
+      <h2 class="rz-h2">Settings</h2>
+
+      <div class="eg-field">
+        <span class="eg-label">Resize</span>
+        <div class="eg-tabs" id="mode-tabs" role="tablist">
+          <button class="eg-tab" data-tab="size" type="button">By size</button>
+          <button class="eg-tab" data-tab="percent" type="button">By percent</button>
+          <button class="eg-tab" data-tab="original" type="button">Keep size</button>
+        </div>
+      </div>
+
+      <div data-panel="size" class="rz-panel">
+        <div class="rz-wh">
+          <label class="eg-field"><span class="eg-hint">Width (px)</span><input class="eg-input" id="width" type="number" min="1" max="16384" placeholder="auto"></label>
+          <button class="eg-icon-btn rz-lock" id="lock" type="button" aria-pressed="true" title="Keep the aspect ratio" aria-label="Keep the aspect ratio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>
+          </button>
+          <label class="eg-field"><span class="eg-hint">Height (px)</span><input class="eg-input" id="height" type="number" min="1" max="16384" placeholder="auto"></label>
+        </div>
+        <p class="eg-hint" id="lock-hint">Aspect ratio kept: each image fits inside this width and height. Leave one box empty for "auto".</p>
+        <label class="eg-field" id="fit-field" hidden><span class="eg-hint">When both sizes are set</span>
+          <select class="eg-select" id="fit">
+            <option value="stretch">Stretch to the exact size</option>
+            <option value="cover">Crop to fill the exact size</option>
+            <option value="contain">Fit inside and add background</option>
+          </select>
+        </label>
+      </div>
+      <div data-panel="percent" class="rz-panel" hidden>
+        <div class="eg-row"><input class="eg-range eg-grow" id="percent-range" type="range" min="5" max="200" step="5" aria-label="Scale percent"><input class="eg-input rz-small" id="percent" type="number" min="1" max="1000" aria-label="Scale percent (number)"><span>%</span></div>
+      </div>
+      <div data-panel="original" class="rz-panel" hidden>
+        <p class="eg-hint">Images keep their width and height; they are only converted or compressed.</p>
+      </div>
+      <label class="eg-check" id="no-enlarge-field"><input type="checkbox" id="no-enlarge"> Do not enlarge smaller images</label>
+
+      <hr class="eg-divider">
+      <label class="eg-field"><span class="eg-label">Format</span>
+        <select class="eg-select" id="format">
+          <option value="same">Same as the original</option>
+          <option value="jpg">JPG</option>
+          <option value="png">PNG</option>
+          <option value="webp">WebP</option>
+        </select>
+      </label>
+      <div class="eg-field" id="quality-field">
+        <span class="eg-label">Quality <span class="eg-muted" id="quality-value"></span></span>
+        <input class="eg-range" id="quality" type="range" min="10" max="100" step="1" aria-label="Quality">
+        <span class="eg-hint">Lower quality = smaller file. Applies to JPG and WebP.</span>
+      </div>
+      <div class="eg-field">
+        <label class="eg-check"><input type="checkbox" id="use-target"> Maximum file size</label>
+        <div class="eg-row" id="target-row" hidden><input class="eg-input rz-small" id="target" type="number" min="5" max="100000" step="1" aria-label="Maximum file size in KB"><span>KB per image</span></div>
+      </div>
+      <label class="eg-field" id="bg-field"><span class="eg-label">Background colour</span>
+        <span class="eg-row"><input class="eg-input" id="background" type="color" aria-label="Background colour"><span class="eg-hint">Fills transparent areas in JPG and the padding of "fit inside".</span></span>
+      </label>
+      <p class="eg-hint">Metadata such as camera details and GPS location is removed from the new files.</p>
+
+      <button class="eg-btn eg-btn-primary eg-btn-lg eg-btn-block" id="process" type="button" disabled>Resize &amp; compress</button>
+      <button class="eg-btn eg-btn-block" id="zip" type="button" hidden>Download all as ZIP</button>
+    </aside>
+
+    <section class="rz-files" aria-label="Images">
+      <div class="rz-drop" id="drop" tabindex="0" role="button" aria-label="Add images: drop them here or press Enter to choose files">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19 3 3v-5.5"/><path d="m17 22 3-3"/><circle cx="9" cy="9" r="2"/></svg>
+        <b>Drop images here</b>
+        <span class="eg-muted">or <button class="eg-btn eg-btn-sm eg-btn-dark" id="choose" type="button">Choose images</button> · JPG, PNG, WebP, GIF, BMP, AVIF, SVG · you can also paste</span>
+        <input id="file-input" type="file" accept="image/*" multiple hidden>
+      </div>
+      <div class="eg-notice" id="notice" hidden></div>
+      <div class="rz-summary" id="summary" hidden></div>
+      <div class="rz-list" id="list"></div>
+    </section>
+  </div>
+  <script src="../ui/ui.js"></script>
+  <script src="../lib/fflate/fflate.js"></script>
+  <script src="../js/image-tools.js"></script>
+  <script src="resizer.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editgoo Multi Search</title>
+  <link rel="stylesheet" href="ui/brand.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="eg-popup">
+  <header class="eg-header">
+    <img class="eg-logo" src="ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Multi Search</h1>
+  </header>
+
+  <main class="eg-main">
+    <div class="eg-tabs" role="tablist" aria-label="Sections">
+      <button class="eg-tab" type="button" data-tab="search" aria-selected="true">Search</button>
+      <button class="eg-tab" type="button" data-tab="manage">Sites &amp; settings</button>
+    </div>
+
+    <!-- Search -->
+    <section class="panel" data-panel="search">
+      <form id="search-form" class="eg-row" autocomplete="off">
+        <label class="search-box eg-grow">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <input class="eg-input" id="query" type="search" placeholder="Search several sites at once" aria-label="Search words">
+        </label>
+        <button class="eg-btn eg-btn-primary" id="go" type="submit">Search</button>
+      </form>
+
+      <div class="eg-notice eg-notice-warn confirm" id="confirm" role="alertdialog" aria-labelledby="confirm-text" hidden>
+        <span id="confirm-text">This opens many tabs.</span>
+        <span class="eg-row">
+          <button class="eg-btn eg-btn-sm eg-btn-primary" id="confirm-yes" type="button">Open them</button>
+          <button class="eg-btn eg-btn-sm" id="confirm-no" type="button">Cancel</button>
+        </span>
+      </div>
+
+      <div class="groups" id="groups" role="group" aria-label="Site groups"></div>
+
+      <div class="sel-bar">
+        <span id="sel-count" class="sel-count"></span>
+        <button class="link-btn" id="select-none" type="button">Clear</button>
+        <button class="link-btn" id="save-group-btn" type="button">Save as group</button>
+      </div>
+      <form class="eg-row" id="save-group-form" hidden>
+        <input class="eg-input" id="group-name" maxlength="30" placeholder="Group name, e.g. Travel" aria-label="Group name">
+        <button class="eg-btn eg-btn-sm eg-btn-dark" type="submit">Save</button>
+        <button class="eg-btn eg-btn-sm" type="button" id="save-group-cancel">Cancel</button>
+      </form>
+
+      <div class="engine-list eg-scroll" id="engine-list" aria-label="Sites to search"></div>
+    </section>
+
+    <!-- Sites & settings -->
+    <section class="panel eg-scroll manage" data-panel="manage" hidden>
+      <form class="eg-card form-card" id="engine-form" novalidate>
+        <div class="form-title" id="form-title">Add a site</div>
+        <label class="eg-field"><span class="eg-label">Name</span>
+          <input class="eg-input" id="engine-name" maxlength="40" placeholder="e.g. Company wiki"></label>
+        <label class="eg-field"><span class="eg-label">Search address</span>
+          <input class="eg-input eg-mono" id="engine-url" placeholder="https://example.com/search?q=%s" spellcheck="false">
+          <span class="eg-hint">Search for something on the site, copy the address of the results page and put <b>%s</b> where your search words were.</span></label>
+        <label class="eg-field"><span class="eg-label">Category</span>
+          <select class="eg-select" id="engine-category"></select></label>
+        <p class="form-error" id="engine-error" role="alert" hidden></p>
+        <div class="eg-row">
+          <button class="eg-btn eg-btn-primary" type="submit" id="engine-save">Add site</button>
+          <button class="eg-btn" type="button" id="engine-cancel" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <div class="eg-section-title">Your sites (<span id="site-count">0</span>)</div>
+      <div class="eg-list" id="manage-list"></div>
+
+      <div class="eg-section-title">Groups</div>
+      <div class="eg-list" id="group-list"></div>
+
+      <div class="eg-section-title">Opening results</div>
+      <div class="eg-card options">
+        <label class="eg-check"><input type="radio" name="open-mode" value="background"> New tabs in the background</label>
+        <label class="eg-check"><input type="radio" name="open-mode" value="foreground"> New tabs, then switch to the first one</label>
+        <label class="eg-check"><input type="radio" name="open-mode" value="window"> All results in a new window</label>
+        <label class="confirm-over">Ask before opening more than
+          <input class="eg-input" id="confirm-over" type="number" min="1" max="50" step="1" aria-label="Tab limit before asking"> tabs</label>
+      </div>
+      <div class="eg-row restore-row">
+        <button class="eg-btn eg-btn-sm eg-btn-danger" id="restore" type="button">Restore default sites</button>
+        <span class="eg-hint">Your own sites are kept.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="eg-footer"><span>Tip: type <span class="eg-kbd">ms</span> and a space in the address bar</span><span>No tracking</span></footer>
+
+  <script src="ui/ui.js"></script>
+  <script src="js/engines.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

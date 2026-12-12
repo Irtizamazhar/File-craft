@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Price Tracker – Price Drop Alerts",
+  "short_name": "Editgoo Price Tracker",
+  "description": "Price tracker that checks product pages on a schedule, keeps a price history and alerts you when a price drops.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "author": "Editgoo",
+  "homepage_url": "https://www.editgoo.com/",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Editgoo Price Tracker",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["activeTab", "scripting", "storage", "alarms", "notifications", "offscreen"],
+  "optional_host_permissions": ["<all_urls>"]
+}

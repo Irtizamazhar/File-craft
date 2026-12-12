@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site blocked – Editgoo</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body class="eg-page wb-blocked">
+  <main class="wb-box">
+    <img class="eg-logo wb-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <div class="wb-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+    </div>
+    <h1 id="site">This site</h1>
+    <p class="wb-reason" id="reason">This site is on your block list.</p>
+    <p class="wb-left" id="left" hidden></p>
+    <blockquote class="wb-line" id="line"></blockquote>
+    <div class="wb-actions">
+      <button class="eg-btn eg-btn-primary eg-btn-lg" id="back" type="button">Go back</button>
+      <button class="eg-btn eg-btn-ghost" id="end-focus" type="button" hidden>End focus session</button>
+      <a class="eg-btn" id="open-site" hidden>Open the site</a>
+    </div>
+    <p class="eg-hint" id="end-note" hidden>Ending the session stops the timer. Your list stays the same.</p>
+  </main>
+  <footer class="wb-foot">Blocked by Editgoo Site Blocker · nothing leaves your device</footer>
+  <script src="../ui/ui.js"></script>
+  <script src="../js/blocker.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>

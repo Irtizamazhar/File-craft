@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screenshot editor – Editgoo</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body class="eg-page">
+  <header class="eg-header">
+    <img class="eg-logo" src="../ui/editgoo-logo.png" alt="Editgoo">
+    <span class="eg-header-sep" aria-hidden="true"></span>
+    <h1 class="eg-title">Screenshot editor</h1>
+    <div class="eg-header-actions ed-export">
+      <button class="eg-btn eg-btn-sm" id="copy" type="button" title="Copy the image to the clipboard as PNG">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy</button>
+      <button class="eg-btn eg-btn-primary eg-btn-sm" id="save-png" type="button">PNG</button>
+      <span class="ed-jpg">
+        <button class="eg-btn eg-btn-sm" id="save-jpg" type="button">JPG</button>
+        <select class="eg-select ed-quality" id="quality" aria-label="JPG and PDF quality" title="JPG and PDF quality">
+          <option value="1">100%</option><option value="0.92" selected>92%</option><option value="0.8">80%</option><option value="0.65">65%</option><option value="0.5">50%</option>
+        </select>
+      </span>
+      <button class="eg-btn eg-btn-sm" id="save-pdf" type="button">PDF</button>
+    </div>
+  </header>
+
+  <div class="ed-toolbar" id="toolbar" role="toolbar" aria-label="Annotation tools">
+    <div class="ed-group" id="tools">
+      <button class="ed-tool" type="button" data-tool="arrow" title="Arrow (A)" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg><span>Arrow</span></button>
+      <button class="ed-tool" type="button" data-tool="rect" title="Box (B)" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="1"/></svg><span>Box</span></button>
+      <button class="ed-tool" type="button" data-tool="blur" title="Blur – pixelates the area (P)" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="6" height="6" x="3" y="3"/><rect width="6" height="6" x="15" y="3"/><rect width="6" height="6" x="9" y="9"/><rect width="6" height="6" x="3" y="15"/><rect width="6" height="6" x="15" y="15"/></svg><span>Blur</span></button>
+      <button class="ed-tool" type="button" data-tool="text" title="Text (T)" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg><span>Text</span></button>
+    </div>
+    <div class="ed-group" id="colors" aria-label="Colour">
+      <button class="ed-color" type="button" data-color="#f04457" title="Coral"></button>
+      <button class="ed-color" type="button" data-color="#ffd400" title="Yellow"></button>
+      <button class="ed-color" type="button" data-color="#16a34a" title="Green"></button>
+      <button class="ed-color" type="button" data-color="#2563eb" title="Blue"></button>
+      <button class="ed-color" type="button" data-color="#11182e" title="Black"></button>
+      <button class="ed-color" type="button" data-color="#ffffff" title="White"></button>
+      <input class="ed-custom" id="color" type="color" value="#f04457" title="Custom colour" aria-label="Custom colour">
+    </div>
+    <label class="ed-group ed-size">Size <input class="eg-range" id="size" type="range" min="1" max="10" step="1" value="4"><output id="size-value">4</output></label>
+    <div class="ed-group">
+      <button class="eg-icon-btn" id="undo" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="eg-icon-btn" id="redo" type="button" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+    </div>
+    <div class="ed-group ed-parts" id="parts" hidden></div>
+    <span class="ed-info eg-muted" id="info"></span>
+  </div>
+
+  <main class="ed-main">
+    <div class="ed-notes" id="notes" hidden></div>
+    <div class="eg-empty ed-missing" id="missing" hidden>This screenshot is no longer available. Screenshots are kept on this computer for 24 hours (at most 6). Take a new one from the toolbar button.</div>
+    <div class="ed-stage" id="stage" hidden>
+      <div class="ed-wrap" id="wrap">
+        <canvas id="base"></canvas>
+        <canvas id="overlay" data-tool="arrow"></canvas>
+      </div>
+    </div>
+  </main>
+  <script src="../ui/ui.js"></script>
+  <script src="../js/idb.js"></script>
+  <script src="../js/pdf.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

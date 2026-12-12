@@ -1,0 +1,133 @@
+/* Editgoo extension UI kit.
+   Brand tokens are copied from editgoo.com (app/design-system.css): coral #f04457, coral-dark #d52e43, ink #11182e,
+   muted #586074, line #e8dfe5. Copy this file into each extension as ui/brand.css; keep extension-specific rules
+   in the extension's own CSS file so this file stays identical everywhere. No remote fonts or images. */
+:root{
+  --coral:#f04457;--coral-dark:#d52e43;--coral-soft:#fde3e6;--ink:#11182e;--muted:#586074;--blush:#fcecef;
+  --lavender:#eee7ff;--success:#16813b;--success-soft:#e5f4ea;--warning:#9a5b00;--warning-soft:#fff3dc;
+  --danger:#c8283c;--line:#e8dfe5;--line-strong:#d6cbd2;--bg:#fff;--soft:#faf7f8;--focus:#fc9ea7;
+  --radius:10px;--radius-lg:16px;--shadow:0 12px 28px rgba(52,34,61,.09);--shadow-sm:0 2px 8px rgba(52,34,61,.07);
+  --font:Inter,'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:ui-monospace,'Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:13px/1.5 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--coral-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em;line-height:1.25}
+p{margin:0 0 8px}
+[hidden]{display:none!important}
+::selection{background:#ffced1;color:#301e22}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* ---------- Page shells ---------- */
+body.eg-popup{width:370px;max-width:100%;min-height:120px;max-height:600px;overflow-x:hidden}
+body.eg-page{background:var(--soft);min-height:100vh}
+.eg-header{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.eg-logo{display:block;height:22px;width:auto;flex:none}
+.eg-header-sep{width:1px;height:18px;background:var(--line-strong);flex:none}
+.eg-title{font-size:13px;font-weight:750;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.eg-header-actions{margin-left:auto;display:flex;gap:4px;align-items:center}
+.eg-page .eg-header{padding:14px 24px}
+.eg-page .eg-logo{height:28px}
+.eg-page .eg-title{font-size:15px}
+.eg-main{padding:14px;display:flex;flex-direction:column;gap:12px}
+.eg-container{width:min(1100px,calc(100% - 40px));margin:24px auto;display:flex;flex-direction:column;gap:16px}
+.eg-footer{padding:9px 14px 11px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.eg-footer a{color:var(--muted)}
+
+/* ---------- Surfaces ---------- */
+.eg-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px}
+.eg-page .eg-card{padding:18px;box-shadow:var(--shadow-sm)}
+.eg-section{display:flex;flex-direction:column;gap:8px}
+.eg-section-title{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eg-row{display:flex;gap:8px;align-items:center}
+.eg-row-wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.eg-grow{flex:1;min-width:0}
+.eg-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eg-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eg-divider{height:1px;background:var(--line);border:0;margin:4px 0}
+.eg-muted{color:var(--muted)}
+.eg-small{font-size:11.5px}
+.eg-mono{font-family:var(--mono);font-size:12px}
+.eg-center{text-align:center}
+.eg-empty{padding:18px 10px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--line-strong);border-radius:var(--radius)}
+
+/* ---------- Buttons ---------- */
+.eg-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:7px 13px;border-radius:9px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-weight:700;font-size:12.5px;line-height:1.2;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
+.eg-btn:hover{border-color:var(--ink)}
+.eg-btn:active{transform:translateY(1px)}
+.eg-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.eg-btn-primary{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 6px 16px rgba(230,76,89,.18)}
+.eg-btn-primary:hover{background:var(--coral-dark);border-color:var(--coral-dark)}
+.eg-btn-dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.eg-btn-dark:hover{background:#2c3953}
+.eg-btn-ghost{border-color:transparent;background:transparent}
+.eg-btn-ghost:hover{background:var(--blush);border-color:transparent}
+.eg-btn-danger{color:var(--danger);border-color:#f0c4cb}
+.eg-btn-danger:hover{background:#fff0f2;border-color:var(--danger)}
+.eg-btn-sm{min-height:28px;padding:4px 9px;font-size:12px;border-radius:8px}
+.eg-btn-lg{min-height:42px;padding:10px 18px;font-size:13.5px}
+.eg-btn-block{width:100%}
+.eg-icon-btn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--muted)}
+.eg-icon-btn:hover{background:var(--blush);color:var(--ink)}
+.eg-icon-btn svg,.eg-btn svg{width:16px;height:16px;flex:none}
+
+/* ---------- Forms ---------- */
+.eg-field{display:flex;flex-direction:column;gap:5px}
+.eg-label{font-size:12px;font-weight:700;color:var(--ink)}
+.eg-hint{font-size:11.5px;color:var(--muted)}
+.eg-input,.eg-select,.eg-textarea{width:100%;min-height:34px;padding:7px 10px;border:1px solid var(--line-strong);border-radius:9px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.eg-textarea{min-height:90px;resize:vertical;line-height:1.5}
+.eg-input:focus,.eg-select:focus,.eg-textarea:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(240,68,87,.15)}
+.eg-input[type=color]{padding:2px;width:42px;min-height:34px;cursor:pointer}
+.eg-check{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.eg-check input{accent-color:var(--coral);width:15px;height:15px;margin:0}
+.eg-range{width:100%;accent-color:var(--coral)}
+/* Toggle switch: <label class="eg-switch"><input type="checkbox"><span></span> Label</label> */
+.eg-switch{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none}
+.eg-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.eg-switch span{position:relative;width:34px;height:20px;border-radius:20px;background:#cfc6cc;transition:background .15s;flex:none}
+.eg-switch span::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.eg-switch input:checked+span{background:var(--coral)}
+.eg-switch input:checked+span::after{transform:translateX(14px)}
+.eg-switch input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+
+/* ---------- Segmented tabs ---------- */
+.eg-tabs{display:flex;gap:2px;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.eg-tab{flex:1;border:0;background:transparent;padding:6px 8px;border-radius:7px;font-weight:700;font-size:12px;color:var(--muted);cursor:pointer}
+.eg-tab[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+
+/* ---------- Lists, badges, notices ---------- */
+.eg-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.eg-list-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-top:1px solid var(--line);min-width:0}
+.eg-list-item:first-child{border-top:0}
+.eg-list-item:hover{background:var(--soft)}
+.eg-truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.eg-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:750;background:var(--blush);color:var(--coral-dark);white-space:nowrap}
+.eg-badge-ok{background:var(--success-soft);color:var(--success)}
+.eg-badge-warn{background:var(--warning-soft);color:var(--warning)}
+.eg-badge-muted{background:#f1eef0;color:var(--muted)}
+.eg-notice{padding:9px 11px;border-radius:var(--radius);background:var(--lavender);color:#2b2350;font-size:12px;line-height:1.45}
+.eg-notice-warn{background:var(--warning-soft);color:#5b3a00}
+.eg-notice-error{background:#fff0f2;color:#8a1a2b}
+.eg-notice-ok{background:var(--success-soft);color:#0f5a2a}
+.eg-stat{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.eg-stat b{font-size:18px;letter-spacing:-.02em}
+.eg-stat span{font-size:11px;color:var(--muted)}
+.eg-kbd{font-family:var(--mono);font-size:11px;padding:1px 5px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;background:#fff}
+
+/* ---------- Toast (EG.toast) ---------- */
+.eg-toast-wrap{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.eg-toast{pointer-events:auto;background:var(--ink);color:#fff;padding:8px 13px;border-radius:9px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow);max-width:340px;animation:eg-toast-in .18s ease-out}
+.eg-toast.ok{background:var(--success)}
+.eg-toast.error{background:var(--danger)}
+@keyframes eg-toast-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- Scrollbars ---------- */
+.eg-scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#d9cfd5 transparent}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

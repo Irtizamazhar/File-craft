@@ -11,9 +11,13 @@ const everyday:DirectoryTool[]=everydayTools.map(t=>({...t,controls:[],notice:nu
 // The 40 tools added 2026-11-30 (lib/new-tools/registry.ts), listed after all existing tools.
 const added:DirectoryTool[]=newTools.map(({batch:_batch,...t})=>({...t,controls:[],notice:null,engine:'browser',kind:t.category===UTILITY_CATEGORY?'utility':'file'}));
 export const directoryTools:DirectoryTool[]=[...extra,...tools.map(t=>({...t,path:'/tools/'+t.slug,keywords:t.slug.replaceAll('-',' ')})),...utilities,...everyday,...added];
-export const directoryCategories=['All Tools','PDF','Convert','Images','Office','Security','Utilities'] as const;
+/** Paid tools (included with Editgoo Pro): listed only under All Tools and the Paid filter. The Presentation Generator
+ *  (owner request, 2026-12-11) is free to start and has Pro templates and limits, so its card says so. */
+export const paidSlugs=['ai-chatbot-builder','chat-with-pdf','pdf-summarizer','presentation-generator'];
+export const isPaidTool=(t:{slug:string})=>paidSlugs.includes(t.slug);
+export const directoryCategories=['All Tools','PDF','Convert','Images','Office','Security','Utilities','Paid'] as const;
 export type DirectoryCategory=typeof directoryCategories[number];
-export function inDirectoryCategory(t:DirectoryTool,c:string){if(c==='All Tools')return true;if(t.kind==='utility')return c===UTILITY_CATEGORY;if(c===UTILITY_CATEGORY)return false;if(c==='PDF')return t.accept.includes('.pdf')||t.slug.endsWith('-to-pdf');if(c==='Convert')return /-to-|^csv-to|^txt-to|^html-to/.test(t.slug);if(c==='Images')return t.category==='Image'||['remove-background','file-compressor'].includes(t.slug);if(c==='Office')return ['Word','Excel','PowerPoint'].includes(t.category)||/docx|xlsx|pptx|word|excel|powerpoint/.test(t.slug)||/\.(docx|xlsx|pptx)/.test(t.accept);if(c==='Security')return ['pdf-metadata','strip-image-metadata'].includes(t.slug);return matchesCategory(t,c)}
+export function inDirectoryCategory(t:DirectoryTool,c:string){if(c==='All Tools')return true;if(c==='Paid'||isPaidTool(t))return c==='Paid'&&isPaidTool(t);if(t.kind==='utility')return c===UTILITY_CATEGORY;if(c===UTILITY_CATEGORY)return false;if(c==='PDF')return t.accept.includes('.pdf')||t.slug.endsWith('-to-pdf');if(c==='Convert')return /-to-|^csv-to|^txt-to|^html-to/.test(t.slug);if(c==='Images')return t.category==='Image'||['remove-background','file-compressor'].includes(t.slug);if(c==='Office')return ['Word','Excel','PowerPoint'].includes(t.category)||/docx|xlsx|pptx|word|excel|powerpoint/.test(t.slug)||/\.(docx|xlsx|pptx)/.test(t.accept);if(c==='Security')return ['pdf-metadata','strip-image-metadata'].includes(t.slug);return matchesCategory(t,c)}
 export const popularSlugs=['merge-pdf','split-pdf','compress-pdf','pdf-to-word','docx-to-pdf','jpg-to-pdf','pdf-to-jpg','file-compressor'];
 const popularOrder=new Map(popularSlugs.map((slug,index)=>[slug,index]));
 export const orderedDirectoryTools=[...directoryTools].sort((a,b)=>(popularOrder.get(a.slug)??Infinity)-(popularOrder.get(b.slug)??Infinity));

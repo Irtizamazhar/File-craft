@@ -95,11 +95,12 @@ export async function validateInput(file:File):Promise<void>{
  }else if(['txt','csv','html','htm'].includes(ext||''))ensure(!head.includes(0),'Binary data is not accepted as text.');
  else fail('Unsupported input format.');
 }
-export async function processFile(slug:string,files:File[],options:Opt):Promise<ProcessedFile[]>{
+/** `limits` defaults to the Free limits (15 MB per file, 45 MB per task, 12 files); Pro passes its own (lib/plan-limits.ts). */
+export async function processFile(slug:string,files:File[],options:Opt,limits={files:12,fileBytes:15*1024*1024,totalBytes:45*1024*1024}):Promise<ProcessedFile[]>{
  ensure(files.length>0,'Choose at least one file.');
- ensure(files.every(f=>f.size>0&&f.size<=15*1024*1024),'Each file must be between 1 byte and 15 MB.');
- ensure(files.reduce((n,f)=>n+f.size,0)<=45*1024*1024,'Files exceed the 45 MB combined limit.');
- ensure(files.length<=12,'Select 12 files or fewer.');
+ ensure(files.every(f=>f.size>0&&f.size<=limits.fileBytes),`Each file must be between 1 byte and ${limits.fileBytes/1048576} MB.`);
+ ensure(files.reduce((n,f)=>n+f.size,0)<=limits.totalBytes,`Files exceed the ${limits.totalBytes/1048576} MB combined limit.`);
+ ensure(files.length<=limits.files,`Select ${limits.files} files or fewer.`);
  for(const file of files)await validateInput(file);
  const first=files[0],name=stem(first.name);
  // PDF pages are handled using pdf-lib for page-level operations.

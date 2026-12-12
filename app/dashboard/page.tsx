@@ -96,7 +96,7 @@ function SignedInDashboard({user}:{user:SessionUser}){
           <div className="dash-usage-row dash-muted"><span>Resets at midnight</span><span>{Math.round(used/DAILY_TASKS*100)}%</span></div>
           {!paid&&<div className="dash-pro">
             <b><Zap size={17} aria-hidden="true"/>Editgoo Pro</b>
-            <p>Unlimited tasks, bigger files, batch processing and no ads.</p>
+            <p>Bigger files, batch processing, Chat with PDF, the PDF Summarizer and the AI Chatbot Builder.</p>
             <Link href="/pricing" className="dash-btn dash-btn-light">Upgrade now</Link>
           </div>}
           <p className="dash-note"><Lock size={14} aria-hidden="true"/>Your files are deleted automatically after processing.</p>

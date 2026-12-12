@@ -36,7 +36,8 @@ const plain=(text:string)=>text.replace(LINK,'$1');
  * Page layout for the new tools, matching components/everyday-tools/ToolPage.tsx: compact header with the H1, the
  * tool itself, a guide with how-to steps, FAQs and related tools, plus WebApplication, BreadcrumbList and FAQPage data.
  */
-export default function NewToolPage({slug,children}:{slug:string;children:ReactNode}){
+/** `offer` describes a paid tool for the WebApplication data; tools without it stay free (price 0). */
+export default function NewToolPage({slug,children,offer}:{slug:string;children:ReactNode;offer?:{price:string;description:string}}){
   const tool=newTool(slug);
   const content=contentFor(slug);
   const url=siteUrl+tool.path;
@@ -44,8 +45,8 @@ export default function NewToolPage({slug,children}:{slug:string;children:ReactN
   const faqs=content.faqs.map(([q,a])=>[q,plain(a)] as [string,string]);
   const schema=[
     {'@context':'https://schema.org','@type':'WebApplication',name:'Editgoo '+tool.name,url,description:content.metaDescription,applicationCategory:content.applicationCategory,
-      operatingSystem:'Any operating system with a modern web browser',browserRequirements:'Requires JavaScript',inLanguage:'en',isAccessibleForFree:true,
-      offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:content.features},
+      operatingSystem:'Any operating system with a modern web browser',browserRequirements:'Requires JavaScript',inLanguage:'en',isAccessibleForFree:!offer,
+      offers:{'@type':'Offer',price:offer?.price??'0',priceCurrency:'USD',...(offer?{description:offer.description}:{})},featureList:content.features},
     {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
       {'@type':'ListItem',position:1,name:'Home',item:siteUrl},{'@type':'ListItem',position:2,name:'All tools',item:siteUrl+'/tools'},{'@type':'ListItem',position:3,name:tool.name,item:url}]},
     {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))}

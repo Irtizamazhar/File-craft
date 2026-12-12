@@ -49,3 +49,32 @@ body{background:#fff;font-family:Inter,'Segoe UI',Arial,sans-serif;color:var(--i
 .reference-pricing .plan-title :is(h2,h3){font-size:clamp(28px,4vw,36px);line-height:1.1;margin:0}
 .reference-pricing .pricing-card .btn{margin-top:auto}
 @media(max-width:700px){.pricing-grid.reference-pricing{grid-template-columns:minmax(0,1fr);max-width:520px}}
+/* Pricing: Pro card (one-time payment) between Free and Let's Talk. */
+.pricing-grid.reference-pricing.has-pro{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1180px}
+.pricing-card.pro-card{position:relative;border:2px solid #12a4b2;background:linear-gradient(140deg,#f4fdfeaa,#e6f9fbaa);box-shadow:0 6px 10px #12a4b214;padding:26px;display:flex;flex-direction:column}
+.pro-card .plan-price{background:linear-gradient(120deg,#dcf7fa,#cdf1f6)}
+.pro-card .plan-price small{font-size:15px;font-weight:600;letter-spacing:0;color:#3f4b5c}
+.pro-card li svg{color:#12a4b2}
+.popular-badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:#12a4b2;color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;box-shadow:0 4px 10px #12a4b233}
+.btn.btn-pro{background:#0e9aa8;color:#fff;border:0;justify-content:center;width:100%;margin-top:auto}
+.btn.btn-pro:hover{background:#0b8693}
+.btn.btn-pro:disabled{opacity:.6;cursor:not-allowed}
+.pro-error{color:#8f1d36!important;background:#fff3f5;border:1px solid #f4c4cf;border-radius:10px;padding:8px 10px;font-size:13px!important;min-height:0!important;margin:0 0 12px!important}
+@media(max-width:1000px){.pricing-grid.reference-pricing.has-pro{grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px}}
+@media(max-width:700px){.pricing-grid.reference-pricing.has-pro{grid-template-columns:minmax(0,1fr);max-width:520px;row-gap:34px}}
+.pro-card .pro-terms{font-size:13px!important;min-height:0!important;margin:-12px 0 16px!important;color:#3f4b5c!important}
+.pricing-status{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:18px auto 0;max-width:760px}
+.pricing-status-error{color:#8f1d36;background:#fff3f5;border-color:#f4c4cf}
+.btn.btn-pro.btn-pro-done,.btn.btn-pro.btn-pro-done:hover{cursor:default;gap:8px;background:#0e9aa8}
+.directory-pro-badge{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:3px;background:#12a4b2;color:#fff;font-size:11px;font-weight:700;line-height:1.2;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.directory-tool-card.is-pro{border-color:#12a4b2;background:linear-gradient(140deg,#f4fdfe,#fff)}
+.directory-tool-card.is-pro:hover{border-color:#12a4b2;box-shadow:0 10px 20px #12a4b214}
+.directory-icon.icon-pro{background:#dcf7fa;color:#0b7f8a}
+.pro-plan-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;padding:0;margin:0 0 12px}
+.pro-plan-switch legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pro-plan-switch label{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 6px;border:1.5px solid #cdeff3;border-radius:12px;background:#fff;cursor:pointer;font-size:13px;color:#3f4b5c;text-align:center}
+.pro-plan-switch label b{font-size:16px;color:var(--ink)}
+.pro-plan-switch label small{font-size:11px;font-weight:700;color:#0b7f8a}
+.pro-plan-switch label.active{border-color:#12a4b2;background:#e6f9fb;box-shadow:0 0 0 1px #12a4b2}
+.pro-plan-switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pro-plan-switch label:has(input:focus-visible){outline:3px solid #7c3aed;outline-offset:2px}

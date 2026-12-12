@@ -81,7 +81,13 @@ export const newTools:readonly NewTool[]=[
   tool('currency-converter','Currency Converter','Utilities',6,'Convert between more than 160 world currencies, including PKR, AED and SAR, with the latest mid-market exchange rates.','currency exchange rate money forex usd eur gbp pkr inr aed sar rupee dirham riyal dollar convert'),
   tool('what-is-my-ip','What Is My IP','Utilities',6,'See the public IP address your connection uses, whether it is IPv4 or IPv6, and copy it in one click.','my ip address public ip ipv4 ipv6 network internet lookup'),
   tool('website-outage-checker','Website Outage Checker','Utilities',6,'Check if a website is up or down right now and see its HTTP status code and response time.','is it down website status uptime outage server up down http response time'),
-  tool('dns-checker','DNS Checker','Utilities',6,'Look up the A, AAAA, CNAME, MX, TXT and NS records of a domain through public DNS-over-HTTPS resolvers.','dns lookup records a aaaa cname mx txt ns domain nameserver propagation')
+  tool('dns-checker','DNS Checker','Utilities',6,'Look up the A, AAAA, CNAME, MX, TXT and NS records of a domain through public DNS-over-HTTPS resolvers.','dns lookup records a aaaa cname mx txt ns domain nameserver propagation'),
+  // Pro: the tools themselves need a Pro account; the pages and guides are public.
+  tool('ai-chatbot-builder','AI Chatbot Builder','Utilities',6,'Build an AI chatbot that answers from your PDF, DOCX and TXT documents, brand it and embed it on your website (Pro).','ai chatbot builder chat bot assistant website widget embed customer support faq documents knowledge base pro'),
+  tool('chat-with-pdf','Chat with PDF','PDF',6,'Ask questions about a PDF and get answers from its own text, with the pages they come from (Pro).','ask questions document answers ai assistant talk pdf reader search contract report manual pro','.pdf'),
+  tool('pdf-summarizer','PDF Summarizer','PDF',6,'Get a short or detailed summary of a PDF with an overview and the key points (Pro).','summary summarize key points tldr overview ai document report article pro','.pdf'),
+  // Added 2026-12-09: free, with Pro templates and limits inside the tool.
+  tool('presentation-generator','Presentation Generator','PowerPoint',6,'Turn a topic into a ready-made slide deck with speaker notes, then edit it and export PPTX or PDF. Free to start; Pro unlocks all templates and 20 slides.','slides presentation deck generator outline topic speaker notes templates pptx powerpoint auto generate')
 ];
 
 export function newTool(slug:string){

@@ -1,4 +1,8 @@
 import type {ToolContent} from './types';
+import c_ai_chatbot_builder from './ai-chatbot-builder';
+import c_chat_with_pdf from './chat-with-pdf';
+import c_pdf_summarizer from './pdf-summarizer';
+import c_presentation_generator from './presentation-generator';
 import c_online_timer from './online-timer';
 import c_online_stopwatch from './online-stopwatch';
 import c_scientific_calculator from './scientific-calculator';
@@ -97,7 +101,11 @@ export const newToolContent:Readonly<Record<string,ToolContent>>={
   'currency-converter':c_currency_converter,
   'what-is-my-ip':c_what_is_my_ip,
   'website-outage-checker':c_website_outage_checker,
-  'dns-checker':c_dns_checker
+  'dns-checker':c_dns_checker,
+  'ai-chatbot-builder':c_ai_chatbot_builder,
+  'chat-with-pdf':c_chat_with_pdf,
+  'pdf-summarizer':c_pdf_summarizer,
+  'presentation-generator':c_presentation_generator
 };
 
 export function contentFor(slug:string){

@@ -3,7 +3,7 @@
 // Session state lives in this browser document and is shared by its mounted consumers.
 import {useSyncExternalStore} from 'react';
 
-export type SessionUser={id:string;name:string;email:string;role:string;plan:string;planName:string;memberSince:string|null;hasAccountPlan:boolean};
+export type SessionUser={id:string;name:string;email:string;role:string;plan:string;planName:string;memberSince:string|null;hasAccountPlan:boolean;proExpiresAt?:string|null};
 export type Session={status:'loading'}|{status:'guest'}|{status:'user';user:SessionUser};
 export const SESSION_EVENT='editgoo:session';
 const SESSION_HINT='editgoo:session';
@@ -18,7 +18,7 @@ async function load():Promise<Session>{
   const res=await fetch('/api/auth/me',{credentials:'same-origin',cache:'no-store'});
   if(res.status===401||res.status===403)return guest;
   if(!res.ok)throw Error('session '+res.status);
-  const data=await res.json() as {user:{id:string;name:string;email:string;role:string}|null;account?:{plan:string;planName:string;memberSince:string|null}|null};
+  const data=await res.json() as {user:{id:string;name:string;email:string;role:string}|null;account?:{plan:string;planName:string;memberSince:string|null;proExpiresAt?:string|null}|null};
   if(!data.user)return guest;
   const account=data.account??{plan:'free',planName:'Free',memberSince:null};
   return {status:'user',user:{...data.user,...account,hasAccountPlan:!!data.account?.plan}};

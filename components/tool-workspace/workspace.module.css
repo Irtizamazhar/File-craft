@@ -224,3 +224,12 @@
   .pdfView :global(.pdf-scroll-area){max-height:70vh}
   .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
 }
+/* Batch and plan limits (catalog tools): remaining capacity in the box header, and a note for files not added. */
+.capacity{font-size:12px;font-weight:650;color:#5b6475;margin-left:auto;margin-right:8px;white-space:nowrap}
+.notice{display:flex;align-items:flex-start;gap:8px;margin:0 14px 12px;padding:10px 12px;border-radius:10px;background:#fff8e6;border:1px solid #f1dc9f;color:#6a4700;font-size:13px;line-height:1.45}
+.notice svg{flex-shrink:0;margin-top:1px}
+.notice a{color:#b4233c;font-weight:750;text-decoration:underline}
+@media(max-width:560px){.capacity{order:3;width:100%;margin:4px 0 0}}
+.presetRow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#e9edf1)}
+.presetRow p{flex-basis:100%;margin:0 8px}
+.presetRow p:empty{display:none}

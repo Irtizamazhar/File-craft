@@ -5,19 +5,19 @@ import {
   Search, ArrowRight, ChevronRight, SlidersHorizontal, X, LayoutGrid, FileText,
   ArrowLeftRight, Image, Layers, Shield, Flame, Scissors, Gauge, FilePen, FileArchive, Keyboard, Wrench,
   KeyRound, Type, QrCode, Percent, Scale, CalendarDays, ScanText, Crop,
-  FileVideo, Music, AudioLines, Film, Images, ZoomIn, Sparkles, Mic, Signature, ReceiptText
+  FileVideo, Music, AudioLines, Film, Images, ZoomIn, Sparkles, Mic, Signature, ReceiptText, Crown
 } from 'lucide-react';
 import {
-  directoryTools,orderedDirectoryTools,directoryCategories,directoryGroups,inDirectoryCategory,popularSlugs,
+  directoryTools,orderedDirectoryTools,directoryCategories,directoryGroups,inDirectoryCategory,isPaidTool,popularSlugs,
   type DirectoryCategory,type DirectoryGroup,type DirectoryTool
 } from '@/lib/directory';
 import {newToolIcons} from './new-tools/icons';
 import HeroArtwork from './HeroArtwork';
 import FeaturedToolCard from './FeaturedToolCard';
 
-const categoryIcons=[LayoutGrid,FileText,ArrowLeftRight,Image,Layers,Shield,Wrench];
+const categoryIcons=[LayoutGrid,FileText,ArrowLeftRight,Image,Layers,Shield,Wrench,Crown];
 const categoryTitles:Record<DirectoryCategory,string>={
-  'All Tools':'Browse all tools',PDF:'PDF tools',Convert:'File conversion',Images:'Image tools',Office:'Office tools',Security:'Security tools',Utilities:'Browser utilities'
+  'All Tools':'Browse all tools',PDF:'PDF tools',Convert:'File conversion',Images:'Image tools',Office:'Office tools',Security:'Security tools',Utilities:'Browser utilities',Paid:'Paid tools'
 };
 const groupIcons=[LayoutGrid,Flame,Layers,Gauge,ArrowLeftRight,ArrowLeftRight,Image,FileText,Shield];
 const sheetGroups=directoryGroups.slice(1,6);
@@ -29,7 +29,7 @@ const everydayIcons:Record<string,typeof FileText>={'password-generator':KeyRoun
 
 function ToolIcon({tool}:{tool:DirectoryTool}){
   const Added=newToolIcons[tool.slug];
-  if(Added)return <span className={'directory-icon icon-'+tool.category.toLowerCase()} aria-hidden="true"><Added size={25}/></span>;
+  if(Added)return <span className={'directory-icon icon-'+(isPaidTool(tool)?'pro':tool.category.toLowerCase())} aria-hidden="true"><Added size={25}/></span>;
   const Icon=everydayIcons[tool.slug]??(tool.slug==='typing-test'?Keyboard:tool.slug==='internet-speed-test'?Gauge:tool.slug==='edit-pdf'?FilePen:tool.slug.includes('compress')?FileArchive:
     tool.slug==='split-pdf'?Scissors:tool.slug.includes('merge')?Layers:tool.category==='Image'?Image:
     tool.category==='Convert'?ArrowLeftRight:FileText);
@@ -126,9 +126,10 @@ export default function AllToolsDirectory({initialCategory,initialGroup}:{initia
           {filtered.length>0&&(query||hasFilters)&&<button type="button" className="directory-reset" onClick={reset}>Clear filters</button>}
         </div>
         {(category==='Security'||group==='Security')&&<p className="directory-help">Review PDF metadata or remove embedded metadata from images.</p>}
+        {category==='Paid'&&group==='All tools'&&<p className="directory-help">Included with Editgoo Pro ($3.99 for one month). <Link href="/pricing" className="inline-link">See Pro</Link></p>}
         <div className="directory-grid">
-          {filtered.map(tool=><Link className="directory-tool-card" href={tool.path} key={tool.slug}>
-            <ToolIcon tool={tool}/><div><h3>{tool.name}</h3><p>{tool.description}</p></div><ChevronRight className="directory-card-arrow" size={19} aria-hidden="true"/>
+          {filtered.map(tool=><Link className={isPaidTool(tool)?'directory-tool-card is-pro':'directory-tool-card'} href={tool.path} key={tool.slug}>
+            <ToolIcon tool={tool}/><div><h3>{tool.name}{isPaidTool(tool)&&<span className="directory-pro-badge"><Crown size={12} aria-hidden="true"/>Pro</span>}</h3><p>{tool.description}</p></div><ChevronRight className="directory-card-arrow" size={19} aria-hidden="true"/>
           </Link>)}
         </div>
         {!filtered.length&&<div className="empty-state"><Search size={28}/><h3>No matching tools</h3><p>Try a different word or reset your filters.</p><button type="button" className="btn btn-primary" onClick={reset}>Clear search and filters</button></div>}

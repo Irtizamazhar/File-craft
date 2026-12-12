@@ -3,7 +3,7 @@ import {
   Barcode,ScanQrCode,FolderArchive,PackageOpen,FilePenLine,BookOpen,PenTool,Box,FileSpreadsheet,FileUser,Workflow,Presentation,
   SquareFunction,Quote,Globe,Eraser,ShoppingBag,Sticker,Network,Unlink,Film,ImagePlus,type LucideIcon
 } from 'lucide-react';
-import {CaseSensitive,SpellCheck,Clock3,Diff,HandCoins,SmilePlus,Coins,Fingerprint,Activity,Server} from 'lucide-react';
+import {CaseSensitive,SpellCheck,Clock3,Diff,HandCoins,SmilePlus,Coins,Fingerprint,Activity,Server,BotMessageSquare,MessagesSquare,ListChecks,GalleryHorizontalEnd} from 'lucide-react';
 
 /** Directory icons for the new tools (lib/new-tools/registry.ts). */
 export const newToolIcons:Readonly<Record<string,LucideIcon>>={
@@ -18,5 +18,5 @@ export const newToolIcons:Readonly<Record<string,LucideIcon>>={
   'photo-to-sticker':Sticker,'sitemap-generator':Network,'broken-link-checker':Unlink,
   'font-generator':CaseSensitive,'spell-checker':SpellCheck,'world-clock':Clock3,'text-difference-checker':Diff,
   'loan-calculator':HandCoins,'avatar-maker':SmilePlus,'online-ruler':Ruler,'currency-converter':Coins,
-  'what-is-my-ip':Fingerprint,'website-outage-checker':Activity,'dns-checker':Server
+  'what-is-my-ip':Fingerprint,'website-outage-checker':Activity,'dns-checker':Server,'ai-chatbot-builder':BotMessageSquare,'chat-with-pdf':MessagesSquare,'pdf-summarizer':ListChecks,'presentation-generator':GalleryHorizontalEnd
 };

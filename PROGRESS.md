@@ -199,3 +199,161 @@ Font Generator (/font-generator), Spell Checker (/spell-checker), World Clock (/
   - New browser test: 27 options in 3 groups; Lato shows in the preview and is embedded in the downloaded PDF; Courier switches back. Resume browser tests: 6/6 pass on port 3100.
   - Manual check: a real 3-page PDF resume previewed in Lato, Playfair Display, Montserrat, EB Garamond, Carlito and Courier. Each was ready in 1–1.6 s on the dev server, with no console errors.
   - ESLint is clean. `npm run typecheck` shows only the existing `@zxing/library` error (fixed by `npm install`).
+
+## Pro membership + AI Chatbot Builder (2026-12-09, owner request, branch `paid-tools`)
+- Pricing (`components/Pricing.tsx`): the Pro card now sits between Free and Let's Talk with a "Most Popular" badge, "$3.99 / month" (one payment for one month, no automatic renewal) and only features that exist (the AI Chatbot Builder items and 500 MB uploads). Free is unchanged. The note "Paid checkout is currently unavailable" shows only while no payment provider is configured; `/api/plans` now reports `purchasesEnabled` from the server config instead of a fixed `false`. Styles: a small appended block in `app/design-system.css` (`.has-pro`, `.pro-card`, `.popular-badge`, `.btn-pro`).
+- Payment (`lib/billing/lemonsqueezy.ts`, `app/api/billing/checkout`, `app/api/billing/webhook`): hosted Lemon Squeezy checkout with the user id in custom data. Pro is granted only by the `order_created` webhook after its HMAC-SHA256 `X-Signature` is verified, the order is `paid` and the variant matches; `order_refunded` (full refund) revokes it. Test-mode orders are ignored unless `LEMONSQUEEZY_TEST_MODE=true`. See "Monthly Pro membership" below for how a payment becomes Pro.
+- AI Chatbot Builder (`/ai-chatbot-builder`, registered in `lib/new-tools/registry.ts` + `slugs.ts`, content, icon): Pro-only on every API route (`lib/chatbot/server/access.ts` `requirePro`). Up to 10 chatbots, 50 documents each; branding (2 colors, PNG/JPG/WebP logo ≤ 200 KB, welcome message); test mode (kept out of analytics); publish/unpublish; embed script `public/chatbot-widget.js` (shadow DOM, text only, CORS routes under `app/api/chatbot-widget/`); chat history and basic analytics (conversations, questions, unanswered, 14-day chart).
+- Uploads: PDF, DOCX, TXT up to 500 MB, checked in the browser and on the server (extension, MIME, size, then magic bytes). Resumable 4 MB chunks (`PUT ?offset=`), per-chunk retries, a Retry button that resumes from the bytes the server holds, progress with sizes. Success is shown only after the server confirms the finished upload. Parts are written to `CHATBOT_UPLOAD_DIR` (default system temp) and deleted after text extraction, which runs in a separate Node process (`scripts/chatbot-extract.mjs`: pdfjs-dist, mammoth, streamed TXT) so a large file cannot exhaust the web server. Up to 3 million characters are indexed per document and 20,000 passages per chatbot.
+- AI: self-hosted Ollama only (`lib/chatbot/server/ai.ts`), embeddings stored as Float32 blobs in MySQL and searched by cosine similarity in Node (`lib/chatbot/rag.ts`); MySQL has no vector type and pgvector would need Postgres. Without `OLLAMA_URL` the builder says the AI server is not configured, documents stop at "Failed: … Select Retry" with their text kept, and chats return 503.
+- Shared files touched (backward compatible): `components/new-tools/NewToolPage.tsx` (optional `offer` prop so the paid tool's JSON-LD is not marked free), `app/api/plans/route.ts`, `app/design-system.css`, `sql/schema.sql` (7 new tables, header comment), `.env.example`.
+- No new packages. Used existing: pdfjs-dist (Apache-2.0), mammoth (BSD-2-Clause), mysql2 (MIT). External software to install: Ollama (MIT); models qwen2.5:7b-instruct and nomic-embed-text (Apache-2.0).
+- Instant upgrade (owner request, same day): with `PRO_INSTANT_UPGRADE=true` (server env), "Upgrade to Pro" calls `POST /api/billing/instant-upgrade`, which adds one month to the user's `pro_memberships` row at once, without payment (no `payments` row), and shows the same success popup. The pricing page then says "For now, Upgrade to Pro activates Pro right away. No payment is taken." Signed-in users only, same-origin only. Unset or `false` restores the paid flow. Enabled in the local `.env.local`; not set in production unless the owner adds it in hPanel. Browser check: free user → click → Pro, header shows Pro plan, builder opens (9/9).
+
+### Monthly Pro membership (same day, owner request)
+- One Pro membership covers every tool: $3.99 buys one month. `pro_memberships.expires_at` = now + 1 month; paying again while Pro is active adds a month to the current expiry (`lib/plan.ts` `extendPro`). A full refund takes that month back (`shortenPro`).
+- One place decides the plan: `lib/plan.ts` `getUserPlan` / `isPro` (expiry checked in SQL on every request, no cron). Used by `/api/auth/me` (`plan`, `planName`, `proExpiresAt`), `/api/plans`, `/api/billing/status` (new), the chatbot APIs (`lib/chatbot/server/access.ts`) and the public widget (`PRO_ACTIVE_SQL`).
+- Webhook (`applyEvent`): every order is stored in `payments` with `status` pending / paid / failed / refunded. Pro is granted only when a verified `paid` order flips `granted` 0→1 (one grant per order, so replays and duplicates do nothing). A late pending/failed event never downgrades a paid row; a refunded row stays refunded.
+- Success popup (`components/billing/ProWelcome.tsx`, native `<dialog>`: focus moves in, Esc and ✕ close it, focus returns): shown only after `/api/billing/status` confirms the order is paid and granted. After the Lemon Squeezy redirect (`/pricing?checkout=done`) the page polls every 3 s and shows "Payment processing…", an error for a failed payment, or a slow-confirmation note after 90 s. Shown once per payment (`localStorage` key `editgoo:pro-welcome:<payment id>`).
+- Database: new `pro_memberships`; `payments` (not released before) now has `status` pending/paid/failed/refunded, `granted`, millisecond timestamps. `npm run db:init` creates both. The existing `subscriptions` table is unchanged (still written as `free` at sign-up).
+
+### Multiple files on batch-suitable catalog tools (same day, owner request)
+- `lib/plan-limits.ts`: Free stays exactly as before (12 files, 15 MB per file, 45 MB per task); Pro gets 30 files, 50 MB per file, 200 MB per task. These are browser limits (the files never leave the device), chosen so a phone or laptop can hold the inputs and outputs in memory.
+- Pro only (owner request, same day): signed-out and Free users keep the single-file tool exactly as before ("Choose file", "Replace file", no capacity line). For signed-in Pro users, 34 single-file catalog tools (`BATCH_TOOLS`) accept several files and apply the same options to each: compress/rotate/number/watermark/grayscale/repair/flatten PDF, remove blank pages, PDF to text/JPG/PNG/Word/Excel/PowerPoint, text/TXT/DOCX/HTML/XLSX/CSV/PPTX conversions, image format conversions, resize/rotate/compress image, strip metadata.
+- `components/tool-workspace/CatalogWorkspace.tsx`: "Choose Multiple Files", capacity line ("3 / 12 files · 0.2 MB / 45 MB"), refused files listed with the reason, a queue of 2 at a time (`runQueue`), a status per file (`BatchCard.tsx`: Queued / Processing / Done / error + Retry, remove), a download on each card and "Download all as ZIP" (JSZip, already a dependency). One file still gives the old single result. `lib/browser-engine.ts` `processFile` takes an optional `limits` argument (default = the old Free numbers, same messages).
+- Not batch: tools that already take several files (merge, images to PDF/PPTX, compare, HEIC/WebP converters, GIF maker, ZIP creator, renamer), tools that need per-file choices (split, page ranges, crop, forms, metadata, protect/unlock), calculators/generators/editors and the heavy AI/video tools.
+- Tests: `tests/plan-limits.test.mjs` (Free numbers unchanged, selection rules, queue of 2 with one failure). End-to-end (production build, sandbox webhooks): 52/52 for payment states, renewal, duplicates, refund, expiry, popup and batch; chatbot 50/50.
+
+### Paid filter in All Tools + "Upgraded" on the Pro card (same day, owner request)
+- `lib/directory.ts`: new `Paid` category (last chip, Crown icon) and `paidSlugs`/`isPaidTool`. Paid tools (the AI Chatbot Builder) are listed only under All Tools and Paid, so Utilities is back to 44; All Tools stays 122. `/tools?category=Paid` opens the filter (and llms.txt lists it).
+- `components/AllToolsDirectory.tsx`: the paid card uses the existing directory card with the Pro teal border/icon and a "Pro" badge; the Paid view has one help line linking to /pricing. Styles appended to `app/design-system.css`.
+- `components/Pricing.tsx`: for a Pro user the Pro card shows "✓ Upgraded" (not a link) instead of "Open Chatbot Builder".
+- Browser check (production build): 15/15.
+
+### Pro extras (same day, owner request: recommendations 1, 2, 3, 5, 6)
+- 3-month plan: `lib/pro-plans.ts` (client-safe) defines `pro` = 1 month $3.99 and `pro-3m` = 3 months $9.99 (save 16%). The Pro card shows a 1 month / 3 months choice when both are on sale; the 3-month option appears only when `LEMONSQUEEZY_PRO3_VARIANT_ID` is set (or instant upgrade is on). `/api/plans` reports `proPlans`; checkout and instant upgrade take `{plan}`; the webhook maps the order's variant to its plan (`planForVariant`), stores `plan_id` and adds 1 or 3 months (`extendPro`/`shortenPro` take the months). Unknown variants are ignored. The popup names the plan ("Your 3-month Pro membership…", "$9.99 / 3 months").
+- Saved settings (presets): Pro users get "Save as my default" / "Forget saved settings" in the Options panel of catalog tools (`CatalogWorkspace.tsx`). Stored in the new `tool_presets` table (one row per user and tool), API `app/api/presets/[slug]` (GET/PUT/DELETE, Pro + same origin, 60 saves/hour). `lib/presets.ts` keeps only that tool's own settings, checks select values and numbers, never stores passwords. Free and signed-out users see no change.
+- Chat with PDF (`/chat-with-pdf`) and PDF Summarizer (`/pdf-summarizer`): new Pro tools in the PDF category and the Paid filter. pdf.js reads the PDF in the browser (100 MB, 500 pages); only text passages go to `app/api/ai-pdf/*` (embed, answer, summarize, status), which call the same self-hosted Ollama and store nothing. Answers come from the closest passages only and name their pages ("Source: p. 2"); if the PDF does not cover a question it says so. Summaries: Short or Detailed, written part by part then merged, copy or download as `<name>-summary.txt`. Scanned and password-protected PDFs get a clear message. Pure logic in `lib/ai-pdf.ts`, server helpers in `lib/ai-pdf-server.ts`.
+- Chatbot from a website: "Add a website" in the Documents tab reads up to 5/10/20/50 pages of one site with the existing crawler (`crawlForSitemap` + `createSafeFetch`: robots.txt, same site only, private/local addresses refused, standard ports), turns each page into text (`lib/chatbot/web-text.ts`: drops scripts, navigation, headers, footers, forms) and adds it as one document (`file_type` `web`, "example.com (12 pages)"); passages start with the page title and URL. Code: `lib/chatbot/server/website.ts`, `app/api/chatbots/[id]/website` (Pro, 10/hour, 2 at once, 50 s budget). The crawler files are not modified.
+- Chatbot extras: allowed websites (Publish tab, up to 10 hosts, `chatbots.allowed_sites`; the widget and its chat route answer 403 on other sites; empty = any site; `www.` and apex match) and CSV export in Analytics (chat history, unanswered questions; test chats excluded; cells quoted and formula-safe, UTF-8 BOM) via `app/api/chatbots/[id]/export`.
+- Bigger Pro limits on heavy tools: only where the browser can do it safely. AI Upscaler and Photo Enhancer (`AiImageTool.tsx`): Pro 50 MB files and 2× the input size (upscale 4 MP at 2×, 2 MP at 4×; enhance 4 MP / 2 MP); Free unchanged. Video Compressor, MP4 to MP3 and audio to text are NOT raised: they decode or build the whole output in memory, so a higher limit would crash phones and many laptops.
+- Dashboard: the Pro line no longer says "Unlimited tasks… no ads"; it lists what Pro really adds.
+- Database (`sql/schema.sql`, created by `npm run db:init`): new `tool_presets`; `chatbots.allowed_sites VARCHAR(2000) NULL`; `chatbot_documents.file_type` adds `web`. If the branch's tables already exist on a server, run once: `ALTER TABLE chatbots ADD COLUMN allowed_sites VARCHAR(2000) NULL AFTER logo_data; ALTER TABLE chatbot_documents MODIFY file_type ENUM('pdf','docx','txt','web') NOT NULL;` (both applied locally).
+- New env var: `LEMONSQUEEZY_PRO3_VARIANT_ID` (optional). No new packages.
+- Shared files touched (additive): `lib/directory.ts` (paid slugs), `components/AllToolsDirectory.tsx`, `components/Pricing.tsx`, `components/billing/ProWelcome.tsx`, `app/dashboard/page.tsx`, `components/everyday-tools/AiImageTool.tsx` (Pro branch only), `components/tool-workspace/CatalogWorkspace.tsx` + `workspace.module.css`, `app/design-system.css`, `lib/new-tools/registry.ts`, `slugs.ts`, `content/index.ts`, `icons.ts`, `.env.example`.
+- Tests: `tests/pro-extras.test.mjs` (6 tests: plans, presets, allowed sites, CSV, web text, PDF passages/summary parts). `npm test`: 269/272; the 3 failures are the existing online-timer FAQ and QR `scanScales` tests plus the "link scan is not quadratic" timing check, which passes on its own (0.3 s) and only timed out while the MI-GAN and spell-checker tests ran beside it. End-to-end on the production build with a mock AI: 3-month order/refund/popup, instant 3-month upgrade, presets save/load/forget, Free gates, AI image limits, website training (live editgoo.com, private address refused), allowed sites, CSV exports, Chat with PDF answers with pages and "could not find", summary download, Paid filter (3 tools), dashboard text: all passed (the first plans check hit a one-off local MySQL ECONNRESET and passed on recheck).
+
+### Local AI model + going live (same day, owner request "complet karo")
+- Ollama on this PC: `nomic-embed-text` (embeddings) and `qwen2.5:1.5b-instruct` (chat), both Apache-2.0, about 1.3 GB in total. Ollama starts at Windows login (Startup shortcut). `.env.local` (not committed) now has `OLLAMA_URL=http://127.0.0.1:11434`, `OLLAMA_CHAT_MODEL=qwen2.5:1.5b-instruct`, `OLLAMA_EMBED_MODEL=nomic-embed-text`. `.env.example` mentions the 1.5b model as the light option.
+- Real AI check (production build, no mock, `real-ai-check.mjs` in the session scratchpad): chatbot TXT indexed in 4 s and answered "When does the store open?" (9 am to 6 pm), "Is shipping free?" (above 50 dollars) and refused an off-topic question with the not-found text; Chat with PDF answered the payment deadline and the client with their source pages; PDF Summarizer wrote a correct 5-point summary in 19 s. 16/16.
+- Fix: in Chat with PDF the user's own question bubble had white text and no background (the class comes from the chatbot builder, where the bot's colour is set inline). It now uses the existing `--coral-dark` (white text contrast about 5:1).
+- `lib/plan.ts`: if `pro_memberships` does not exist yet (code deployed before `npm run db:init`), everyone is Free instead of an error, so the header, pricing and dashboard keep working; other database errors still fail. Test added to `tests/pro-extras.test.mjs`.
+- Going live (owner steps, nothing done yet):
+  1. Commit this branch and put it on `main` (only on the owner's request).
+  2. Live database: `npm run db:init` or import `sql/schema.sql` in phpMyAdmin. Safe to re-run: compared with `main`, the six existing tables and the plans seed are unchanged; it only adds `payments`, `pro_memberships`, `tool_presets` and the chatbot tables.
+  3. hPanel environment: the `LEMONSQUEEZY_*` values (incl. `LEMONSQUEEZY_PRO3_VARIANT_ID`), webhook `https://www.editgoo.com/api/billing/webhook` for `order_created` and `order_refunded`; leave `PRO_INSTANT_UPGRADE` unset (true would give Pro free to anyone).
+  4. AI on live: Hostinger web hosting cannot run Ollama. It needs a server with Ollama (for example a VPS, a paid service for the owner to choose) behind HTTPS with a token, then `OLLAMA_URL`, `OLLAMA_API_TOKEN`, `OLLAMA_CHAT_MODEL` in hPanel. Until then the Chatbot Builder, Chat with PDF and PDF Summarizer say the AI is not configured; everything else works.
+
+### Chatbot "Add a website": pages found automatically, read in the background (same day, owner request)
+- The owner saw "the time limit was reached, so some pages may be missing" (13, then 22 of 50 pages of joro.pk) and two copies of the same site, and asked that Editgoo find the pages itself instead of asking for a number.
+- The Pages dropdown is gone. `POST /api/chatbots/[id]/website` takes only `{url}`, checks it (private networks refused) and answers 202 at once; `lib/chatbot/server/website.ts` reads the site in the background (2 websites at a time per server, 3 per account, 15 minutes at most, up to 200 pages) with the existing crawler, whose injected fetch now turns each HTML page into text as it is downloaded, so every page is fetched once (the crawler files are unchanged). The documents list shows "Reading…" and "Reading the website: N pages checked so far…", then the AI index is built as before.
+- Adding the same website again (with or without www.) replaces the earlier copy once the new one is Ready; the same site cannot be read twice at once (409). Deleting a website while it is read stops the reading. A website interrupted by a server restart, or whose pages were never stored, says "Add it again" and has no Retry button.
+- Pure helpers in `lib/chatbot/website-pages.ts` (limits, names, notes), tested in `tests/pro-extras.test.mjs`. `enqueue` in `lib/chatbot/server/documents.ts` now returns a promise (backward compatible). Page content text: "up to 200 pages … found automatically".
+- Check on the production build with the real local AI: joro.pk accepted in 0.1 s, 71 pages checked in about 20 s, 48 pages with text kept (90 passages), Ready in 54 s, no time-limit note, the real model answered from the site; example.com twice left one copy; same site twice at once refused; deleting while reading works. 18/18.
+
+### Presentation Generator (2026-12-09 to 12-11, owner request)
+- New tool `/presentation-generator` (PowerPoint category), separate from the existing Presentation Maker. Per the owner's choice, the Presentation Maker's page, URL and SEO are unchanged.
+- What it does: the user enters a topic (with an optional description, category, 5–20 slides, tone and audience) and picks a template. "Smart Generate" builds the deck in the browser. The user can edit it, present it, and export it as PPTX or PDF.
+- Honest wording: the content comes from rule-based templates, not an AI model, and nothing in the UI, metadata or SEO text says AI.
+  - The button is "Smart Generate".
+  - The form shows "Content is generated from smart templates. Edit anything to make it yours."
+  - An FAQ answers "Does the Presentation Generator use AI?" with No.
+  - Generating makes no network calls.
+- Engine (`lib/new-tools/presentation-generator/`):
+  - `generator.ts`:
+    - Picks key phrases from the description, RAKE-style.
+    - Scales a category outline to the slide count: title, intro, content and conclusion always; a closing slide from 8 slides; an agenda from 10; section headers from 14.
+    - 3–5 bullets per slide, with no repeats.
+    - Speaker notes of 2–4 sentences.
+    - A seeded RNG: the same input gives the same deck, and Regenerate gives another.
+    - "[Add your data here]" instead of any number, fact or quote.
+  - `banks.ts`: the wording per category and tone.
+  - `templates.ts`: 10 templates with 4 fonts.
+  - `layout.ts`: text fitting with real font metrics, shared by the preview, the PPTX and the PDF.
+  - `deck.ts`: edits, history, limits and the autosave checks.
+  - `export-pptx.ts`, `export-pdf.ts`, `ttf.ts`: the exports and the font fix below.
+- Editor (`components/new-tools/presentation-generator/`):
+  - Thumbnails: drag to reorder on desktop; on phones, a scrolling strip with up/down buttons.
+  - Inline editing on the slide: Enter adds a point, and Backspace at the start joins it with the one before.
+  - Add a slide with a layout, duplicate, delete with an Undo toast, change the layout.
+  - Switching the theme keeps all text.
+  - Speaker notes, collapsed on phones.
+  - Arrow keys move between slides; Ctrl+Z/Y undo and redo (Pro).
+  - Slideshow: full screen, with arrows, Space and swipe; Esc ends it.
+  - Autosave in localStorage.
+- Free vs Pro uses the existing `useSession`/`isPaid`:
+
+  | | Free | Pro |
+  |---|---|---|
+  | Templates | Clean, Slate, Classic | all 10 |
+  | Slides | up to 10 | up to 20 |
+  | Smart Generate runs | 3 a day | unlimited |
+  | Slide layouts | Title and bullets | all |
+  | Undo/redo | no | yes |
+
+  - There is no watermark.
+  - Locked items show the Pro badge and open a dialog that links to /pricing.
+  - The limits are kept in the browser (localStorage). There is no server work to protect.
+- Exports:
+  - PPTX (pptxgenjs):
+    - 16:9, with editable text boxes in Arial, Calibri, Cambria or Georgia.
+    - Native bullets, the template's shapes and the speaker notes.
+    - The theme fonts are the template's fonts.
+    - The file is named after the topic.
+  - PDF (pdf-lib + @pdf-lib/fontkit):
+    - One 960×540 pt page per slide.
+    - Real, selectable text in the metric-compatible bundled fonts: Liberation Sans, Carlito, Caladea and Gelasio.
+    - Lines break exactly as in the preview.
+- Bug found while testing: pdf-lib's font subsetter (@pdf-lib/fontkit 1.1.1) corrupted most glyphs of Carlito, so letters were blank in the PDF.
+  - Cause: Carlito uses the long `loca` table and has odd-length glyph records, and the subsetter writes the short table without padding.
+  - Fix: `ttf.ts` `padGlyphRecords` pads the records before embedding. It is unit-tested for all 8 fonts.
+  - The existing Resume Builder embeds Carlito the same way and is probably affected. It was not changed (existing tool) and was reported to the owner.
+- Shared files (additions only):
+  - `lib/new-tools/registry.ts`
+  - `lib/new-tools/slugs.ts`
+  - `lib/new-tools/content/index.ts`, plus the new `content/presentation-generator.ts`
+  - `components/new-tools/icons.ts`
+  - The new page is `app/presentation-generator/page.tsx`.
+- Paid filter (owner request, 2026-12-11): the tool was added to `paidSlugs` in `lib/directory.ts`.
+  - All Tools: the card now has the teal Pro look, like the other paid tools.
+  - Paid: 4 tools instead of 3.
+  - Office: no longer lists it (19 tools instead of 20), as with the other paid tools.
+  - Free users can still use it, so its card text (`registry.ts`) now ends with "Free to start; Pro unlocks all templates and 20 slides."
+- No new packages. It uses pptxgenjs 3.12.0, pdf-lib 1.17.1, @pdf-lib/fontkit 1.1.1 and lucide-react (all MIT, already installed). The fonts (Liberation Sans, Carlito, Caladea, Gelasio) are SIL OFL 1.1 and were already in the repo with their licence files in `public/licenses/`.
+- No database, auth or payment changes.
+- Non-Latin text in the PDF: the bundled fonts cover Latin script (Liberation Sans and Carlito also cover Cyrillic and Greek). pdf-lib draws other letters, such as Urdu or Chinese, as empty boxes without any error. The export therefore lists those characters after the download and points to the PPTX, which keeps them (checked in PowerPoint with an Urdu title).
+- Tests:
+  - Unit, `tests/presentation-generator.test.mjs`, 12/12:
+    - the engine for 5 categories × 5, 12 and 20 slides × 3 tones;
+    - templates and contrast, fitting, edits, history, limits, autosave checks;
+    - the honest wording;
+    - the glyphs of the PDF fonts.
+  - Browser, `tests/browser/presentation-generator.spec.ts`, on the production build: 14/14 on desktop Chrome and Pixel 7 (4 desktop-only tests are skipped on the phone). It covers:
+    - the form checks and Free/Pro gating (templates, 11+ slides, the 4th run, layouts, undo);
+    - every edit, the arrow keys, drag and drop, the theme switch, autosave after a reload;
+    - the slideshow and both downloads;
+    - all 10 templates with 20 slides as Pro;
+    - 5 categories × 5/12/20 slides with no overflow on any slide;
+    - no horizontal scroll at 375, 768 and 1366 px.
+  - PowerPoint 2016 (COM) opened 13 exported decks covering all 10 templates. All are 16:9 (960×540 pt), with the right slide counts, notes on every generated slide, only the template's fonts and no text outside its box. Line breaks are identical to the preview in 430/430 text boxes.
+  - PDFs:
+    - the right page count, 960×540 pt pages and selectable text on every page;
+    - intact font subsets;
+    - rendered with pdf.js and compared side by side with the preview and with PowerPoint's own image export.
+  - 150,000 generated slides (10 templates × 5 categories × 3 tones × 5–20 slides × 5 topics) were fitted with the real font files: 0 overflow.
+  - `npm test`: 284/286. The 2 failures are the existing online-timer FAQ and QR `scanScales` tests.
+  - `npm run lint`, `tsc --noEmit` and `npm run build` pass. The route is 39.9 kB, 148 kB first load.
+- Limitations:
+  - The Free limits (3 runs a day, 10 slides, 3 templates) live in the browser, so clearing site data resets them.
+  - The PDF shows only Latin, Cyrillic and Greek letters (see above). PPTX text is not set right-to-left.
+  - The content is generic outline text from templates. It never invents facts; the user adds the real data where "[Add your data here]" appears.

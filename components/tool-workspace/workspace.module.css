@@ -183,6 +183,32 @@
 
 
 .spin{animation:spin 1s linear infinite}
+.pdfView{position:relative}
+.pdfExpand.pdfExpand{position:absolute;inset:auto 16px 16px auto;z-index:2;min-width:44px;padding:0}
+.pdfExpand[hidden]{display:none}
+.pdfFullscreen{position:fixed;inset:0;z-index:2147483646;width:100%;height:100dvh;display:flex;flex-direction:column;min-width:0;background:#faf8fc;color:var(--ink);overflow:hidden;overscroll-behavior:contain}
+.pdfFullscreenBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));background:#fff7fa}
+.pdfFullscreenBar strong{flex:1;min-width:130px}
+.pdfFullscreenBar button{min-height:38px;padding:7px 10px;white-space:normal}
+.pdfFullscreen .workspace{position:relative;display:grid;flex:1;min-height:0;height:auto;grid-template-columns:minmax(0,1fr) minmax(238px,21vw);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"box panel" "action action";gap:8px;padding:0 10px max(8px,env(safe-area-inset-bottom))}
+.pdfFullscreen .editorBox{height:auto;min-height:0;max-height:none}
+.pdfFullscreen .boxBody{overflow:hidden;padding:8px}
+.pdfFullscreen .pdfPanes{grid-template-columns:92px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.pdfFullscreen .pdfPanes :global(.pdf-pages){display:grid;overflow:auto}
+.pdfFullscreen .pdfView :global(.pdf-scroll-area){max-height:none}
+.pdfFullscreen :global(.pdf-rendered-page){margin-inline:auto}
+.pdfFullscreen .actionBar{position:static;min-height:0;margin:0;padding:5px 10px;box-shadow:none}
+.pdfFullscreen .actionLinks,.pdfFullscreen .hint:empty,.pdfFullscreen .onlyPhone{display:none!important}
+.pdfFullscreen[data-hide-pdf-properties] .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"box" "action"}
+.pdfFullscreen[data-hide-pdf-properties] .panel,.pdfPanes[data-hide-pdf-pages] :global(.pdf-pages){display:none}
+.pdfFullscreen .pdfPanes[data-hide-pdf-pages]{grid-template-columns:minmax(0,1fr)}
+@media(max-width:720px){
+  .pdfFullscreen .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"box" "action"}
+  .pdfFullscreen .panel{position:absolute;inset:74px 12px auto auto;width:min(300px,72vw);max-height:65%;z-index:3;box-shadow:0 6px 24px #151d3036}
+  .pdfFullscreen .pdfPanes{grid-template-columns:68px minmax(0,1fr);gap:5px}
+  .pdfFullscreen .pdfPanes :global(.pdf-pages button){min-width:0;padding-inline:3px}
+  .pdfFullscreen .pdfPanes :global(.pdf-pages canvas){width:42px}
+}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.progress>i,.spin{animation:none}}
 

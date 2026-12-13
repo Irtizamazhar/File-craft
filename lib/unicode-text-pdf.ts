@@ -23,6 +23,12 @@ function loadArabicFont(){
     .catch(e=>{fontBytes=null;throw e});
   return fontBytes;
 }
+let latinBytes:Promise<ArrayBuffer>|undefined;
+function loadLatinFont(){
+  return latinBytes??=fetch('/fonts/resume/SourceSans3-Regular.ttf')
+    .then(r=>{if(!r.ok)throw Error('The PDF font could not be loaded.');return r.arrayBuffer()})
+    .catch(e=>{latinBytes=undefined;throw e});
+}
 
 type Kind='R'|'AN'|'L'|'EN'|'WS'|'ON';
 type Run={glyphs:Glyph[];positions:GlyphPosition[]};
@@ -43,11 +49,16 @@ function kindOf(ch:string):Kind{
 const MIRROR:Record<string,string>={'(':')',')':'(','[':']',']':'[','{':'}','}':'{','<':'>','>':'<','«':'»','»':'«'};
 
 /** Builds the PDF document; the caller saves it exactly like the basic exporter's output. */
-export async function unicodeTextPdf(text:string):Promise<PdfDocument>{
+type WordLayout={
+  page:[number,number]; left:number; right:number; top:number; bottom:number;
+  lines:readonly {text:string;indent:number;align?:string;pageBreak?:boolean}[];
+};
+
+export async function unicodeTextPdf(text:string,sections?:readonly WordLayout[]):Promise<PdfDocument>{
   const lib=await import('pdf-lib');
-  const {PDFDocument,StandardFonts,rgb,PDFHexString,PDFName,PDFOperator,PDFOperatorNames,pushGraphicsState,popGraphicsState,beginText,endText,setFontAndSize,setTextMatrix,showText,setFillingColor,endMarkedContent}=lib;
+  const {PDFDocument,StandardFonts,rgb,PDFDict,PDFHexString,PDFName,PDFOperator,PDFOperatorNames,pushGraphicsState,popGraphicsState,beginText,endText,setFontAndSize,setTextMatrix,showText,setFillingColor,endMarkedContent,translate,scale:transformScale}=lib;
   const color=rgb(.13,.17,.23);
-  const clean=text
+  const clean=sections?sections.flatMap(s=>s.lines.map(l=>l.text)).join('\n'):text
     .replace(/[‎‏‪-‮⁦-⁩﻿]/g,'')// direction marks and BOM: the layout below decides direction
     .replace(/\t/g,'    ')
     // Word writes bullets from symbol fonts as private-use characters (e.g. U+F0B7) that have no glyph anywhere:
@@ -60,27 +71,30 @@ export async function unicodeTextPdf(text:string):Promise<PdfDocument>{
     .replace(/[→⇒➝➤➔]/g,'->')
     .replace(/[\x00-\x08\x0b-\x1f\x7f]/g,' ');
   const doc=await PDFDocument.create();
-  const latin=await doc.embedFont(StandardFonts.Helvetica);
   const needsArabic=[...clean].some(ch=>{const k=kindOf(ch);return k==='R'||k==='AN'});
   let arabic:PDFFont|null=null,shaper:ShapingFont|null=null;
-  if(needsArabic){
+  if(needsArabic||sections){
     // The package's browser build has only a default export while its typings declare named ones: accept both.
     const mod=await import('@pdf-lib/fontkit') as unknown as Fontkit&{default?:Fontkit};
     const fontkit=mod.default??mod;
-    const bytes=await loadArabicFont();
     doc.registerFontkit(fontkit);
-    arabic=await doc.embedFont(bytes,{subset:false});// whole font: glyph ids are used directly as PDF character codes
-    shaper=fontkit.create(bytes);
+    if(needsArabic){
+      const bytes=await loadArabicFont();
+      arabic=await doc.embedFont(bytes,{subset:false});// whole font: glyph ids are used directly as PDF character codes
+      shaper=fontkit.create(bytes);
+    }
   }
+  const latin=await doc.embedFont(sections?await loadLatinFont():StandardFonts.Helvetica,{subset:!!sections});
+  const latinCharacters=sections?new Set(latin.getCharacterSet()):null;
 
   // Every character must be writable by one of the two fonts; otherwise say which ones are not.
   const latinOk=new Map<string,boolean>();
   const canLatin=(ch:string)=>{let ok=latinOk.get(ch);if(ok===undefined){try{latin.widthOfTextAtSize(ch,LATIN_SIZE);ok=true}catch{ok=false}latinOk.set(ch,ok)}return ok};
   const missing=new Set<string>();
   for(const ch of clean){
-    if(ch==='\n')continue;
+    if(ch==='\n'||sections&&ch==='\t')continue;
     const k=kindOf(ch),cp=ch.codePointAt(0)!;
-    const ok=k==='R'||k==='AN'?isJoiner(cp)||shaper!.hasGlyphForCodePoint(cp):canLatin(ch);
+    const ok=k==='R'||k==='AN'?isJoiner(cp)||shaper!.hasGlyphForCodePoint(cp):latinCharacters?latinCharacters.has(cp):canLatin(ch);
     if(!ok)missing.add(ch);
   }
   if(missing.size){
@@ -107,19 +121,19 @@ export async function unicodeTextPdf(text:string):Promise<PdfDocument>{
   };
 
   // Word wrap in logical order, breaking at spaces; a word longer than a line is split.
-  const wrap=(tokens:Token[]):Token[][]=>{
+  const wrap=(tokens:Token[],maxWidth:number):Token[][]=>{
     const lines:Token[][]=[];let cur:Token[]=[],width=0;
     const flush=()=>{while(cur.length&&cur[cur.length-1].kind==='WS')width-=cur.pop()!.width;if(cur.length)lines.push(cur);cur=[];width=0};
     const words:Token[][]=[];for(const t of tokens){const last=words[words.length-1];if(last&&(last[0].kind==='WS')===(t.kind==='WS'))last.push(t);else words.push([t])}
     for(const word of words){
       const ww=word.reduce((n,t)=>n+t.width,0);
       if(word[0].kind==='WS'){if(cur.length){cur.push(...word);width+=ww}continue}
-      if(width+ww>MAX_WIDTH&&cur.length)flush();
-      if(ww<=MAX_WIDTH){cur.push(...word);width+=ww;continue}
+      if(width+ww>maxWidth&&cur.length)flush();
+      if(ww<=maxWidth){cur.push(...word);width+=ww;continue}
       for(const t of word){// very long word: fill the line token by token, characters as the last resort
-        if(width+t.width>MAX_WIDTH&&cur.length)flush();
-        if(t.width<=MAX_WIDTH){cur.push(t);width+=t.width;continue}
-        let part='';for(const ch of t.text){const next=token(part+ch,t.kind);if(next.width>MAX_WIDTH&&part){cur.push(token(part,t.kind));flush();part=''}part+=ch}
+        if(width+t.width>maxWidth&&cur.length)flush();
+        if(t.width<=maxWidth){cur.push(t);width+=t.width;continue}
+        let part='';for(const ch of t.text){const next=token(part+ch,t.kind);if(next.width>maxWidth&&part){cur.push(token(part,t.kind));flush();part=''}part+=ch}
         if(part){const last=token(part,t.kind);cur.push(last);width+=last.width}
       }
     }
@@ -160,10 +174,12 @@ export async function unicodeTextPdf(text:string):Promise<PdfDocument>{
   };
 
   const fontKeys=new WeakMap<PDFPage,PDFName>();
+  const glyphText=new Map<number,string>();
+  const unicodeHex=(text:string)=>Array.from({length:text.length},(_,i)=>text.charCodeAt(i).toString(16).padStart(4,'0')).join('');
   // Copy/search: shaped glyphs placed one by one don't spell the word for a PDF reader, so each word carries its real
   // text as /ActualText (UTF-16BE), which Acrobat, Chrome and other PDFium-based viewers use when copying or searching.
   const actualText=(text:string)=>{
-    let hex='FEFF';for(let i=0;i<text.length;i++)hex+=text.charCodeAt(i).toString(16).padStart(4,'0').toUpperCase();
+    const hex='FEFF'+unicodeHex(text);
     // BDC takes an inline property dictionary; pdf-lib serialises it fine but its operator-argument type omits PDFDict.
     const properties=doc.context.obj({ActualText:PDFHexString.of(hex)}) as unknown as ReturnType<typeof PDFName.of>;
     return PDFOperator.of(PDFOperatorNames.BeginMarkedContentSequence,[PDFName.of('Span'),properties]);
@@ -172,38 +188,76 @@ export async function unicodeTextPdf(text:string):Promise<PdfDocument>{
     let key=fontKeys.get(page);
     if(!key){key=page.node.newFontDictionary(arabic!.name,arabic!.ref);fontKeys.set(page,key)}
     const ops=[actualText(text),pushGraphicsState(),beginText(),setFillingColor(color),setFontAndSize(key,ARABIC_SIZE)];
+    const decorations:{glyph:Glyph;x:number;y:number}[]=[];
     // Glyphs come from fontkit in visual (left-to-right) order; each one is placed exactly where fontkit puts it.
     let pen=x;
     run.glyphs.forEach((glyph,i)=>{
       const p=run.positions[i];
-      ops.push(setTextMatrix(1,0,0,1,pen+p.xOffset*scale,y+p.yOffset*scale),showText(PDFHexString.of(glyph.id.toString(16).padStart(4,'0'))));
+      const left=pen+p.xOffset*scale,baseline=y+p.yOffset*scale;
+      if(sections&&!glyph.codePoints.length)decorations.push({glyph,x:left,y:baseline});
+      else{
+        if(sections&&!glyphText.has(glyph.id))glyphText.set(glyph.id,String.fromCodePoint(...glyph.codePoints));
+        ops.push(setTextMatrix(1,0,0,1,left,baseline),showText(PDFHexString.of(glyph.id.toString(16).padStart(4,'0'))));
+      }
       pen+=p.xAdvance*scale;
     });
     ops.push(endText(),popGraphicsState(),endMarkedContent());
     page.pushOperators(...ops);
+    for(const mark of decorations){
+      // A shaping-only mark (for example, a dot) has no separate Unicode character.
+      page.pushOperators(pushGraphicsState(),translate(mark.x,mark.y),transformScale(scale,-scale));
+      page.drawSvgPath(mark.glyph.path.toSVG(),{x:0,y:0,color,borderWidth:0});
+      page.pushOperators(popGraphicsState());
+    }
   };
 
-  let page=doc.addPage(PAGE),y=TOP;
-  for(const paragraph of clean.split('\n')){
-    const tokens=tokenize(paragraph);
+  for(const section of sections??[{page:PAGE,left:LEFT,right:PAGE[0]-LEFT-MAX_WIDTH,top:PAGE[1]-TOP,bottom:BOTTOM,lines:clean.split('\n').map(text=>({text,indent:0}))}] as readonly WordLayout[]){
+   const top=section.page[1]-section.top;
+   let page=doc.addPage(section.page),y=top;
+   for(const paragraph of section.lines){
+    const left=section.left+paragraph.indent;
+    const maxWidth=Math.max(10,section.page[0]-left-section.right);
+    if(paragraph.pageBreak&&y!==top){page=doc.addPage(section.page);y=top}
+    const tokens=tokenize(paragraph.text.replace(/\t/g,'    '));
     const first=tokens.find(t=>t.kind==='R'||t.kind==='L');
     const rtl=first?.kind==='R';
-    for(const line of wrap(tokens)){
+    for(const line of wrap(tokens,maxWidth)){
       const hasArabic=line.some(t=>t.kind==='R'||t.kind==='AN');
-      if(y<BOTTOM){page=doc.addPage(PAGE);y=TOP}
+      if(y<section.bottom){
+        if(doc.getPageCount()>=500)throw Error('The conversion exceeds 500 PDF pages.');
+        page=doc.addPage(section.page);y=top;
+      }
       const items=visual(line,rtl);
       const total=items.reduce((n,i)=>n+i.token.width,0);
-      let x=rtl?LEFT+MAX_WIDTH-total:LEFT;
+      let x=left+(paragraph.align==='center'?(maxWidth-total)/2:(paragraph.align==='right'||!paragraph.align&&rtl)?maxWidth-total:0);
       for(const {token:t,odd} of items){
         if(t.run)drawRun(page,t.run,t.text,x,y);
-        else if(t.kind!=='WS'){
+        else if(sections||t.kind!=='WS'){
           const text=odd&&t.kind==='ON'?[...t.text].map(ch=>MIRROR[ch]??ch).join(''):t.text;
+          if(sections&&text!==t.text)page.pushOperators(actualText(t.text));
           page.drawText(text,{x,y,size:LATIN_SIZE,font:latin,color});
+          if(sections&&text!==t.text)page.pushOperators(endMarkedContent());
         }
         x+=t.width;
       }
       y-=hasArabic?ARABIC_LINE:LATIN_LINE;
     }
+   }
+  }
+  if(arabic&&glyphText.size){
+    await doc.flush();
+    const map=[...glyphText.entries()];
+    const body:string[]=[];
+    for(let i=0;i<map.length;i+=100){
+      const batch=map.slice(i,i+100);
+      body.push(batch.length+' beginbfchar',...batch.map(([id,text])=>'<'+id.toString(16).padStart(4,'0')+'> <'+unicodeHex(text)+'>'),'endbfchar');
+    }
+    const cmap=['/CIDInit /ProcSet findresource begin','12 dict begin','begincmap',
+      '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def',
+      '/CMapName /EditgooArabic def','/CMapType 2 def','1 begincodespacerange','<0000> <FFFF>','endcodespacerange',
+      ...body,'endcmap','CMapName currentdict /CMap defineresource pop','end','end'].join('\n');
+    const dictionary=doc.context.lookup(arabic.ref,PDFDict);
+    dictionary.set(PDFName.of('ToUnicode'),doc.context.register(doc.context.flateStream(cmap)));
   }
   return doc;
 }

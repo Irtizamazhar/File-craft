@@ -141,7 +141,11 @@ export async function processFile(slug:string,files:File[],options:Opt):Promise<
  if(['pdf-to-text','pdf-to-word','pdf-to-excel','pdf-to-powerpoint','pdf-to-jpg','pdf-to-png','grayscale-pdf','remove-blank-pages','compare-pdf'].includes(slug)){
   if(slug==='compare-pdf'){ensure(files.length===2,'Choose exactly two PDFs to compare.');return [await comparePdf(files)]}
   if(slug==='pdf-to-text')return [textOut(`${name}.txt`,await allText(first))];
-  if(slug==='pdf-to-word'){const text=await allText(first);ensure(text.trim(),'This PDF has no selectable text. Scanned images require OCR.');return [await createDocx(text,`${name}.docx`)]}
+  if(slug==='pdf-to-word'){
+   const doc=await pdfJs(first);
+   try{return [{name:`${name}.docx`,blob:await (await import('./pdf-to-editable-word')).editableWordFromPdf(doc,options.scan)}]}
+   finally{await doc.destroy()}
+  }
   if(slug==='pdf-to-excel'){const text=await allText(first);ensure(text.trim(),'No selectable text was found in the PDF.');const book=await workbook(),sheet=book.addWorksheet('Extracted text');for(const line of text.split('\n').slice(0,30000)){const cells=line.split(/\s{2,}|\t+/);sheet.addRow(cells)}return [await writeWorkbook(book,`${name}-extracted.xlsx`)]}
   const doc=await pdfJs(first);try{ensure(doc.numPages<=LIMIT_PDF_PAGES,'For image-based PDF tools, split the PDF to 30 pages or fewer.');
   if(slug==='pdf-to-jpg'||slug==='pdf-to-png'){const mime=slug==='pdf-to-jpg'?'image/jpeg':'image/png',ext=slug==='pdf-to-jpg'?'jpg':'png';const results:ProcessedFile[]=[];for(let i=1;i<=doc.numPages;i++){const c=await render(doc,i);results.push({name:`${name}-${String(i).padStart(3,'0')}.${ext}`,blob:await canvasBlob(c,mime)})}return results.length===1?results:[await fileZip(results,`${name}-${ext}.zip`)]}
@@ -167,7 +171,7 @@ export async function processFile(slug:string,files:File[],options:Opt):Promise<
  if(slug==='txt-to-docx')return [await createDocx(await first.text(),`${name}.docx`)];
  if(slug==='html-to-docx')return [await createDocx(htmlText(await first.text()),`${name}.docx`)];
  if(slug==='merge-docx'){ensure(files.length>=2,'Choose two or more DOCX files.');const texts=await Promise.all(files.map(docxText));return [await createDocx(texts.join('\n\n-------- Document --------\n\n'),'merged-document.docx')]}
- if(slug==='docx-to-pdf')return [await drawTextPdf(await docxText(first),`${name}.pdf`)];
+ if(slug==='docx-to-pdf')return [await pdfOut(await (await import('./word-to-pdf')).wordToPdf(first),`${name}.pdf`)];
  if(slug==='csv-to-xlsx'){const csv=parseCSV(await first.text());const book=await workbook(),sheet=book.addWorksheet('Imported CSV');csv.forEach(row=>sheet.addRow(row));return [await writeWorkbook(book,`${name}.xlsx`)]}
  if(['xlsx-to-csv','xlsx-to-html','xlsx-to-pdf'].includes(slug)){
   const book=await readWorkbook(first);const sheets:any[]=[];book.eachSheet((sheet:any)=>sheets.push(sheet));ensure(sheets.length>0,'Workbook contains no sheets.');

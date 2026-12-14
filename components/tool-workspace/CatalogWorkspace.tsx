@@ -29,9 +29,9 @@ export default function CatalogWorkspace({tool}:{tool:Tool}){
   const [list,setList]=useState<File[]>([]),[slots,setSlots]=useState<(File|null)[]>([null,null]);
   const files=compare?slots.filter((f):f is File=>!!f):list;
   const [options,setOptions]=useState<Record<string,string>>(()=>Object.fromEntries(tool.controls.map(c=>[c.key,c.default]))),[outputName,setOutputName]=useState('');
-  const [busy,setBusy]=useState(false),[checking,setChecking]=useState(false),[results,setResults]=useState<ResultFile[]>([]),[error,setError]=useState(''),[hint,setHint]=useState('');
+  const [busy,setBusy]=useState(false),[checking,setChecking]=useState(false),[results,setResults]=useState<ResultFile[]>([]),[error,setError]=useState(''),[hint,setHint]=useState(''),[notes,setNotes]=useState<string[]>([]);
 
-  const resetResults=()=>{urls.current.forEach(u=>URL.revokeObjectURL(u));urls.current=[];setResults([])};
+  const resetResults=()=>{urls.current.forEach(u=>URL.revokeObjectURL(u));urls.current=[];setResults([]);setNotes([])};
   useEffect(()=>{
     const incoming=takeFiles(tool.slug);
     if(incoming.length){if(compare)setSlots([incoming[0]??null,incoming[1]??null]);else setList(incoming)}
@@ -76,7 +76,7 @@ export default function CatalogWorkspace({tool}:{tool:Tool}){
       if(!outputs.length||outputs.some(x=>!x.blob.size))throw Error('No usable output was produced.');
       const cleaned=outputName.trim().replace(/[^a-zA-Z0-9_.-]/g,'_').replace(/\.[^.]+$/,'').slice(0,75);
       const items=outputs.map(x=>({name:cleaned&&outputs.length===1?cleaned+'.'+x.name.split('.').pop():x.name,size:x.blob.size,url:URL.createObjectURL(x.blob),blob:x.blob}));
-      urls.current=items.map(x=>x.url);setResults(items);measure('completed');
+      urls.current=items.map(x=>x.url);setResults(items);setNotes(outputs.flatMap(x=>x.warnings??[]));measure('completed');
       void fetch('/api/activity',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool:tool.slug,status:'completed'})}).catch(()=>{});
     }catch(e){measure('failed');setError(e instanceof Error?e.message:'This file could not be processed.')}finally{running.current=false;setBusy(false)}
   }
@@ -132,6 +132,7 @@ export default function CatalogWorkspace({tool}:{tool:Tool}){
       <p className={styles.ready}><CheckCircle2 size={17} aria-hidden="true"/>Your {results.length===1?'file is':'files are'} ready.</p>
       <p className={styles.actionMeta}><b>{results[0].name}</b> · {niceSize(results[0].size)}</p>
       {results.slice(1).map(r=><a key={r.url} className={styles.linkButton} href={r.url} download={r.name}>Download {r.name} ({niceSize(r.size)})</a>)}
+      {notes.length>0&&<div data-conversion-notes="">{notes.map(n=><p key={n} className={styles.actionMeta}>{n}</p>)}</div>}
       <div className={styles.actionLinks}><button type="button" className={styles.linkButton} onClick={again}>Process again</button><button type="button" className={styles.linkButton} onClick={reset}>Process another file</button></div>
     </div>
     :<><ActionButton mode={mode} onAction={process}/><p className={styles.hint} aria-live="polite">{hint}</p></>;

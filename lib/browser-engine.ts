@@ -1,5 +1,5 @@
 /** Real client-side file operations. Input document bytes stay in the browser. */
-export type ProcessedFile = {name:string; blob:Blob};
+export type ProcessedFile = {name:string; blob:Blob; warnings?:string[]};
 type Opt = Record<string,string>;
 const LIMIT_PDF_PAGES=30;
 const asBlob=(bytes:Uint8Array|ArrayBuffer,type:string)=>new Blob([bytes as BlobPart],{type});
@@ -171,7 +171,7 @@ export async function processFile(slug:string,files:File[],options:Opt):Promise<
  if(slug==='txt-to-docx')return [await createDocx(await first.text(),`${name}.docx`)];
  if(slug==='html-to-docx')return [await createDocx(htmlText(await first.text()),`${name}.docx`)];
  if(slug==='merge-docx'){ensure(files.length>=2,'Choose two or more DOCX files.');const texts=await Promise.all(files.map(docxText));return [await createDocx(texts.join('\n\n-------- Document --------\n\n'),'merged-document.docx')]}
- if(slug==='docx-to-pdf')return [await pdfOut(await (await import('./word-to-pdf')).wordToPdf(first),`${name}.pdf`)];
+ if(slug==='docx-to-pdf'){const {pdf,warnings}=await (await import('./word-to-pdf')).convertWordToPdf(first);return [{...await pdfOut(pdf,`${name}.pdf`),warnings}]}
  if(slug==='csv-to-xlsx'){const csv=parseCSV(await first.text());const book=await workbook(),sheet=book.addWorksheet('Imported CSV');csv.forEach(row=>sheet.addRow(row));return [await writeWorkbook(book,`${name}.xlsx`)]}
  if(['xlsx-to-csv','xlsx-to-html','xlsx-to-pdf'].includes(slug)){
   const book=await readWorkbook(first);const sheets:any[]=[];book.eachSheet((sheet:any)=>sheets.push(sheet));ensure(sheets.length>0,'Workbook contains no sheets.');

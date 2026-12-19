@@ -7,6 +7,7 @@ export type PageBlock={heading:string;paragraphs:string[];list?:string[];id?:str
 export type ContentPage={eyebrow:string;title:string;subtitle:string;metaTitle:string;description:string;updated?:string;blocks:PageBlock[]};
 
 const POLICY_UPDATED='29 November 2026';
+export const homeDescription='Edit and organize PDFs, remove image backgrounds, compress files and convert Office documents and images with Editgoo’s free online tools. Most tools run in your browser.';
 // The legal operator name comes from NEXT_PUBLIC_BUSINESS_NAME; until it is set, no entity name is invented.
 const operatedBy=businessName?`Editgoo (www.editgoo.com) is operated by ${businessName}.`:'Editgoo (www.editgoo.com) is the online tools service described here.';
 const contactRoute=publicContact?`email ${publicContact} or use the contact form at www.editgoo.com/contact`:'use the contact form at www.editgoo.com/contact';
@@ -85,7 +86,7 @@ export const contentPages:Record<string,ContentPage>={
       {heading:'Managing cookies',paragraphs:['You can delete cookies and site data at any time in your browser settings. Blocking the essential cookie stops you from signing in, but the tools still work.']},
     ]},
   privacy:{
-    eyebrow:'PRIVACY POLICY',title:'Privacy Policy.',metaTitle:'Privacy Policy',updated:'2026-11-29',
+    eyebrow:'PRIVACY POLICY',title:'Privacy Policy.',metaTitle:'Privacy Policy',updated:'2026-12-19',
     subtitle:'What information Editgoo handles, where your files are processed and the choices you have.',
     description:'The Editgoo privacy policy: in-browser file processing, the optional background removal server, account data, contact messages, cookies and your rights.',
     blocks:[
@@ -99,6 +100,7 @@ export const contentPages:Record<string,ContentPage>={
         'Editgoo displays the results in your browser. The speed test does not send your measurements or your IP address to Editgoo for storage.'
       ],link:{href:'https://www.measurementlab.net/privacy/',label:'M-Lab Privacy Policy'}},
       {heading:'Account information',paragraphs:['Accounts are optional. If you register, we store the following in our MySQL database:'],list:['Your name and email address.','Your password as a salted scrypt hash, never as plain text.','A hashed session token and its expiry date while you are signed in.','Your plan (currently the free plan).','While signed in, a record of completed tools: the tool name, a status and a timestamp. File names and file contents are never recorded.']},
+      {heading:'Pricing preview and billing',paragraphs:['The pricing preview does not collect payment details or start a subscription. If a paid checkout is introduced, we will identify the payment processor and explain how it handles billing information before purchases become available.']},
       {heading:'Contact messages',paragraphs:['When you use the contact form, we store your name, email address and message in our database so we can reply.']},
       {heading:'Technical and security information',paragraphs:['To limit abuse, our server briefly keeps your IP address in memory when you sign in, register, send a message or use server background removal. Like most websites, our hosting infrastructure may also record standard request logs, such as IP address, browser type, requested page and time, for security and troubleshooting.']},
       {heading:'Cookies and browser storage',paragraphs:['We use one essential sign-in cookie, plus local storage and cache storage on your device for saved tools and AI models. The Cookie Policy has the details.']},
@@ -114,7 +116,7 @@ export const contentPages:Record<string,ContentPage>={
       {heading:'Changes to this policy',paragraphs:['If we change how we handle information, we will update this page and the date at the top.']},
     ]},
   terms:{
-    eyebrow:'TERMS AND CONDITIONS',title:'Terms and Conditions.',metaTitle:'Terms and Conditions',updated:POLICY_UPDATED,
+    eyebrow:'TERMS AND CONDITIONS',title:'Terms and Conditions.',metaTitle:'Terms and Conditions',updated:'19 December 2026',
     subtitle:'The rules for using Editgoo and its online tools.',
     description:'The terms and conditions for using Editgoo, including acceptable use, your files, accounts, output accuracy and limitations.',
     blocks:[
@@ -124,9 +126,21 @@ export const contentPages:Record<string,ContentPage>={
       {heading:'Acceptable use',paragraphs:['You must not:'],list:['Use Editgoo for anything illegal, or to process content you have no right to use.','Try to disrupt, overload or gain unauthorised access to the service or other users\' accounts.','Use automated means to scrape the website or use the tools at a volume that harms the service.']},
       {heading:'Accounts',paragraphs:['Give accurate information when you register and keep your password secure. You are responsible for activity on your account. We may suspend or close accounts that break these terms.']},
       {heading:'Check your results',paragraphs:['File conversion and editing can change formatting, fonts, images, metadata or structure, and each tool lists its known limitations. Always review results before relying on them, and keep your original files.']},
+      {heading:'Planned subscriptions',paragraphs:['The pricing page shows proposed monthly and three-month plans. The preview does not create a subscription or initiate payment. If checkout becomes available, you will need an account and will see the total price, renewal interval and cancellation terms before confirming a purchase. Existing memberships follow the terms under which they were issued.'],link:{href:'/refund-policy',label:'Cancellation and refund policy'}},
       {heading:'No warranty',paragraphs:['Editgoo is provided "as is" and "as available", without warranties of any kind, to the extent permitted by law. We do not guarantee that every tool will work with every file or that the service will be uninterrupted.']},
       {heading:'Limitation of liability',paragraphs:['To the extent permitted by law, the operator of Editgoo is not liable for indirect or consequential losses, or for loss of data or files, arising from your use of the service. Nothing in these terms limits liability that cannot be limited by law.']},
       {heading:'Changes and contact',paragraphs:[`We may update these terms; the date at the top shows the latest version. For questions, ${contactRoute}.`]},
+    ]},
+  'refund-policy':{
+    eyebrow:'BILLING SUPPORT',title:'Refund Policy',metaTitle:'Refund Policy',updated:'19 December 2026',
+    subtitle:'Cancellation, renewals and refund support for Editgoo memberships.',
+    description:'Find cancellation and refund information for Editgoo memberships and where to get billing support.',
+    blocks:[
+      {heading:'Pricing preview',paragraphs:['The public pricing page previews recurring subscriptions. It does not create a charge or start a subscription. If you already have a charge, check your receipt to identify the seller and the terms that apply.']},
+      {heading:'Cancellation and renewal',paragraphs:['For a recurring purchase, follow the subscription management instructions in your receipt before renewal to prevent the next charge. Cancellation and a refund are separate requests.']},
+      {heading:'Refund eligibility',paragraphs:['Eligibility depends on the purchase, the applicable terms and your legal rights. If Paddle checkout becomes available, Paddle’s published refund policy applies to transactions Paddle processes. Mandatory consumer rights apply.'],link:{href:'https://www.paddle.com/legal/refund-policy',label:'Paddle refund policy'}},
+      {heading:'Request billing help',paragraphs:['For a Paddle charge, have your order reference ready and use Paddle Buyer Support. For other Editgoo billing questions use the contact form. Keep passwords and card details out of support messages.'],link:{href:'https://paddle.net/',label:'Paddle Buyer Support'}},
+      {heading:'Contact Editgoo',paragraphs:['Use the contact form for help locating the right support channel.'],link:{href:'/contact',label:'Contact Editgoo'}},
     ]},
 };
 

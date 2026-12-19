@@ -1,4 +1,16 @@
 import {NextResponse,type NextRequest} from 'next/server';
+import {prefersMarkdown} from './lib/markdown-accept';
+import {directoryTools} from './lib/directory';
+import {guides} from './lib/guides';
+import {catalogSections,contentPages} from './lib/site-pages';
+
+const markdownPaths=new Set([
+  '/','/tools','/blog','/pricing',
+  ...Object.keys(contentPages).map(key=>'/'+key),
+  ...Object.keys(catalogSections).map(key=>'/'+key),
+  ...directoryTools.map(tool=>tool.path),
+  ...guides.map(guide=>'/guides/'+guide.slug),
+]);
 
 // Vulnerability scanners probe these paths constantly. Answer with a cheap 404 before they reach
 // the dynamic [section] route, so they never trigger page rendering or fill the ISR cache.
@@ -10,7 +22,13 @@ export function middleware(request:NextRequest){
   if(PROBE_PREFIX.test(path)||PROBE_EXTENSION.test(path)){
     return new NextResponse('Not found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
   }
-  return NextResponse.next();
+  if(!markdownPaths.has(path))return NextResponse.next();
+  if(request.method==='GET'&&!request.headers.has('rsc')&&!request.headers.has('next-router-state-tree')&&prefersMarkdown(request.headers.get('accept'))){
+    const route=new URL('/api/public-markdown',request.url);
+    route.searchParams.set('path',path);
+    return NextResponse.rewrite(route,{headers:{Vary:'Accept'}});
+  }
+  return NextResponse.next({headers:{'X-Editgoo-Negotiated':'1'}});
 }
 
 export const config={

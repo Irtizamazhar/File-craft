@@ -19,6 +19,7 @@ import {
 const organization={
   '@context':'https://schema.org','@type':'Organization','@id':editgooOrganizationId,
   name:'Editgoo',url:editgooUrl,logo:editgooUrl+'/brand/editgoo-logo-square.png',
+  description:'Online tools to edit, organize, compress and convert PDFs, images and documents.',
   ...(officialContactEmail ? {email:officialContactEmail} : {}),
   ...(officialBusinessTelephone ? {telephone:officialBusinessTelephone} : {}),
   ...(officialBusinessAddress ? {address:{'@type':'PostalAddress',...officialBusinessAddress}} : {}),
@@ -26,6 +27,7 @@ const organization={
   contactPoint:{
     '@type':'ContactPoint',contactType:'customer support',url:editgooUrl+'/contact',
     ...(officialContactEmail ? {email:officialContactEmail} : {}),
+    ...(officialBusinessTelephone ? {telephone:officialBusinessTelephone} : {}),
   },
 };
 

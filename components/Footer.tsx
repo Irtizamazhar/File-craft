@@ -9,7 +9,7 @@ const navigation=[
   {title:'Product',links:[['Features','/features'],['Pricing','/pricing'],['Edit PDF','/edit-pdf'],['Remove Background','/remove-background']]},
   {title:'Resources',links:[['Help and how it works','/help'],['Helpful guides','/blog'],['Frequently asked questions','/faq']]},
   {title:'Company',links:[['About Editgoo','/about'],['Contact us','/contact'],['Security','/security']]},
-  {title:'Legal',links:[['Privacy Policy','/privacy'],['Terms and Conditions','/terms'],['Cookie Policy','/cookies']]},
+  {title:'Legal',links:[['Privacy Policy','/privacy'],['Terms and Conditions','/terms'],['Refund Policy','/refund-policy'],['Cookie Policy','/cookies']]},
 ];
 
 export default function Footer(){

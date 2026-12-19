@@ -1,6 +1,6 @@
 import {expect,test} from '@playwright/test';
 
-for(const path of ['/','/pricing']){
+for(const path of ['/']){
   test(`shows only the free offer and contact option on ${path}`,async({page})=>{
     await page.route('**/api/plans',route=>route.fulfill({json:{
       plans:[
@@ -43,3 +43,24 @@ for(const path of ['/','/pricing']){
     await expect(page.getByRole('button',{name:'Send message'})).toBeEnabled();
   });
 }
+
+test('the pricing page previews both billing intervals without checkout',async({page})=>{
+  const billingRequests:string[]=[];
+  page.on('request',request=>{
+    if(new URL(request.url()).pathname.startsWith('/api/billing/'))billingRequests.push(request.url());
+  });
+  await page.goto('/pricing');
+  const pricing=page.locator('.pricing-page');
+  const cards=pricing.locator('.pricing-card');
+  await expect(cards).toHaveCount(3);
+  await expect(cards.nth(0)).toContainText('$0');
+  await expect(cards.nth(1)).toContainText('$3.99');
+  await expect(cards.nth(2)).toContainText('$9.99');
+  await pricing.getByRole('radio',{name:'3 Months'}).check();
+  await expect(cards.nth(1)).toContainText('$9.99');
+  await expect(cards.nth(2)).toContainText('$24.99');
+  await expect(pricing.getByText('Upcoming plan. Features and checkout are unavailable.')).toHaveCount(2);
+  await expect(pricing.getByRole('link',{name:'Refund Policy'})).toHaveAttribute('href','/refund-policy');
+  await expect(pricing.getByRole('button',{name:/subscribe|buy|checkout/i})).toHaveCount(0);
+  expect(billingRequests).toEqual([]);
+});

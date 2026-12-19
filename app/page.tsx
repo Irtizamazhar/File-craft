@@ -14,9 +14,11 @@ import {guides} from '@/lib/guides';
 import JsonLd from '@/components/JsonLd';
 import {editgooOrganizationId,editgooWebSiteId} from '@/lib/seo';
 import {siteUrl} from '@/lib/site';
+import HomeWebMcp from '@/components/HomeWebMcp';
+import {homeDescription} from '@/lib/site-pages';
 
 export const metadata={
-  description:'Edit and organize PDFs, remove image backgrounds, compress files and convert Office documents and images with Editgoo’s free online tools. Most tools run in your browser.',
+  description:homeDescription,
   alternates:{canonical:'/'}
 };
 
@@ -63,6 +65,7 @@ export default function Home(){
       featuredList,
     ]}/>
     <div className="announcement"><Sparkles size={17}/> Your documents, simplified</div>
+    <HomeWebMcp/>
     <section className="hero reference-hero">
       <div className="container hero-grid">
         <div className="hero-content">

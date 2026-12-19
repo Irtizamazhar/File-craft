@@ -1,5 +1,6 @@
 import {expect,test} from '@playwright/test';
 import {PDFDocument} from 'pdf-lib';
+import {directoryTools,inDirectoryCategory} from '../../lib/directory';
 
 test('homepage category links open the matching directory collection',async({page})=>{
   await page.goto('/');
@@ -18,7 +19,10 @@ test('homepage category links open the matching directory collection',async({pag
 test('directory filters fit 320 px and the sheet returns keyboard focus',async({page})=>{
   await page.setViewportSize({width:320,height:720});
   await page.goto('/tools?category=Images');
-  await expect(page.locator('.directory-grid .directory-tool-card')).toHaveCount(12);
+  const imagePaths=directoryTools.filter(tool=>inDirectoryCategory(tool,'Images')).map(tool=>tool.path).sort();
+  const cards=page.locator('.directory-grid .directory-tool-card');
+  await expect(cards).toHaveCount(imagePaths.length);
+  expect((await cards.evaluateAll(elements=>elements.map(element=>element.getAttribute('href')))).sort()).toEqual(imagePaths);
   const trigger=page.getByRole('button',{name:'Categories',exact:true});
   await trigger.click();
   await expect(page.getByRole('dialog')).toBeVisible();

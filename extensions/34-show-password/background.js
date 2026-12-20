@@ -1,5 +1,6 @@
 /* Editgoo Show Password – service worker: keyboard shortcut + "always on" content scripts for granted sites. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/site-access.js', 'js/actions.js');
 
 // Sites where the user turned "always on" get the content script (eye buttons only; nothing is revealed on its own).

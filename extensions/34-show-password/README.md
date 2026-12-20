@@ -24,11 +24,15 @@ Show password fields as plain text with one click or a small eye button, then hi
 | `scripting` | Adds the small script that switches password fields between hidden and visible. |
 | `storage` | Saves your options (eye buttons, auto-hide) on this device. |
 | Optional: access to a site / all sites | Asked only when you turn on "always on", so the eye buttons appear without clicking the icon. You can turn it off at any time. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
+| `alarms` | Repeats the account check about every 30 minutes, so the extension stops after you sign out. |
 
 Not accessed: the extension never reads the text typed into any field, never reads your saved passwords, and never sees pages unless you click the icon, press the shortcut, or turned on "always on" for that site.
 
 ## Privacy
 Everything runs on your device. The extension does not read, collect, store or send passwords or any other page content, and it has no analytics or tracking. Only your options are stored, with `chrome.storage.local`. Fields are switched back to hidden before a form is sent (option on by default) and always when you leave the page, so Chrome never treats a password as normal text when the form is submitted.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Chrome does not allow extensions on `chrome://` pages, other extensions, or the Chrome Web Store. Local files need "Allow access to file URLs" in `chrome://extensions`.

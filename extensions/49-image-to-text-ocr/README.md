@@ -25,11 +25,14 @@ Image to text OCR that reads text from any part of a web page or an image file, 
 | `activeTab` | Lets the extension capture the current tab, only after you click its icon. |
 | `scripting` | Shows the drag-to-select box on the page when you choose "Select text on this page". |
 | `storage` | Remembers your languages and options on this device. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension cannot see any site until you click its icon. It reads only the area you select, as an image. It does not read page text, form data or browsing history. The extension pages use `'wasm-unsafe-eval'` in their content security policy only to run the bundled Tesseract WebAssembly engine. No remote code is loaded.
 
 ## Privacy
-Images and text never leave your computer. No server, no account, no analytics. A selected area is passed to the OCR page through the browser's local database (IndexedDB) and deleted as soon as the OCR page has loaded it. If the page never opens, a later capture deletes it once it is more than 24 hours old. Images you open or paste stay in that tab's memory only.
+Images and text never leave your computer. No analytics. A selected area is passed to the OCR page through the browser's local database (IndexedDB) and deleted as soon as the OCR page has loaded it. If the page never opens, a later capture deletes it once it is more than 24 hours old. Images you open or paste stay in that tab's memory only.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - OCR is never perfect. Results are best for clear, horizontal printed text with good contrast. Handwriting, decorative fonts, very small or blurry text, text on busy backgrounds and rotated text often come out wrong. Check the result before you use it.

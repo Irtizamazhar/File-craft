@@ -32,11 +32,15 @@ Highlight text on any web page in five colours, add notes, find highlights again
 | `storage` | Saves your highlights and settings on this device (`chrome.storage.local`). |
 | `contextMenus` | Adds **Highlight with Editgoo** to the right-click menu when text is selected. |
 | Optional: access to a site or all sites (`<all_urls>`, asked only when you switch on automatic restore) | Lets saved highlights come back by themselves when you open those pages. Switch it off at any time; the access is then removed. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
+| `alarms` | Repeats the account check about every 30 minutes, so the extension stops after you sign out. |
 
 The extension does not read your history, cookies, passwords or form fields. On a page it only stores the text you highlight (plus up to 32 characters before and after it, to find it again), the page address and the page title.
 
 ## Privacy
-Highlights, notes, page addresses and titles are stored only on this device with `chrome.storage.local`. Nothing is uploaded or shared, there is no account, no analytics and no tracking. Exports are normal file downloads.
+Highlights, notes, page addresses and titles are stored only on this device with `chrome.storage.local`. Nothing is uploaded or shared, there are no analytics and no tracking. Exports are normal file downloads.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Highlights are found again by their text. If the page text changes (edited article, different language, content that loads much later), a highlight can be "Not found on this page"; it is kept, and you can delete it from the popup. The page is searched again 1.5 and 4 seconds after it is restored for content that loads late.

@@ -24,11 +24,14 @@ Session Manager saves your tabs and windows as named sessions, auto-saves them a
 | `tabGroups` | Saves and recreates tab group names and colours. |
 | `storage`, `unlimitedStorage` | Keeps your sessions and auto-saves on this device, without the normal 10 MB limit for people with many tabs. |
 | `alarms` | Runs the periodic auto-save. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension does not read page content, cookies, form data or your browsing history, and it injects nothing into web pages. Private (incognito) windows are never saved.
 
 ## Privacy
-Everything runs on your device. The extension does not collect, send or sell any data, and it has no analytics or tracking. Sessions are stored locally with `chrome.storage.local`; exports are files you save yourself.
+Everything runs on your device. The extension does not sell data and sends nothing except the account check below, and it has no analytics or tracking. Sessions are stored locally with `chrome.storage.local`; exports are files you save yourself.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Restored tabs load as fresh pages: back history, scroll position and typed form text are not restored.

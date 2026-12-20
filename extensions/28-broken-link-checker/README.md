@@ -25,11 +25,14 @@ Broken link checker that tests every link on a page, finds dead and redirected l
 | `scripting` | Runs the read-only script that collects the links in that tab. |
 | `storage` | Keeps the "Also check images" choice, and passes the link list to the report tab (session storage, cleared when the browser closes). |
 | Optional: access to all sites (`<all_urls>`) | Asked only when you click "Allow checking all sites" (or "Only this site"). It lets the report read the status code and redirect of each link you check. You can turn it off again in the popup or in Chrome's extension settings. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 Without the optional access the extension still works, but Chrome hides status codes from other sites (see Known limitations). The extension never reads the content of the checked pages, other tabs, your history or your cookies.
 
 ## Privacy
-Checks are made from your browser directly to the linked addresses, without cookies (`credentials: 'omit'`), and only for links on the page you choose to check. Nothing is sent to Editgoo or anyone else; there is no server, no analytics and no tracking. The link list lives in session storage until the browser is closed; exported reports are saved only where you choose.
+Checks are made from your browser directly to the linked addresses, without cookies (`credentials: 'omit'`), and only for links on the page you choose to check. Nothing is sent to Editgoo or anyone else; there are no analytics and no tracking. The link list lives in session storage until the browser is closed; exported reports are saved only where you choose.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Without access to a site, Chrome only lets the extension know whether the server answered ("Reachable, status hidden") or not (network error). A missing page (404) on such a site looks reachable. Allow access for exact results.

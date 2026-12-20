@@ -1,6 +1,7 @@
 /* Form Recovery service worker: registers the autosave page script for the sites you allowed, shows how many texts
    are saved for a page on the toolbar icon, and removes old text (after the days you chose, 500 entries at most). */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/site-access.js');
 
 const DAY = 86400000;

@@ -21,11 +21,14 @@ Password generator that creates strong, random passwords on your device, with le
 | Permission | Why it is needed |
 |---|---|
 | `storage` | Remembers your settings (length, character types, options) on this device. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension cannot read or change any web page, does not see your browsing, and has no access to your saved passwords.
 
 ## Privacy
-Passwords are created on your device with the browser's cryptographic random number generator (`crypto.getRandomValues`, with rejection sampling so every character is equally likely). Generated passwords are never saved, logged or sent anywhere: only your settings are stored with `chrome.storage.local`. The extension makes no network requests and has no analytics or tracking.
+Passwords are created on your device with the browser's cryptographic random number generator (`crypto.getRandomValues`, with rejection sampling so every character is equally likely). Generated passwords are never saved, logged or sent anywhere: only your settings are stored with `chrome.storage.local`. The extension makes no network requests except the account check below and has no analytics or tracking.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - The extension does not fill passwords into pages and does not store them; use your browser's or a dedicated password manager to save them.

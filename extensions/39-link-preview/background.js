@@ -1,4 +1,5 @@
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 /* Link Preview service worker: fetches link targets for the hover cards.
    - Never as the logged-in user: credentials 'omit' (no cookies sent or stored), so hovering "log out" or "delete"
      links cannot change anything on that site. Only GET/HEAD requests, 8 s timeout, at most 512 KB of HTML read.

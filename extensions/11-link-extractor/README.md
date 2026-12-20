@@ -24,11 +24,15 @@ Link extractor that lists every link on a page, filters internal and external li
 |---|---|
 | `activeTab` | Lets the extension read the page you are on, only after you click its toolbar icon, and only for that tab. |
 | `scripting` | Runs the small link-reading script in that tab when you open the popup. The script only reads links; it changes nothing on the page. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
+| `storage` | Remembers the result of the account check on this device. |
 
 The extension does not read other tabs, your browsing history, cookies, form fields or passwords. It has no access to any site until you click its icon on that site.
 
 ## Privacy
-Everything runs on your device. The links are read from the page into the popup and are not stored or sent anywhere. The extension has no analytics or tracking and makes no network requests of its own (opening a link you click opens it in a new tab, as usual).
+Everything runs on your device. The links are read from the page into the popup and are not stored or sent anywhere. The extension has no analytics or tracking and makes no network requests except the account check below (opening a link you click opens it in a new tab, as usual).
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Chrome does not allow extensions on `chrome://` pages, other extensions, or the Chrome Web Store. Local `file://` pages work only if you turn on "Allow access to file URLs" for the extension.

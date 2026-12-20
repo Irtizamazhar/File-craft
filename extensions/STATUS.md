@@ -1,7 +1,18 @@
 # Editgoo Chrome extensions – status
 
-Last updated: 2026-12-12. All 50 folders are in this directory. The numbers below come from real runs of
+Last updated: 2026-12-20. All 50 folders and `all-in-one` are in this directory. The numbers below come from real runs of
 `node scripts/validate.mjs` and `node scripts/test-all.mjs` (results in `_shared/tests/results.json`).
+
+## Release 1.1.0: free with an Editgoo account (2026-12-20)
+- Every extension and All-in-One now checks the Editgoo account (`_shared/ui/account.js`). They are free. Nothing is published in the Chrome Web Store yet.
+- The 51 ZIP packages in `dist/` were unzipped and tested in Chromium (headless):
+  - **Account check, 51 of 51 passed:** locked when signed out, locked until activated, opens the activation page, works after activation, keeps working when Editgoo cannot be reached, locks again after sign-out, page scripts and network rules are removed and restored, sends nothing except its name, whether it is in use and the sign-in cookie.
+  - **Main function, 51 of 51 passed:** each extension did its main job once. 02, 16, 19, 27, 35 and 50 were also checked after sign-out.
+  - All-in-One was tested with a real sign-in on the website's production build.
+- Not tested: Chrome's own permission dialogs (the tests grant site access up front), clicks on Chrome's native menus (their handlers are called), 09 with real captured tab audio, 42 with a real voice (the text given to the speech engine is checked), 27 and 50 on the real YouTube and WhatsApp websites.
+- Pages that were already open when you sign out can keep their changes until you reload them.
+
+The sections below describe version 1.0.0.
 
 **Summary:** 50 complete, 0 partial, 0 skipped.
 

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Editgoo All-in-One – Text, PDF, Image & QR Tools",
+  "short_name": "Editgoo All-in-One",
+  "description": "Text, unit, password, QR code, screenshot, image and PDF rotation tools in one popup, working on your device.",
+  "version": "1.1.0",
+  "minimum_chrome_version": "120",
+  "author": "Editgoo",
+  "homepage_url": "https://www.editgoo.com/",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Editgoo All-in-One",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://www.editgoo.com/*"]
+}

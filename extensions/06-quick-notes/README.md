@@ -26,11 +26,14 @@ Quick notes in your browser: a simple notepad with tags, search, pinned notes an
 | `storage` | Saves your notes on this device (`chrome.storage.local`). |
 | `unlimitedStorage` | Lets you keep many or long notes without hitting the default storage quota. |
 | `contextMenus` | Adds the "Add selection to Quick Notes" item to the right-click menu. Chrome passes only the selected text and the page address to the extension. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
-The extension has no host permissions and does not read or change web pages. It does not access your tabs, history or cookies.
+The extension has no access to other sites and does not read or change web pages. It does not access your tabs, history or cookies.
 
 ## Privacy
-Everything stays on your device. Notes are stored with `chrome.storage.local` and are never uploaded, synced to a server or shared. The extension has no analytics, no tracking and makes no network requests. Exports are normal file downloads that you save yourself.
+Everything stays on your device. Notes are stored with `chrome.storage.local` and are never uploaded, synced to a server or shared. The extension has no analytics, no tracking and makes no network requests except the account check below. Exports are normal file downloads that you save yourself.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Notes are stored in this Chrome profile only. They are not synced between computers; use export to make a copy. Uninstalling the extension deletes the notes.

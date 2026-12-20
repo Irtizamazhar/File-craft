@@ -25,11 +25,14 @@ Text to speech that reads web pages or selected text aloud with Chrome voices, a
 | `scripting` | Reads the page or selected text in that tab and draws the highlight. |
 | `contextMenus` | Adds **Read aloud** to the right-click menu for selected text. |
 | `storage` | Remembers your voice settings (local) and the current reading position (session only). |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension cannot see other tabs or your browsing history.
 
 ## Privacy
-Editgoo does not collect, send or sell any data and has no analytics or tracking. The text is passed only to Chrome's speech engine. Note: some voices marked "(online)" in the list are provided by Google or your system vendor and may process the text on their servers; choose a voice without "(online)" to keep everything on your device.
+Editgoo does not sell data and sends nothing except the account check below and has no analytics or tracking. The text is passed only to Chrome's speech engine. Note: some voices marked "(online)" in the list are provided by Google or your system vendor and may process the text on their servers; choose a voice without "(online)" to keep everything on your device.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Available voices depend on your operating system and Chrome; some systems have only one voice or none.

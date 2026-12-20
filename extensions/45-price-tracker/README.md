@@ -27,11 +27,14 @@ Price tracker that checks product pages on a schedule, keeps a price history and
 | `notifications` | Price drop and target price alerts. |
 | `offscreen` | Reads the price from the downloaded product page in a hidden extension page (Chrome's HTML parser); the page's own scripts never run. |
 | Optional: access to the shop's site | Asked per site when you track a product there (for example `https://shop.example.com/*`). Needed to download that product page for the scheduled checks. Never asked for sites you do not track. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension does not read other pages, your browsing history, cookies, accounts or payment details.
 
 ## Privacy
-Checks download only the product pages you chose, directly from the shop, without your cookies (so you are not logged in). The prices, titles and addresses of tracked products are stored only in `chrome.storage.local` on this device. Nothing is sent to Editgoo or anyone else; there is no server, no analytics and no tracking.
+Checks download only the product pages you chose, directly from the shop, without your cookies (so you are not logged in). The prices, titles and addresses of tracked products are stored only in `chrome.storage.local` on this device. Nothing is sent to Editgoo or anyone else; there are no analytics and no tracking.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Websites that cannot be monitored reliably: shops that build the price with JavaScript after the page loads (the downloaded HTML has no price), shops that need a login or show prices only to members, shops with bot protection or captchas (many large marketplaces block automated requests and answer 403, 429 or a challenge page), and prices that depend on your location, cart, variant or currency choice. For these the product shows "Couldn't read the price" or the site's error.

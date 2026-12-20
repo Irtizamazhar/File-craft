@@ -1,5 +1,6 @@
 /* Editgoo Case Converter – service worker: right-click menu "Convert case" on selections and text fields. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/convert.js');
 
 const PARENT_ID = 'eg-case';

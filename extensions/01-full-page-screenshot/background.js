@@ -1,4 +1,5 @@
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 // Editgoo Screenshot service worker: visible / area / full-page capture, stitching on an OffscreenCanvas, hand-off to
 // the editor through IndexedDB. Works only on the tab you invoked it on (activeTab: toolbar click or shortcut).
 importScripts('js/idb.js');

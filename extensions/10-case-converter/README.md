@@ -29,11 +29,14 @@ Case converter for any text: switch to UPPERCASE, lowercase, Title Case, Sentenc
 | `activeTab` | Lets the extension work on the current tab only after you click its icon or its menu item. |
 | `scripting` | Runs the small converter in that tab to read the selected text and replace it. |
 | `storage` | Keeps the text in the popup while the browser is open (`chrome.storage.session`, cleared when Chrome closes). |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension has no access to any site until you use it, does not read your browsing history, and never reads password fields.
 
 ## Privacy
-Everything runs on your device. The extension does not collect, send or sell any data and has no analytics or tracking. Your text is only kept in session storage on this computer and is removed when the browser closes.
+Everything runs on your device. The extension does not sell data and sends nothing except the account check below and has no analytics or tracking. Your text is only kept in session storage on this computer and is removed when the browser closes.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Chrome does not allow extensions on `chrome://` pages, other extensions, the Chrome Web Store or the built-in PDF viewer, so the right-click menu does nothing there.

@@ -24,11 +24,14 @@ Text compare tool that finds the differences between two texts and highlights ad
 | Permission | Why it is needed |
 |---|---|
 | `storage` | Remembers your last two texts and options on this device so you can continue later. **Clear** removes the saved texts. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension does not access any website, tab or browsing data.
 
 ## Privacy
-Everything runs on your device. The extension does not collect, send or sell any data and has no analytics or tracking. Your texts are stored only in this browser's local extension storage.
+Everything runs on your device. The extension does not sell data and sends nothing except the account check below and has no analytics or tracking. Your texts are stored only in this browser's local extension storage.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Very large or completely different texts can take long to compare; after a few seconds the tool stops and suggests comparing by lines or in smaller parts. Texts over 300,000 characters are compared only when you click **Compare**.

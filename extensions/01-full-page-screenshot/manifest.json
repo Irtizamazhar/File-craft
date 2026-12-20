@@ -3,7 +3,7 @@
   "name": "Full Page Screenshot – Screen Capture & Editor",
   "short_name": "Editgoo Screenshot",
   "description": "Full page screenshot tool: capture the visible screen, a selected area or the whole page, mark it up and save as PNG, JPG or PDF.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,11 +13,29 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
+  "background": {
+    "service_worker": "background.js"
+  },
   "permissions": ["activeTab", "scripting", "storage"],
   "commands": {
-    "capture-visible": { "suggested_key": { "default": "Alt+Shift+1" }, "description": "Capture the visible part of the page" },
-    "capture-area": { "suggested_key": { "default": "Alt+Shift+2" }, "description": "Select an area to capture" },
-    "capture-full": { "suggested_key": { "default": "Alt+Shift+3" }, "description": "Capture the whole page" }
-  }
+    "capture-visible": {
+      "suggested_key": {
+        "default": "Alt+Shift+1"
+      },
+      "description": "Capture the visible part of the page"
+    },
+    "capture-area": {
+      "suggested_key": {
+        "default": "Alt+Shift+2"
+      },
+      "description": "Select an area to capture"
+    },
+    "capture-full": {
+      "suggested_key": {
+        "default": "Alt+Shift+3"
+      },
+      "description": "Capture the whole page"
+    }
+  },
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

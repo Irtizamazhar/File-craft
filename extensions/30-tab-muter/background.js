@@ -1,6 +1,7 @@
 /* Editgoo Tab Muter – service worker: keyboard shortcuts, badge with the number of tabs playing sound,
    and optional auto-mute for newly opened tabs (with an allow list of sites). */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/muter.js');
 
 const OWN_ID = chrome.runtime.id;

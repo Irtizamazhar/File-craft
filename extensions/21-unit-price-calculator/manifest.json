@@ -3,7 +3,7 @@
   "name": "Unit Price Calculator – Compare Prices per Unit",
   "short_name": "Editgoo Unit Price",
   "description": "Unit price calculator that compares products by price per kg, litre or item, with prices read from shop pages or typed in.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,5 +13,6 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "permissions": ["activeTab", "scripting", "storage"]
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

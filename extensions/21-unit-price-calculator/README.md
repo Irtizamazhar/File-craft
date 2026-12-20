@@ -24,11 +24,14 @@ Unit price calculator that compares products by price per kg, litre or item, wit
 | `activeTab` | Lets the extension read the shop page you are on, only when you click "Add from this page" after opening the popup. |
 | `scripting` | Runs the read-only script that finds the product name, price and size on that page. |
 | `storage` | Keeps your comparison table on this device. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension does not read other tabs, your browsing history, cookies, accounts or payment details, and it does not run on any site by itself.
 
 ## Privacy
 Everything runs on your device. The products you add (name, price, size and the page address) are stored only in `chrome.storage.local` and are never sent anywhere. No analytics, no tracking.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Shop pages are built in many different ways. When a price or size cannot be found, or the wrong one is picked, correct it in the form before adding.

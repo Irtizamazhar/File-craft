@@ -1,4 +1,5 @@
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 /* Dark Mode service worker.
    Registers the content script at document_start for every host the user allowed (one site or all sites, optional
    host permissions), minus the sites the user turned off (excludeMatches), so dark pages load without a white flash.

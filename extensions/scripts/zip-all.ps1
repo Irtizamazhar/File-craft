@@ -14,12 +14,12 @@ $root = Split-Path -Parent $PSScriptRoot
 $dist = Join-Path $root 'dist'
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
 
-$folders = Get-ChildItem -LiteralPath $root -Directory | Where-Object { $_.Name -match '^\d\d-' } | Sort-Object Name
+$folders = Get-ChildItem -LiteralPath $root -Directory | Where-Object { $_.Name -match '^\d\d-' -or $_.Name -eq 'all-in-one' } | Sort-Object Name
 if ($Only -and $Only.Count -gt 0) {
   $folders = $folders | Where-Object { $name = $_.Name; ($Only | Where-Object { $name -eq $_ -or $name.StartsWith(($_.PadLeft(2, '0')) + '-') }).Count -gt 0 }
 }
 
-$skip = '(^|/)(_metadata|tests|node_modules|\.git[^/]*)(/|$)|\.map$|(^|/)(Thumbs\.db|desktop\.ini|\.DS_Store)$'
+$skip = '(^|/)(_metadata|tests|node_modules|\.git[^/]*|\.env[^/]*)(/|$)|\.(map|pem|key|pfx|p12)$|(^|/)(Thumbs\.db|desktop\.ini|\.DS_Store)$'
 $made = 0; $failed = 0
 foreach ($folder in $folders) {
   $manifestPath = Join-Path $folder.FullName 'manifest.json'

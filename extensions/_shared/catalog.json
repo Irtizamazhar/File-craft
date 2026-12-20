@@ -50,6 +50,7 @@
     { "n": 47, "folder": "47-form-recovery",           "store": "Form Recovery – Autosave Typed Text",              "short": "Editgoo Form Recovery",    "glyph": "file-clock",        "group": "F" },
     { "n": 48, "folder": "48-cookie-manager",          "store": "Cookie Manager & Tracker Blocker",                 "short": "Editgoo Cookie Manager",   "glyph": "cookie",            "group": "C" },
     { "n": 49, "folder": "49-image-to-text-ocr",       "store": "Image to Text – OCR Text Extractor",               "short": "Editgoo OCR",              "glyph": "scan-text",         "group": "A" },
-    { "n": 50, "folder": "50-whatsapp-privacy-shield", "store": "WhatsApp Privacy Shield – Blur Chats & Media",     "short": "Editgoo Privacy Shield",   "glyph": "eye-off",           "group": "E" }
+    { "n": 50, "folder": "50-whatsapp-privacy-shield", "store": "WhatsApp Privacy Shield – Blur Chats & Media",     "short": "Editgoo Privacy Shield",   "glyph": "eye-off",           "group": "E" },
+    { "n": 51, "folder": "all-in-one",              "store": "Editgoo All-in-One – Text, PDF, Image & QR Tools", "short": "Editgoo All-in-One",      "glyph": "shapes",            "group": "F" }
   ]
 }

@@ -1,6 +1,7 @@
 /* Quick Notes service worker: only the "Add selection to Quick Notes" context-menu item.
    The selected text arrives in info.selectionText, so the extension never reads the page itself. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/notes-core.js');
 
 const MENU_ID = 'qn-add-selection';

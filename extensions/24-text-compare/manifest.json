@@ -3,7 +3,7 @@
   "name": "Text Compare – Find Differences Between Texts",
   "short_name": "Editgoo Text Compare",
   "description": "Text compare tool that finds the differences between two texts and highlights added and removed lines, words or characters.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,5 +13,6 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "permissions": ["storage"]
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

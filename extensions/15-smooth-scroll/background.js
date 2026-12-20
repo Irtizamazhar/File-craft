@@ -1,4 +1,5 @@
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 /* Smooth Scroll service worker.
    - Keeps the content script registered for the sites where the user turned smooth scrolling on (optional host
      permissions) and mirrors "all websites" access into storage (allSites) for the content script.

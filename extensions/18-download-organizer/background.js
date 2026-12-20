@@ -1,5 +1,6 @@
 /* Editgoo Download Organizer – service worker. Suggests a folder + file name for every new download. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/rules.js');
 
 async function getSettings() {

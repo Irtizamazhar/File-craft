@@ -21,11 +21,14 @@ Flashcards with spaced repetition: make cards from selected text, study with SM-
 | `storage` | Saves your decks, cards and study progress on this device. |
 | `unlimitedStorage` | Large decks can exceed the default storage quota. |
 | `contextMenus` | Adds "Make flashcard from selection" to the right-click menu. Chrome passes only the selected text. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
-The extension has no host permissions: it cannot read or change web pages, and it does not access your tabs, history or cookies.
+The extension has no access to other sites: it cannot read or change web pages, and it does not access your tabs, history or cookies.
 
 ## Privacy
-All cards and review history are stored only on this device with `chrome.storage.local`. Nothing is uploaded or shared, there is no account, no analytics and no tracking, and the extension makes no network requests. CSV files are read and written locally.
+All cards and review history are stored only on this device with `chrome.storage.local`. Nothing is uploaded or shared, there are no analytics and no tracking, and the extension makes no network requests except the account check below. CSV files are read and written locally.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Cards are text only (no images or audio, no formatting).

@@ -1,4 +1,5 @@
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 // Context menu: "QR code for this page / link / selected text". The choice is handed to the popup through
 // chrome.storage.session (memory only, cleared when the browser closes), then the popup is opened.
 

@@ -26,11 +26,14 @@ QR code generator for the current page, text, links, Wi-Fi and contacts, with cu
 | `activeTab` | Reads the address and title of the current tab, only when you open the popup or use the right-click menu. |
 | `contextMenus` | Adds the "QR code for this page / link / selected text" items to the right-click menu. |
 | `storage` | Saves your style settings (colours, size, margin, error correction, logo) on this device. The right-click choice is kept in memory only until the popup reads it. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension does not read page content, does not see your browsing history and has no access to other sites.
 
 ## Privacy
-QR codes are created on your device. Nothing you encode – text, links, Wi-Fi passwords or contact details – is stored or sent anywhere; only the style settings and your logo image are saved with `chrome.storage.local`. No network requests, no analytics, no tracking.
+QR codes are created on your device. Nothing you encode – text, links, Wi-Fi passwords or contact details – is stored or sent anywhere; only the style settings and your logo image are saved with `chrome.storage.local`. No network requests except the account check below, no analytics, no tracking.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Chrome does not share the address of some tabs (for example `chrome://` pages); use the URL tab there.

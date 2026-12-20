@@ -4,6 +4,7 @@
       (and switches to the existing one if the new tab was in front). Tabs you navigated from another page are
       never closed, so their back history is never lost. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/dupes.js');
 
 async function getSettings() {

@@ -1,4 +1,5 @@
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 /* Keyword Blocker service worker: keeps the content script registered for the sites the user allowed ("always on"),
    starts it in open tabs right after access is granted, and shows the hidden-post count on the toolbar badge. */
 importScripts('js/site-access.js');

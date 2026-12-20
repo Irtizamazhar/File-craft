@@ -3,7 +3,7 @@
   "name": "Download Organizer – Auto Sort Downloads",
   "short_name": "Editgoo Downloads",
   "description": "Download organizer that auto sorts new downloads into folders by file type or website, with rename rules and a recent list.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,7 +13,13 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "options_ui": { "page": "pages/options.html", "open_in_tab": true },
-  "permissions": ["downloads", "downloads.open", "storage"]
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "pages/options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["downloads", "downloads.open", "storage"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

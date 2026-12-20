@@ -5,6 +5,7 @@
    Before splitting, the original window size/state and the picked tab's position are saved, so Restore can put
    the tab back where it was and give the window its old size. The state lives in chrome.storage.session. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 
 const MIN_RATIO = 0.3;
 const MAX_RATIO = 0.7;

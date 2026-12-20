@@ -3,7 +3,7 @@
   "name": "Video Speed, Loop & Hide Shorts for YouTube",
   "short_name": "Editgoo Video Tools",
   "description": "Video speed control up to 16x, loop, cinema mode, frame screenshots and options to hide Shorts, comments and recommendations.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,13 +13,16 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "permissions": ["storage"],
-  "host_permissions": ["https://www.youtube.com/*"],
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://www.youtube.com/*", "https://www.editgoo.com/*"],
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
       "js": ["content/selectors.js", "content/video-tools.js"],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
 }

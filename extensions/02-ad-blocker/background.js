@@ -1,5 +1,6 @@
 /* Editgoo Ad Blocker – service worker: global pause, per-site allow rules, badge count, optional ad-box hiding. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/site-access.js');
 
 const RULESET = 'ads';

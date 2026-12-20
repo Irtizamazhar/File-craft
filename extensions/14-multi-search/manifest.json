@@ -3,7 +3,7 @@
   "name": "Multi Search – Search Many Sites at Once",
   "short_name": "Editgoo Multi Search",
   "description": "Multi search tool: type one query and open results from several search engines and sites at once, each in its own tab.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,7 +13,12 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "omnibox": { "keyword": "ms" },
-  "permissions": ["storage", "contextMenus"]
+  "background": {
+    "service_worker": "background.js"
+  },
+  "omnibox": {
+    "keyword": "ms"
+  },
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

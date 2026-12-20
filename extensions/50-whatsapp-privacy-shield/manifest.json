@@ -3,7 +3,7 @@
   "name": "WhatsApp Privacy Shield – Blur Chats & Media",
   "short_name": "Editgoo Privacy Shield",
   "description": "Privacy shield for WhatsApp Web: blur chat messages, names, profile photos and media on your screen, and reveal them on hover.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,9 +13,11 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["storage"],
-  "host_permissions": ["https://web.whatsapp.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://web.whatsapp.com/*", "https://www.editgoo.com/*"],
   "content_scripts": [
     {
       "matches": ["https://web.whatsapp.com/*"],
@@ -25,7 +27,9 @@
   ],
   "commands": {
     "toggle-privacy": {
-      "suggested_key": { "default": "Alt+Shift+P" },
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
       "description": "Turn privacy mode on or off"
     }
   }

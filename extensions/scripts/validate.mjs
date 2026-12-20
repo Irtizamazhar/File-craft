@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Validates Editgoo extensions (development only).
-//   node scripts/validate.mjs                 all 50 folders from _shared/catalog.json (missing folders are reported)
+//   node scripts/validate.mjs                 all folders from _shared/catalog.json (missing folders are reported)
 //   node scripts/validate.mjs 07 12-qr-code-generator   only these (number or folder name)
 //   node scripts/validate.mjs --json          machine-readable result on stdout
 // Exit code 1 when any ERROR is found. WARN lines do not fail the run but should be read.
@@ -14,6 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, '_shared', 'catalog.json'), 'utf8')).extensions;
 const sharedBrandCss = fs.readFileSync(path.join(ROOT, '_shared', 'ui', 'brand.css'), 'utf8');
 const sharedUiJs = fs.readFileSync(path.join(ROOT, '_shared', 'ui', 'ui.js'), 'utf8');
+const sharedAccountJs = fs.readFileSync(path.join(ROOT, '_shared', 'ui', 'account.js'), 'utf8').replaceAll('\r\n', '\n');
 
 const args = process.argv.slice(2);
 const asJson = args.includes('--json');
@@ -213,6 +214,16 @@ function validate(entry) {
   }
   if (exists('ui/brand.css') && fs.readFileSync(path.join(dir, 'ui/brand.css'), 'utf8') !== sharedBrandCss) W('ui/brand.css differs from _shared/ui/brand.css (put extension styles in your own CSS file)');
   if (exists('ui/ui.js') && fs.readFileSync(path.join(dir, 'ui/ui.js'), 'utf8') !== sharedUiJs) W('ui/ui.js differs from _shared/ui/ui.js');
+
+  // ---- account check (scripts/release.mjs)
+  const accountJs = sharedAccountJs.replace('__SLUG__', entry.folder).replace('__NAME__', entry.short);
+  if (!exists('ui/account.js') || fs.readFileSync(path.join(dir, 'ui/account.js'), 'utf8').replaceAll('\r\n', '\n') !== accountJs) E('ui/account.js is missing or out of date: run scripts/release.mjs');
+  if (!(m.host_permissions || []).includes('https://www.editgoo.com/*') || !(m.permissions || []).includes('storage')) E('the account check needs host access to https://www.editgoo.com/* and "storage"');
+  if (m.background && !/^(?:\s|\/\*[\s\S]*?\*\/|\/\/.*|'use strict';)*importScripts\('ui\/account\.js'\)/.test(fs.readFileSync(path.join(dir, m.background.service_worker), 'utf8'))) E('the service worker must load ui/account.js first');
+  for (const f of htmlFiles) {
+    if (['offscreen.html', 'pages/blocked.html', 'pages/limit.html'].includes(f.rel)) continue;
+    if (!/^(?:\.\.\/)*ui\/account\.js$/.test(fs.readFileSync(f.full, 'utf8').match(/<script\b[^>]*\bsrc="([^"]+)"/)?.[1] || '')) E(`${f.rel} must load ui/account.js first`);
+  }
 
   // ---- JavaScript
   const jsFiles = files.filter((f) => !f.dir && /\.(m?js)$/i.test(f.name));

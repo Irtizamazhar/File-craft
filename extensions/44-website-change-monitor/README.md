@@ -29,11 +29,14 @@ Website change monitor that checks a page or one section on a schedule and alert
 | `notifications` | Tells you when a watched page or section has changed. |
 | `offscreen` | Reads the text of the downloaded page in a hidden extension page (Chrome's HTML parser); the page's own scripts never run. |
 | Optional: access to the watched site | Asked per site when you add a watch (for example `https://news.example.com/*`). Needed to download that page for the scheduled checks. Never asked for sites you do not watch. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension does not read other pages, your browsing history or your cookies.
 
 ## Privacy
 Everything stays on your device: the watched addresses, snapshots and changes are kept in Chrome's local extension storage and are never sent to Editgoo or anyone else. Checks download the watched page directly from its site, without your cookies (signed out). Only if you tick **Use my login** for a watch does Chrome send that site's cookies with the check, so you see the signed-in version. The extension never reads or stores passwords, form fields or payment details.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Checks download the page's HTML and do not run its JavaScript. Content that a site builds with JavaScript after loading (many shops, dashboards and single-page apps) is not in the downloaded page: whole-page watches then miss it, and section watches report "section not found".

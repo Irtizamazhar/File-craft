@@ -1,6 +1,6 @@
 # Editgoo Chrome extensions
 
-Fifty separate Chrome extensions (Manifest V3, plain HTML/CSS/JavaScript, no build step) published under the Editgoo brand. They live next to the website code but are **not part of the website**: Next.js does not build, serve or deploy anything in this folder.
+Fifty separate Chrome extensions and one All-in-One extension (Manifest V3, plain HTML/CSS/JavaScript, no build step) published under the Editgoo brand. They live next to the website code but are **not part of the website**: Next.js does not build, serve or deploy anything in this folder.
 
 The status, test results and limitations of every extension are in [STATUS.md](STATUS.md).
 
@@ -19,7 +19,9 @@ extensions/
 │   ├── template/        starting point for a new extension
 │   ├── tests/           browser test harness, test pages and one test file per extension
 │   └── tools/           package.json for the development tools (puppeteer-core, sharp, Lucide, library sources)
+├── RELEASE.md           permissions, privacy answers and package list for the Chrome Web Store (generated)
 ├── scripts/
+│   ├── release.mjs      adds the account check to every extension; writes RELEASE.md and the website's catalog
 │   ├── zip-all.cmd      Windows: one ZIP per extension into dist\ (double-click or run)
 │   ├── zip-all.ps1      the PowerShell script behind zip-all.cmd
 │   ├── validate.mjs     checks manifests, files, syntax, remote code, README format
@@ -39,6 +41,9 @@ Each extension folder contains its own `manifest.json`, popup and pages, `backgr
 5. Pin it from the puzzle-piece menu and click its icon.
 
 Repeat for any other extension. After you change files, click the reload arrow on the extension's card. Chrome writes a `_metadata/` folder into extensions that ship a static blocking rule list (for example 02 and 48) when they are loaded unpacked; it is harmless, and the ZIP script leaves it out.
+
+## Account check
+Every extension is free and works while its user is signed in at www.editgoo.com and has activated it at www.editgoo.com/extensions. `_shared/ui/account.js` does this. Edit only that file, then run `node scripts/release.mjs <website folder>`; it copies the file into every extension, keeps manifests and READMEs in step, and writes the website's `lib/extension-catalog.json`.
 
 ## Make the ZIP files for the Chrome Web Store
 - Double-click `scripts\zip-all.cmd`, or run `scripts\zip-all.cmd` in a terminal. Only some: `scripts\zip-all.cmd 01 12 49`.
@@ -60,7 +65,7 @@ The tests load each extension into a temporary copy, start a local test web serv
 1. Run `node scripts/validate.mjs NN` and `node --test _shared/tests/NN-*.test.mjs`.
 2. Run `scripts\zip-all.cmd NN` and upload `dist\NN-…zip` in the Chrome Web Store developer dashboard.
 3. Store listing: name = `manifest.json` name; description = the extension's README (first line + sections); category; screenshots 1280×800; small promo tile 440×280 (optional).
-4. Privacy tab: "does not collect user data"; single purpose = the first line of the README; justify each permission with the README "Permissions" table; no remote code.
+4. Privacy tab: use the answers in [RELEASE.md](RELEASE.md) (the account check sends the Editgoo sign-in cookie to Editgoo); justify each permission with the README "Permissions" table.
 5. Raise `version` in `manifest.json` for every update.
 
 ## How this folder stays out of the website

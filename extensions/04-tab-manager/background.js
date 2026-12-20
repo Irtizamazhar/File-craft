@@ -1,6 +1,7 @@
 /* Editgoo Tab Manager – service worker. Runs the actions that open or focus another window (restoring a saved
    set, moving tabs to a new window): a popup closes as soon as focus leaves it, which would stop the work halfway. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/tabs-core.js');
 
 async function restoreSaved(id, target) {

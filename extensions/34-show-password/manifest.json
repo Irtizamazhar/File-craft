@@ -3,7 +3,7 @@
   "name": "Show Password – Reveal Hidden Passwords",
   "short_name": "Editgoo Show Password",
   "description": "Show password fields as plain text with one click or a small eye button, then hide them again. Nothing is read or saved.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,13 +13,18 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["activeTab", "scripting", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "alarms"],
   "optional_host_permissions": ["<all_urls>"],
   "commands": {
     "toggle-passwords": {
-      "suggested_key": { "default": "Alt+Shift+P" },
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
       "description": "Show or hide all passwords on the current page"
     }
-  }
+  },
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

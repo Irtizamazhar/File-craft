@@ -22,11 +22,14 @@ Scientific calculator with a percentage calculator, a unit converter and calcula
 | Permission | Why it is needed |
 |---|---|
 | `storage` | Saves your calculation history, memory, angle mode and unit choices on this device. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension cannot read or change web pages and does not see your browsing.
 
 ## Privacy
-All calculations run on your device inside the popup. The calculator uses its own expression parser (no `eval`). History and settings are stored with `chrome.storage.local` and never leave your computer. No network requests, no analytics, no tracking.
+All calculations run on your device inside the popup. The calculator uses its own expression parser (no `eval`). History and settings are stored with `chrome.storage.local` and never leave your computer. No network requests except the account check below, no analytics, no tracking.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Real numbers only: no complex numbers, matrices, graphs or equation solving.

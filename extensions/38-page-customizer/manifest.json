@@ -3,7 +3,7 @@
   "name": "Page Customizer – Font Size, Width & Spacing",
   "short_name": "Editgoo Page Customizer",
   "description": "Page customizer for easier reading: change font size, line height, spacing, page width and font on any website, saved per site.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,7 +13,10 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["activeTab", "scripting", "storage"],
-  "optional_host_permissions": ["<all_urls>"]
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "alarms"],
+  "optional_host_permissions": ["<all_urls>"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

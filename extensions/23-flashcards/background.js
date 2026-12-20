@@ -1,6 +1,7 @@
 /* Flashcards service worker: the "Make flashcard from selection" right-click item.
    Chrome passes only the selected text, so the extension never reads the page. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/fc-core.js', 'js/store.js');
 
 const MENU_ID = 'fc-make-card';

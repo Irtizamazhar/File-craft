@@ -3,7 +3,7 @@
   "name": "Dark Mode – Dark Theme for Every Website",
   "short_name": "Editgoo Dark Mode",
   "description": "Dark mode for any website: a comfortable dark theme with brightness and contrast controls, per-site on/off and saved preferences.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,7 +13,10 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["activeTab", "scripting", "storage"],
-  "optional_host_permissions": ["<all_urls>"]
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "alarms"],
+  "optional_host_permissions": ["<all_urls>"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

@@ -24,13 +24,17 @@ Editgoo WhatsApp Privacy Shield is an independent tool. It is not affiliated wit
 ## Permissions
 | Permission | Why it is needed |
 |---|---|
-| Host access to `https://web.whatsapp.com/*` only | Adds the blur styles to WhatsApp Web. The extension does not run on any other website. |
+| Host access to `https://web.whatsapp.com/*` | Adds the blur styles to WhatsApp Web. The extension does not change any other website. |
 | `storage` | Saves your settings (which items to blur, blur strength, reveal mode) on this device. |
 | Keyboard shortcut (`commands` manifest key, not a permission) | Alt+Shift+P turns privacy mode on or off. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
+| `alarms` | Repeats the account check about every 30 minutes, so the extension stops after you sign out. |
 
 ## Privacy
 - The extension works only through local page styling on WhatsApp Web. It never reads, stores, copies or sends your messages, contact names, photos, media or any other content of your chats.
-- No data is collected or transmitted, there are no analytics or tracking, and there is no server. Only your settings are stored, locally with `chrome.storage.local`.
+- There are no analytics or tracking, and nothing is sent except the account check below. Only your settings are stored, locally with `chrome.storage.local`.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## What it does NOT do
 - It does **not** hide your online status, "last seen", typing indicator or read receipts. Those are handled by WhatsApp's servers and can only be changed in WhatsApp's own privacy settings.

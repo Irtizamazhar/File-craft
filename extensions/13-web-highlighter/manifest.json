@@ -3,7 +3,7 @@
   "name": "Web Highlighter – Highlight Text & Save Notes",
   "short_name": "Editgoo Highlighter",
   "description": "Highlight text on any web page in five colours, add notes, find highlights again on your next visit and export them.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,13 +13,18 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus", "alarms"],
   "optional_host_permissions": ["<all_urls>"],
   "commands": {
     "highlight-selection": {
-      "suggested_key": { "default": "Alt+Shift+H" },
+      "suggested_key": {
+        "default": "Alt+Shift+H"
+      },
       "description": "Highlight the selected text"
     }
-  }
+  },
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

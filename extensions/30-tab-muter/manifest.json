@@ -3,31 +3,20 @@
   "name": "Tab Muter – Mute Tabs & Control Sound",
   "short_name": "Editgoo Tab Muter",
   "description": "Tab Muter shows which tabs play sound and lets you mute tabs one by one, mute all but the current tab or auto-mute new tabs.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
-  "icons": {
-    "16": "icons/icon16.png",
-    "32": "icons/icon32.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "action": {
     "default_title": "Editgoo Tab Muter",
     "default_popup": "popup.html",
-    "default_icon": {
-      "16": "icons/icon16.png",
-      "32": "icons/icon32.png"
-    }
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": [
-    "tabs",
-    "storage"
-  ],
+  "permissions": ["tabs", "storage", "alarms"],
   "commands": {
     "toggle-mute": {
       "suggested_key": {
@@ -41,5 +30,6 @@
       },
       "description": "Mute all tabs except the current one"
     }
-  }
+  },
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

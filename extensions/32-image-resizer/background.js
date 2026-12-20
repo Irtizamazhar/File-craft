@@ -1,4 +1,5 @@
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 // Toolbar click opens the resizer page. Right-click on an image → "Resize or compress this image" opens the page
 // with that image. The image address is handed over through chrome.storage.session (memory only).
 const PAGE = 'pages/resizer.html';

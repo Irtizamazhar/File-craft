@@ -26,11 +26,15 @@ Page customizer for easier reading: change font size, line height, spacing, page
 | `scripting` | Adds the small style sheet that applies your settings to that page. |
 | `storage` | Saves your settings for each site on this device. |
 | Optional host access (one site, or all sites) | Asked only when you turn on "Apply automatically". It lets the extension apply your saved settings when the page loads. Without it, nothing runs on pages until you click the icon. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
+| `alarms` | Repeats the account check about every 30 minutes, so the extension stops after you sign out. |
 
 The extension does not read page text, form fields, passwords, cookies or browsing history, and it does not use the `tabs` or `history` permissions. When automatic apply is on, the script on each page only reads the saved settings for that site.
 
 ## Privacy
-Everything runs on your device. The extension does not collect, send or sell any data, and it has no analytics or tracking. Your settings (site name and the values you chose) are stored locally with `chrome.storage.local` and are deleted when you reset them or remove the extension.
+Everything runs on your device. The extension does not sell data and sends nothing except the account check below, and it has no analytics or tracking. Your settings (site name and the values you chose) are stored locally with `chrome.storage.local` and are deleted when you reset them or remove the extension.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Chrome does not allow extensions on `chrome://` pages, other extensions, the Chrome Web Store or (unless you allow it) `file://` pages.

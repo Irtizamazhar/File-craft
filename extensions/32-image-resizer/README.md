@@ -26,11 +26,14 @@ Image resizer and compressor that converts JPG, PNG and WebP on your device, wit
 | `contextMenus` | Adds "Resize or compress this image" to the right-click menu of images. |
 | `storage` | Saves your settings on this device. The address of a right-clicked image is kept in memory only until the resizer opens it. |
 | Optional: access to a website (`optional_host_permissions`) | Only asked for when you right-click an image on a site that does not allow other pages to download its images. You grant it per site; you can remove it at any time in Chrome's extension settings. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension does not read web pages, your browsing history or cookies. It has no access to any site unless you allow it for a right-clicked image.
 
 ## Privacy
 All processing happens on your device with the browser's canvas. Images are never uploaded, stored or shared; they stay in the tab's memory until you close it. Only your settings are saved (`chrome.storage.local`). No analytics, no tracking. Right-clicked images are downloaded from their own site without your cookies.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Animated GIF and WebP files are saved as a single still image (the first frame).

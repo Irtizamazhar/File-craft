@@ -1,6 +1,7 @@
 /* Web Highlighter service worker: right-click menu and keyboard shortcut (both use activeTab), and the registered
    page script for the sites where you turned on automatic restore. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/site-access.js');
 
 const COLORS = [['yellow', 'Yellow'], ['green', 'Green'], ['blue', 'Blue'], ['pink', 'Pink'], ['purple', 'Purple']];

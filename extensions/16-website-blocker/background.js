@@ -1,5 +1,6 @@
 /* Editgoo Website Blocker – service worker: block rules, schedule checks and the Pomodoro timer. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/blocker.js');
 const KEYS = ['sites', 'enabled', 'mode', 'schedule', 'pomo', 'timer'];
 const load = async () => WB.withDefaults(await chrome.storage.local.get(KEYS));

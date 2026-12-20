@@ -2,6 +2,7 @@
    chrome.tts; word and sentence positions are sent to the page so it can highlight them. State is mirrored in
    chrome.storage.session so the popup can show it and a restarted worker can continue. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/chunker.js');
 
 const DEFAULT_SETTINGS = { voiceName: '', rate: 1, pitch: 1, volume: 1 };

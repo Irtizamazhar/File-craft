@@ -1,6 +1,7 @@
 /* Form Filler service worker: the right-click "Fill this form" item and the Alt+Shift+F shortcut.
    Both are user actions, so Chrome grants activeTab for that tab; nothing runs on pages otherwise. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/sensitive.js', 'js/profile-core.js');
 
 const MENU_ID = 'ff-fill';

@@ -23,11 +23,14 @@ Color picker with an eyedropper for any web page, HEX, RGB and HSL codes, colour
 | `activeTab` | Lets the extension work on the current tab only after you click its icon. |
 | `scripting` | Shows the eyedropper bar on the page and reads the page's computed colours for the palette, only when you ask. |
 | `storage` | Saves your colour history (up to 30 colours) on this device. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension has no access to any site until you click its icon, and it does not read text, form data or browsing history.
 
 ## Privacy
-Everything runs on your device. Colours are stored with `chrome.storage.local`; nothing is sent anywhere. No network requests, no analytics, no tracking.
+Everything runs on your device. Colours are stored with `chrome.storage.local`; nothing is sent anywhere. No network requests except the account check below, no analytics, no tracking.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Chrome's eyedropper must be started by a click on the page itself, so the popup closes and the page bar asks for that click. Picking directly from the popup is not offered because the popup closes as soon as you click the page.

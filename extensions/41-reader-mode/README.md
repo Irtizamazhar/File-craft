@@ -24,11 +24,14 @@ Reader mode for distraction-free reading: a clean view of any article with font,
 | `activeTab` | Gives access to the current tab only after you click the icon or use the shortcut. |
 | `scripting` | Runs Readability and draws the reading view in that tab. |
 | `storage` | Remembers your font, size, spacing, width and theme on this device. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The Editgoo logo shown in the reading view is listed in `web_accessible_resources` so the page can display it. The extension cannot see other tabs or your browsing history.
 
 ## Privacy
-Everything runs on your device. The extension does not collect, send or sell any data and has no analytics or tracking. Only your display preferences are saved, locally.
+Everything runs on your device. The extension does not sell data and sends nothing except the account check below and has no analytics or tracking. Only your display preferences are saved, locally.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Chrome does not allow extensions on `chrome://` pages, other extensions, the Chrome Web Store or the built-in PDF viewer; the icon then shows a red "!" for a few seconds.

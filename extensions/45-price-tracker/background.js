@@ -2,6 +2,7 @@
    A check fetches the product page (no cookies, 20 s timeout) only when the user granted access to that site,
    parses it in an offscreen document (DOMParser) with the same extraction order as the popup, and records the price.
    If the price cannot be read, the item says so instead of storing a wrong number. */
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/price.js');
 const P = self.PriceTools;
 const ALARM = 'price-check';

@@ -23,11 +23,15 @@ Duplicate Tab Closer finds duplicate tabs, closes the extra copies in one click 
 | `tabs` | Reads the address and title of your open tabs to find duplicates, and closes the copies you choose. Tab data never leaves your device. |
 | `storage` | Saves your settings on this device. |
 | `notifications` (optional) | Only asked for when you turn on "Show a notification when this happens". |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
+| `alarms` | Repeats the account check about every 30 minutes, so the extension stops after you sign out. |
 
 The extension does not read page content, cookies, passwords or your browsing history, and it injects nothing into web pages.
 
 ## Privacy
-Everything runs on your device. The extension does not collect, send or sell any data, and it has no analytics or tracking. Settings are stored locally with `chrome.storage.local`; the list of tabs is only kept in memory while the popup is open.
+Everything runs on your device. The extension does not sell data and sends nothing except the account check below, and it has no analytics or tracking. Settings are stored locally with `chrome.storage.local`; the list of tabs is only kept in memory while the popup is open.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Only web pages (`http`, `https`) and local files (`file://`) are compared. New tab pages and `chrome://` pages are never treated as duplicates.

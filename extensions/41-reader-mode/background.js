@@ -1,6 +1,7 @@
 /* Editgoo Reader Mode – service worker. The toolbar icon (or Alt+Shift+R) opens or closes the reading view
    in the current tab. activeTab gives access to that tab only, at the moment of the click. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 
 function canScript(url) {
   if (!url || !/^(https?|file):/i.test(url)) return false;

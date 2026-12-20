@@ -1,6 +1,7 @@
 /* Multi Search service worker: opens the result tabs (for the popup, the right-click menu, the "ms" address-bar
    keyword and the confirm page) and keeps the right-click menu in sync with your sites and groups. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/engines.js');
 
 const MENU_PARENT = 'ms-parent';

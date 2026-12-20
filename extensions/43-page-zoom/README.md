@@ -24,11 +24,15 @@ Page Zoom remembers a zoom level for each site, adds zoom shortcuts and a defaul
 | `storage` | Saves your site zooms and settings on this device. |
 | `activeTab`, `scripting` | Runs the image hover zoom on the current tab when you click "Use on this tab". |
 | Optional: access to a site or all sites | Only asked for when you turn on "Always on this site" or "On all sites", so the image hover zoom starts by itself on those pages. You can turn it off at any time. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
+| `alarms` | Repeats the account check about every 30 minutes, so the extension stops after you sign out. |
 
 The extension does not collect page content, cookies or browsing history. The hover zoom only reads image addresses on the page to show the preview, and nothing is sent anywhere.
 
 ## Privacy
-Everything runs on your device. The extension does not collect, send or sell any data, and it has no analytics or tracking. Site zooms and settings are stored locally with `chrome.storage.local`. Image previews load the image from the page's own site, just as the page itself does.
+Everything runs on your device. The extension does not sell data and sends nothing except the account check below, and it has no analytics or tracking. Site zooms and settings are stored locally with `chrome.storage.local`. Image previews load the image from the page's own site, just as the page itself does.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Chrome keeps zoom per host name, so `www.example.com` and `example.com` are separate sites.

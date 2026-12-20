@@ -3,7 +3,7 @@
   "name": "PDF Editor – Edit, Sign & Merge PDF Files",
   "short_name": "Editgoo PDF Editor",
   "description": "PDF editor that adds text, highlights, drawings and signatures, rotates, deletes and reorders pages and merges PDF files.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "123",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,8 +13,9 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "permissions": ["activeTab", "scripting"],
+  "permissions": ["activeTab", "scripting", "storage"],
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
-  }
+  },
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

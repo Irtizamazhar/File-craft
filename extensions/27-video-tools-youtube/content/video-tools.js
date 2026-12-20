@@ -10,7 +10,11 @@
   const DEFAULTS = { speed: 1, rememberSpeed: true, loop: false, hideComments: false, hideShorts: false, hideRelated: false, hideHome: false, cinema: false, keys: true };
   const MIN = 0.25;
   const MAX = 16;
-  let settings = { ...DEFAULTS };
+  const OFF = { ...DEFAULTS, keys: false, rememberSpeed: false }; // signed out of Editgoo, or not activated (see ui/account.js)
+  let saved = { ...DEFAULTS };
+  let account = null;
+  let settings = { ...OFF };
+  const allowed = () => account?.authenticated === true && account.active === true && Date.now() - account.checked < 7 * 24 * 3600000;
   let desired = 1;
   let lastLoad = 0;
   let styleEl = null;
@@ -51,7 +55,7 @@
   }
   function applyToVideo() {
     const v = findVideo();
-    if (!v) return;
+    if (!v || !allowed()) return;
     if (Math.abs(v.playbackRate - desired) > 0.001) setRate(v, desired);
     if (v.loop !== !!settings.loop) v.loop = !!settings.loop;
   }
@@ -69,7 +73,7 @@
   document.addEventListener('play', () => applyToVideo(), true);
   document.addEventListener('ratechange', (e) => {
     const v = e.target;
-    if (!(v instanceof HTMLMediaElement) || v !== findVideo()) return;
+    if (!allowed() || !(v instanceof HTMLMediaElement) || v !== findVideo()) return;
     const rate = v.playbackRate;
     if (Math.abs(rate - desired) < 0.001) return;
     if (performance.now() - lastLoad < 1500) { setRate(v, desired); return; } // the site reset the speed for a new video
@@ -206,8 +210,10 @@
 
   window.__egVideoTools = { status, setSpeed, screenshot };
   applyClasses();
-  chrome.storage.local.get(DEFAULTS).then((data) => {
-    settings = { ...DEFAULTS, ...data };
+  chrome.storage.local.get({ ...DEFAULTS, egAccount: null }).then(({ egAccount, ...data }) => {
+    account = egAccount;
+    saved = { ...DEFAULTS, ...data };
+    settings = allowed() ? { ...saved } : { ...OFF };
     desired = settings.rememberSpeed ? clamp(settings.speed) : 1;
     const start = () => applyAll({});
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
@@ -215,7 +221,15 @@
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     const prev = { ...settings };
-    for (const [key, { newValue }] of Object.entries(changes)) if (key in DEFAULTS) settings[key] = newValue === undefined ? DEFAULTS[key] : newValue;
+    for (const [key, { newValue }] of Object.entries(changes)) if (key in DEFAULTS) saved[key] = newValue === undefined ? DEFAULTS[key] : newValue;
+    const was = allowed();
+    if (changes.egAccount) account = changes.egAccount.newValue || null;
+    settings = allowed() ? { ...saved } : { ...OFF };
+    if (was && !allowed()) {
+      desired = 1;
+      const v = findVideo();
+      if (v) { setRate(v, 1); v.loop = false; }
+    } else if (!was && allowed() && settings.rememberSpeed) desired = clamp(settings.speed);
     applyAll(prev);
   });
 })();

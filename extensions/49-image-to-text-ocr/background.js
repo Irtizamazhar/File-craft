@@ -1,4 +1,5 @@
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 // Editgoo Image to Text service worker: after you drag a box on the page (content/area.js), captures the visible tab,
 // crops the box and hands the image to the OCR page through IndexedDB. activeTab: only the tab you clicked the icon on.
 importScripts('js/idb.js');

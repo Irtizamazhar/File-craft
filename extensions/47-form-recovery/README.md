@@ -32,11 +32,14 @@ Autosaves text you type in ordinary web forms on your device and puts it back on
 | `storage` | Saves the typed text and settings on this device (`chrome.storage.local`). |
 | `alarms` | Deletes old saved text once an hour. |
 | Optional: access to a site or all sites (`<all_urls>`, asked only when you turn autosave on) | Autosave has to run on the page while you type. Turn it off at any time; the access is then removed. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension does not read passwords, cookies, your history or page content. On sites with autosave on it only reads the text you type into ordinary fields that pass the checks above.
 
 ## Privacy
-Saved text, the page address and the page title stay on this device in `chrome.storage.local`. Nothing is uploaded or shared, there is no account, no analytics and no tracking. Saved text is deleted after the number of days you choose. The extension does not run in incognito windows.
+Saved text, the page address and the page title stay on this device in `chrome.storage.local`. Nothing is uploaded or shared, there are no analytics and no tracking. Saved text is deleted after the number of days you choose. The extension does not run in incognito windows.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Autosave only works on sites where you turned it on, and starts on the current tab right away (other open tabs of that site after a reload).

@@ -1,4 +1,5 @@
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 /* Editgoo Volume Booster – service worker.
    The popup gets a tab-capture stream id (that needs the user's click on the toolbar icon) and asks this worker to
    start a boost. The worker keeps an offscreen document that plays the captured tab audio through a gain chain.

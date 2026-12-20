@@ -23,11 +23,14 @@ Full page screenshot tool: capture the visible screen, a selected area or the wh
 | `activeTab` | Lets the extension capture the current tab, only after you click its icon or press one of its shortcuts. |
 | `scripting` | Shows the area-selection box, and scrolls the page and hides fixed headers during a full-page capture, only when you ask. |
 | `storage` | Remembers your editor settings (tool, colour, size, JPG quality) on this device. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension cannot see any site until you click its icon or press a shortcut. It does not read text, form data or browsing history.
 
 ## Privacy
-Screenshots never leave your computer. No server, no account, no analytics. A new capture is passed to the editor through the browser's local database (IndexedDB) on this device. Each new capture deletes captures that are more than 24 hours old and keeps only the 6 newest.
+Screenshots never leave your computer. No analytics. A new capture is passed to the editor through the browser's local database (IndexedDB) on this device. Each new capture deletes captures that are more than 24 hours old and keeps only the 6 newest.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Chrome does not let extensions capture its own pages (`chrome://`), other extensions' pages or the Chrome Web Store. On those pages the popup says so. Local files work only after you turn on "Allow access to file URLs" for the extension.

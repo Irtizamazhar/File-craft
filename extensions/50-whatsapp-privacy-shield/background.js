@@ -1,4 +1,5 @@
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 /* WhatsApp Privacy Shield service worker: the Alt+Shift+P command turns privacy mode on or off (a setting in
    chrome.storage.local that the content script follows), and the toolbar badge shows OFF while it is off. */
 

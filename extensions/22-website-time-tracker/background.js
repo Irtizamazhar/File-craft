@@ -3,6 +3,7 @@
    audio keeps counting; a locked screen always stops). MV3 workers are short-lived, so the running session
    {host, tabId, start} lives in chrome.storage.session and is added to chrome.storage.local `days`
    ({YYYY-MM-DD: {host: ms}}) on every switch and on a 1-minute alarm. Data never leaves the device. */
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/time-utils.js');
 const TU = self.TimeUtils;
 

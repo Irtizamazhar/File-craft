@@ -1,5 +1,6 @@
 /* Editgoo History Cleaner – service worker: scheduled cleanup (only when the user turned it on). */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/cleaner.js');
 const ALARM = 'auto-clean';
 

@@ -21,10 +21,15 @@ Video trimmer that cuts a video file to the start and end points you choose and 
 5. Choose **Fast** or **Exact cut** and click **Trim and save**. Chrome saves the clip to your downloads.
 
 ## Permissions
-None. The extension only opens its own page when you click its button. It does not read any website.
+The extension only opens its own page when you click its button. It does not read any website.
+
+- Host access to `https://www.editgoo.com/*`: asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website.
+- `storage`: remembers the result of the account check on this device.
 
 ## Privacy
-The video never leaves your computer. It is read and written inside the extension's tab using Chrome's built-in video features (WebCodecs); there is no upload, no account, no analytics and no network access.
+The video never leaves your computer. It is read and written inside the extension's tab using Chrome's built-in video features (WebCodecs); there is no upload, no analytics and no network access except the account check below.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - **Why not ffmpeg.wasm**: ffmpeg.wasm was considered, but its core (`@ffmpeg/core`) is licensed GPL-2.0-or-later, which does not meet this project's commercial-safe licence rule, and it is about 31 MB. This extension uses **Mediabunny** (MPL-2.0) together with Chrome's WebCodecs instead, the same approach editgoo.com uses.

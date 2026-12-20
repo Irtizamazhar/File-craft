@@ -3,7 +3,7 @@
   "name": "Cookie Manager & Tracker Blocker",
   "short_name": "Editgoo Cookie Manager",
   "description": "Cookie manager to view and delete a site's cookies, block third-party trackers, keep trusted sites and clean cookies at start-up.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,11 +13,20 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["storage", "declarativeNetRequest", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "declarativeNetRequest", "activeTab", "alarms"],
   "optional_permissions": ["cookies", "browsingData"],
   "optional_host_permissions": ["<all_urls>"],
   "declarative_net_request": {
-    "rule_resources": [{ "id": "trackers", "enabled": true, "path": "rules/trackers.json" }]
-  }
+    "rule_resources": [
+      {
+        "id": "trackers",
+        "enabled": true,
+        "path": "rules/trackers.json"
+      }
+    ]
+  },
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

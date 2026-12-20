@@ -1,6 +1,7 @@
 /* Editgoo Clean Print – service worker. A toolbar click (activeTab) injects the clean-print toolbar into the
    current tab, or closes it when it is already open. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 
 /** Chrome does not let extensions run scripts on its own pages, other extensions or the web store. */
 function canScript(url) {

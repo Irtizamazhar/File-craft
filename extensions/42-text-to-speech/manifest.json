@@ -3,7 +3,7 @@
   "name": "Text to Speech – Read Aloud Any Web Page",
   "short_name": "Editgoo Read Aloud",
   "description": "Text to speech that reads web pages or selected text aloud with Chrome voices, adjustable speed and pitch, and highlighting.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,6 +13,9 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["tts", "activeTab", "scripting", "contextMenus", "storage"]
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["tts", "activeTab", "scripting", "contextMenus", "storage"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

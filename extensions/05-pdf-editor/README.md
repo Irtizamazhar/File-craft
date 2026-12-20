@@ -27,9 +27,13 @@ PDF editor that adds text, highlights, drawings and signatures, rotates, deletes
 - `activeTab`: lets **Open this tab's PDF** read the PDF in the current tab, only after you click the extension and only for that tab.
 - `scripting`: runs a small function in that tab that downloads the same PDF again from the same address (with your normal login cookies for that site) and passes it to the editor.
 - Extension page security policy allows `'wasm-unsafe-eval'`: pdf.js uses WebAssembly decoders (JPEG 2000, JBIG2 images and colour profiles) that ship with the extension. No remote code is loaded.
+- Host access to `https://www.editgoo.com/*`: asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website.
+- `storage`: remembers the result of the account check on this device.
 
 ## Privacy
-Everything happens in your browser. PDFs are opened, edited and saved on your computer; nothing is uploaded, there is no account, no analytics and no network request other than re-reading the PDF of the current tab when you ask for it. The PDF passed from a tab is kept in the extension's own browser storage only until the editor opens it, then deleted.
+Everything happens in your browser. PDFs are opened, edited and saved on your computer; nothing is uploaded, there are no analytics and no network request other than the account check below and re-reading the PDF of the current tab when you ask for it. The PDF passed from a tab is kept in the extension's own browser storage only until the editor opens it, then deleted.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - This editor adds new content on top of the page. It cannot change or delete text, images or drawings that are already in the PDF.

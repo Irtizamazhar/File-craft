@@ -3,7 +3,7 @@
   "name": "Sticky Notes – Add Notes on Any Web Page",
   "short_name": "Editgoo Sticky Notes",
   "description": "Sticky notes for any web page: add, drag, resize and colour notes that stay on the page and are saved on your device.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,7 +13,10 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["activeTab", "scripting", "storage"],
-  "optional_host_permissions": ["<all_urls>"]
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "alarms"],
+  "optional_host_permissions": ["<all_urls>"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

@@ -3,7 +3,7 @@
   "name": "Image Resizer & Compressor – JPG, PNG, WebP",
   "short_name": "Editgoo Image Resizer",
   "description": "Image resizer and compressor that converts JPG, PNG and WebP on your device, with batch processing and right-click support.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -12,7 +12,10 @@
     "default_title": "Editgoo Image Resizer",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
+  "background": {
+    "service_worker": "background.js"
+  },
   "permissions": ["contextMenus", "storage"],
-  "optional_host_permissions": ["<all_urls>"]
+  "optional_host_permissions": ["<all_urls>"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

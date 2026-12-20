@@ -25,11 +25,14 @@ Website time tracker that shows your screen time per site with daily and weekly 
 | `alarms` | Saves the running time every minute and checks limits on time (service workers cannot keep timers). |
 | `notifications` | Tells you when a daily limit is reached. |
 | `storage` | Keeps your time per site, limits and settings on this device. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
 The extension cannot read page content, form fields, passwords or cookies, and it does not inject anything into pages.
 
 ## Privacy
-All data (host name and milliseconds per day, your limits and settings) is stored in `chrome.storage.local` on your device. Nothing is sent anywhere: no server, no analytics, no tracking. The CSV export is saved only where you choose. "Clear all data" deletes the recorded time.
+All data (host name and milliseconds per day, your limits and settings) is stored in `chrome.storage.local` on your device. None of it is sent anywhere: no analytics, no tracking. The CSV export is saved only where you choose. "Clear all data" deletes the recorded time.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Time is tracked per host name. Different sections of one site are added together; subdomains are listed separately (limits cover subdomains).

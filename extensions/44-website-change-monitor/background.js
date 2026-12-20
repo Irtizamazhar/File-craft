@@ -1,6 +1,7 @@
 /* Website Change Monitor service worker: scheduled checks with chrome.alarms, offscreen parsing, change history,
    badge and notifications. A check downloads the watched page only if the user granted access to its site,
    without cookies unless "use my login" is on for that watch. */
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/monitor.js');
 const M = self.Monitor;
 const FETCH_TIMEOUT = 20000;

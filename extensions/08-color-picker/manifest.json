@@ -3,7 +3,7 @@
   "name": "Color Picker – Eyedropper & Color Palette",
   "short_name": "Editgoo Color Picker",
   "description": "Color picker with an eyedropper for any web page, HEX, RGB and HSL codes, colour history and page palette extraction.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,5 +13,6 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "permissions": ["activeTab", "scripting", "storage"]
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

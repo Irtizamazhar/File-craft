@@ -1,6 +1,7 @@
 /* Editgoo Snooze Tabs – service worker: snoozes tabs and links, reopens them when their alarm fires
    (and reopens overdue tabs when Chrome starts), shows a notification, and provides the right-click menu. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/snooze.js');
 
 const MENU_PRESETS = [

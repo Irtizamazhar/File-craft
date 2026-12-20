@@ -1,6 +1,7 @@
 /* Editgoo Page Zoom – service worker: applies per-site and default zoom, remembers zoom changes, keyboard
    shortcuts, and keeps the image hover zoom script registered on the sites you allowed. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/site-access.js', 'js/zoom-core.js');
 
 // Image hover zoom on every site the user granted ("this site" or "all sites"). activeTab covers one-off use.

@@ -22,12 +22,16 @@ Link preview on hover: see the page title, description, image and final destinat
 - `activeTab` and `scripting`: run the preview script in the current tab when you click "Preview links on this page now".
 - `storage`: keep your settings (on/off, waiting time, Shift mode, images, sites where previews are off) on your device.
 - Optional host access (`<all_urls>`), only after you turn it on: it is needed for two things. 1) Running the preview script on the pages you visit. 2) Opening the hovered link in the background to read its title and description. Without access to the link's site, the card says the preview is not available. You can turn access off in the popup at any time.
+- Host access to `https://www.editgoo.com/*`: asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website.
+- `alarms`: repeats the account check about every 30 minutes, so the extension stops after you sign out.
 
 ## Privacy
 - When you rest the pointer on a link, the extension requests that link from its website, like a browser would when you click it, but **without your cookies or logins** and without telling the site which page you came from (no referrer). Because no cookies are sent, hovering a "log out" or "delete" link cannot do anything to your account.
 - Only the first 512 KB of a page are read, to find its title, description and preview image. Files such as PDFs or videos are checked with a header request only.
 - Previews are kept in memory for 10 minutes so the same link is not requested again; they are never saved to disk.
-- No data is sent to Editgoo or anyone else. No analytics, no tracking, no remote code.
+- The links you preview are not sent to Editgoo or anyone else. No analytics, no tracking, no remote code.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - The link's website sees a request from your IP address when you hover a link (the same as visiting it, but without cookies). If you do not want that for some sites, turn previews off there or use Shift mode.

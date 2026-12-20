@@ -1,4 +1,5 @@
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 /* Page Customizer service worker.
    Keeps the content script registered for the sites where the user turned on "apply automatically" (optional host
    permissions), so saved settings are applied at document_start on every visit. Nothing else runs in the background. */

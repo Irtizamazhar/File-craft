@@ -1,6 +1,7 @@
 /* Editgoo Session Manager – service worker: rolling auto-saves (timer + shortly after tab changes), keeps the
    last auto-save as "Before last close" when Chrome starts, and restores sessions (new windows close the popup). */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/session-core.js');
 
 // ---------------------------------------------------------------- auto-save

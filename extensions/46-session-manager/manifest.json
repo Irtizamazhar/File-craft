@@ -3,32 +3,19 @@
   "name": "Session Manager – Save & Restore Tabs",
   "short_name": "Editgoo Sessions",
   "description": "Session Manager saves your tabs and windows as named sessions, auto-saves them and restores them later with their tab groups.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
-  "icons": {
-    "16": "icons/icon16.png",
-    "32": "icons/icon32.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "action": {
     "default_title": "Editgoo Sessions",
     "default_popup": "popup.html",
-    "default_icon": {
-      "16": "icons/icon16.png",
-      "32": "icons/icon32.png"
-    }
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": [
-    "tabs",
-    "tabGroups",
-    "storage",
-    "unlimitedStorage",
-    "alarms"
-  ]
+  "permissions": ["tabs", "tabGroups", "storage", "unlimitedStorage", "alarms"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

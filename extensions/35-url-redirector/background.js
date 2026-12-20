@@ -1,5 +1,6 @@
 /* Editgoo URL Redirector – service worker: turns the saved rules into Chrome declarativeNetRequest dynamic rules. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/redirect.js');
 
 async function rebuildNow() {

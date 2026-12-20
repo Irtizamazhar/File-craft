@@ -28,11 +28,14 @@ Form filler that autofills contact and address forms in one click from local pro
 | `scripting` | Runs the form-filling script in that tab at that moment. |
 | `storage` | Saves your profiles and settings on this device (`chrome.storage.local`). |
 | `contextMenus` | Adds "Fill this form" to the right-click menu of form fields. |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
 
-The extension has no host permissions and nothing runs on pages in the background. It does not read your browsing history, cookies or what you type, and it does not store anything from the pages it fills.
+The extension has no access to other sites and nothing runs on pages in the background. It does not read your browsing history, cookies or what you type, and it does not store anything from the pages it fills.
 
 ## Privacy
-Profiles are stored only on this device with `chrome.storage.local`. Nothing is uploaded, synced to a server or shared, and the extension has no analytics or tracking and makes no network requests. When you fill a page, your profile values are written into that page's fields, so that website receives them if you submit the form.
+Profiles are stored only on this device with `chrome.storage.local`. Nothing is uploaded, synced to a server or shared, and the extension has no analytics or tracking and makes no network requests except the account check below. When you fill a page, your profile values are written into that page's fields, so that website receives them if you submit the form.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension asks you to sign in again. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - Only the main page is filled; fields inside embedded frames from other sites (some payment or sign-up widgets) are not.

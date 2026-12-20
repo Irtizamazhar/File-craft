@@ -13,7 +13,11 @@
   const DEFAULTS = { enabled: true, messages: true, names: true, avatars: true, media: true, previews: true, blur: 8, reveal: 'hover' };
   const ATTR = 'data-eg-wps';
   const REVEAL_ATTR = 'data-eg-wps-reveal';
+  let saved = { ...DEFAULTS };
+  let account = null; // the shield works while the user is signed in to Editgoo and has activated it (see ui/account.js)
   let settings = { ...DEFAULTS };
+  const allowed = () => account?.authenticated === true && account.active === true && Date.now() - account.checked < 7 * 24 * 3600000;
+  const effective = () => ({ ...saved, enabled: saved.enabled && allowed() });
   let styleEl = null;
 
   const list = (cat) => (SEL[cat] || []).join(', ');
@@ -89,13 +93,19 @@
   window.__egPrivacyShield = { status: () => ({ enabled: settings.enabled, tokens: document.documentElement.getAttribute(ATTR) }) };
 
   apply(); // blur with the defaults right away (document_start), then use the saved settings
-  chrome.storage.local.get(DEFAULTS).then((data) => { settings = { ...DEFAULTS, ...data }; apply(); }).catch(() => {});
+  chrome.storage.local.get({ ...DEFAULTS, egAccount: null }).then(({ egAccount, ...data }) => {
+    account = egAccount;
+    saved = { ...DEFAULTS, ...data };
+    settings = effective();
+    apply();
+  }).catch(() => {});
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     let changed = false;
     for (const [key, { newValue }] of Object.entries(changes)) {
-      if (key in DEFAULTS) { settings[key] = newValue === undefined ? DEFAULTS[key] : newValue; changed = true; }
+      if (key in DEFAULTS) { saved[key] = newValue === undefined ? DEFAULTS[key] : newValue; changed = true; }
+      if (key === 'egAccount') { account = newValue || null; changed = true; }
     }
-    if (changed) apply();
+    if (changed) { settings = effective(); apply(); }
   });
 })();

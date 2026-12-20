@@ -3,7 +3,7 @@
   "name": "Smooth Scroll & Auto Scroll",
   "short_name": "Editgoo Smooth Scroll",
   "description": "Smooth scroll for your mouse wheel with adjustable step and speed, plus hands-free auto scroll with a speed control.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,13 +13,18 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["activeTab", "scripting", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "alarms"],
   "optional_host_permissions": ["<all_urls>"],
   "commands": {
     "toggle-auto-scroll": {
-      "suggested_key": { "default": "Alt+Shift+S" },
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
       "description": "Start or stop auto scroll on the current page"
     }
-  }
+  },
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

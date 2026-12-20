@@ -1,5 +1,6 @@
 /* Editgoo Cookie Manager – service worker: tracker blocking switch, trusted-site allow rules, auto-clean at start-up. */
 'use strict';
+importScripts('ui/account.js'); // first: it guards the listeners added below
 importScripts('js/site.js');
 const RULESET = 'trackers';
 

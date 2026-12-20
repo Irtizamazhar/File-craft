@@ -3,7 +3,7 @@
   "name": "Snooze Tabs – Reopen Tabs Later",
   "short_name": "Editgoo Snooze Tabs",
   "description": "Snooze Tabs closes a tab for now and reopens it later today, tomorrow, next week or at any date and time you pick.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "author": "Editgoo",
   "homepage_url": "https://www.editgoo.com/",
@@ -13,6 +13,9 @@
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["activeTab", "storage", "alarms", "notifications", "contextMenus"]
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "storage", "alarms", "notifications", "contextMenus"],
+  "host_permissions": ["https://www.editgoo.com/*"]
 }

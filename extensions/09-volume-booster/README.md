@@ -24,11 +24,15 @@ Volume Booster raises or lowers the sound of one tab from 0% to 600%, with a sof
 | `offscreen` | A hidden extension page plays the boosted audio; service workers cannot play sound. |
 | `tabs` | Shows the titles and addresses of the current tab and of tabs that play sound, mutes and unmutes tabs, and switches to a tab you click. |
 | `storage` | Remembers the limiter setting and which tabs are boosted (the list of boosted tabs is cleared when Chrome closes). |
+| Host access to `https://www.editgoo.com/*` | Asks Editgoo whether you are signed in and have activated this extension. It is not used to read or change the website. |
+| `alarms` | Repeats the account check about every 30 minutes, so the extension stops after you sign out. |
 
-Not accessed: the content of web pages (no content scripts, no site access), your microphone, camera or screen, your browsing history, and the network. The extension never records or saves audio.
+Not accessed: the content of web pages (no content scripts), your microphone, camera or screen, and your browsing history. The extension never records or saves audio.
 
 ## Privacy
 All audio processing happens on your computer inside Chrome. Nothing is uploaded, recorded, stored or shared, and there is no analytics or tracking.
+
+**Editgoo account check.** This extension is free and needs a free Editgoo account. To see whether you are signed in and have activated it, it asks `https://www.editgoo.com/api/extensions/status` when you open or use it and about every 30 minutes while Chrome is running. The request contains the name of this extension and your browser's Editgoo sign-in cookie. Editgoo stores which extensions you activated and the days on which you used each one. It does not receive the pages you visit, their content or anything you enter. If Editgoo cannot be reached, the last confirmed sign-in counts for 7 days. When you sign out, the extension stops; pages that were already open may keep their changes until you reload them. See the [Editgoo Privacy Policy](https://www.editgoo.com/privacy).
 
 ## Known limitations
 - What "600%" means: the extension really multiplies the tab's audio by up to 6.0 (about +15.6 dB). Tests prove this for the gain chain (offline rendering: a 0.1 sine comes out at 0.6) and for the same chain playing live with the level meters (output is 6.0 × input). The live measurement of a real captured tab could not be made in the automated headless test, because headless Chrome hands the extension silent tab audio; the capture itself, the gain stored and applied to the live graph, mute, reset and tab close were tested.

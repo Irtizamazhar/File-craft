@@ -64,8 +64,11 @@ async function generateReply(bot:{id:string;name:string},text:string,conversatio
   const index=await loadIndex(bot.id);
   let passages:string[]=[];
   if(index.length){
-    const [query]=await embed([text],'query');
-    const matches=topMatches(query,index,5,.25);
+    const find=async(query:string)=>topMatches((await embed([query],'query'))[0],index,5);
+    let matches=await find(text);
+    // A follow-up such as "And on Saturday?" only makes sense together with the question before it.
+    const previous=history.filter(m=>m.role==='user').at(-1)?.content;
+    if(!matches.length&&previous)matches=await find(previous+'\n'+text);
     if(matches.length){
       const ids=matches.map(m=>m.item.id);
       const [rows]=await db.query<RowDataPacket[]>('SELECT id,content FROM chatbot_chunks WHERE id IN (?)',[ids]);
@@ -73,7 +76,8 @@ async function generateReply(bot:{id:string;name:string},text:string,conversatio
       passages=ids.map(id=>byId.get(id)).filter((p):p is string=>!!p);
     }
   }
-  const reply=await chat([{role:'system',content:systemPrompt(bot.name,passages)},...history,{role:'user',content:text}]);
+  // Without a matching passage the model would answer from its own knowledge, so it is not asked.
+  const reply=!passages.length?NO_ANSWER:await chat([{role:'system',content:systemPrompt(bot.name,passages)},...history,{role:'user',content:text}]);
   const answered=passages.length>0&&!reply.includes(NO_ANSWER.slice(0,40));
 
   const conn=await db.getConnection();

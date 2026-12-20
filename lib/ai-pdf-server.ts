@@ -4,6 +4,7 @@ import {currentUser,validOrigin,type AuthUser} from '@/lib/auth';
 import {BodyError,failJson,readJson} from '@/lib/http';
 import {throttle} from '@/lib/rate';
 import {AiError,chatbotsEnabled} from '@/lib/chatbot/server/ai';
+import {CONTEXT_END} from '@/lib/chatbot/rag';
 
 export const NOT_FOUND='I could not find that in this PDF. Try asking in another way, or about another part of the document.';
 
@@ -31,7 +32,7 @@ export function answerPrompt(fileName:string,passages:{page:number;text:string}[
   const context=passages.map((p,i)=>`[${i+1}] (page ${p.page}) ${p.text}`).join('\n\n');
   return `You answer questions about the PDF "${fileName}". Use ONLY the numbered excerpts below. `+
     'Mention the page of each fact like (p. 4). Answer in the language of the question, clearly and concisely. '+
-    `If the excerpts do not contain the answer, reply exactly: "${NOT_FOUND}" Never invent facts, numbers or quotes.\n\nExcerpts:\n${context}`;
+    `If the excerpts do not contain the answer, reply exactly: "${NOT_FOUND}" Never invent facts, numbers or quotes.\n\nExcerpts:\n${context}`+CONTEXT_END.replaceAll('context','excerpts');
 }
 
 export function summaryPrompt(stage:'part'|'merge',length:'short'|'detailed',pages:string){

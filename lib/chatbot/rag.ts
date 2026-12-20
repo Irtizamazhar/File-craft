@@ -36,8 +36,13 @@ export function cosine(a:ArrayLike<number>,b:ArrayLike<number>){
   return na&&nb?dot/Math.sqrt(na*nb):0;
 }
 
+/** Weaker matches than this have nothing to do with the question (measured with nomic-embed-text). */
+export const MIN_SCORE=.38;
+/** Ends every grounded prompt: small models follow the rule better when it is repeated after the context. */
+export const CONTEXT_END='\n\nEnd of context. You do not know anything that is not in the context.';
+
 /** The `k` best matches at or above `minScore`, best first. */
-export function topMatches<T extends {vector:ArrayLike<number>}>(query:ArrayLike<number>,items:T[],k=5,minScore=.3){
+export function topMatches<T extends {vector:ArrayLike<number>}>(query:ArrayLike<number>,items:T[],k=5,minScore=MIN_SCORE){
   return items.map(item=>({item,score:cosine(query,item.vector)}))
     .filter(m=>m.score>=minScore).sort((a,b)=>b.score-a.score).slice(0,k);
 }
@@ -50,5 +55,5 @@ export function systemPrompt(botName:string,passages:string[]){
   return `You are "${botName}", a helpful assistant on a website. Answer the visitor using ONLY the context below. `+
     `If the context does not contain the answer, reply exactly: "${NO_ANSWER}" `+
     'Be concise and friendly, answer in the visitor\'s language, and never invent facts, prices, links or contact details.\n\n'+
-    `Context:\n${context||'(no context)'}`;
+    `Context:\n${context||'(no context)'}`+CONTEXT_END;
 }

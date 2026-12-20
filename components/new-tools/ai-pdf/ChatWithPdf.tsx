@@ -52,7 +52,7 @@ export default function ChatWithPdf(){
     setLines(l=>[...l,{role:'user',text:q}]);
     try{
       const {vectors:[qv]}=await aiPost<{vectors:number[][]}>('embed',{texts:[q.slice(0,AI_PDF_LIMITS.passageChars)],kind:'query'});
-      const matches=topMatches(qv,index.current,AI_PDF_LIMITS.passages,.3).map(m=>m.item);
+      const matches=topMatches(qv,index.current,AI_PDF_LIMITS.passages).map(m=>m.item);
       if(!matches.length){setLines(l=>[...l,{role:'assistant',text:NO_MATCH,answered:false}]);return}
       const {answer,answered}=await aiPost<{answer:string;answered:boolean}>('answer',{question:q,fileName:file?.name,passages:matches.map(m=>({page:m.page,text:m.text}))});
       setLines(l=>[...l,{role:'assistant',text:answer,answered,pages:answered?pageList(matches.map(m=>m.page)):''}]);

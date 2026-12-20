@@ -216,6 +216,8 @@ Font Generator (/font-generator), Spell Checker (/spell-checker), World Clock (/
 - Pricing: the public pages describe the free beta only. There is no checkout, billing route or payment script on `main`. Paid work stays on the `paid-tools` branch.
 - Markdown: `Accept: text/markdown` on public pages is answered through `middleware.ts` and `app/api/public-markdown`, checked through `server.cjs`. `scripts/check-agent-readiness.mjs` checks Markdown, MCP and WebMCP; build with the same site URL as `EDITGOO_VALIDATION_ORIGIN`.
 - AI Chatbot Builder (`/ai-chatbot-builder`): switched off unless `EDITGOO_CHATBOT_ENABLED=true` and `OLLAMA_URL` are set. Until then the page says "coming soon", is `noindex` and its API answers 503. It is not in the sitemap or directory.
+  - Checked on 2026-12-20 with a real local Ollama (qwen2.5:1.5b-instruct, nomic-embed-text): answers, follow-ups, account isolation, widget, allowance, Chat with PDF and PDF Summarizer. Production has no AI server, so all of it stays off there.
+  - Questions without a matching passage (score below 0.38) get the "could not find that" reply without asking the model, which otherwise answered from its own knowledge. These replies count towards the allowance.
   - Allowance: 20 successful AI replies per account per UTC day, shared by all of the account's chatbots and embedded widgets. A reply is reserved in `chatbot_replies` while the `users` row is locked; a failed reply is released. Test chats count too, and deleting a chatbot does not reset the count.
   - When it goes live, remove "(coming soon)" from `components/Footer.tsx`.
 - Chrome extensions (`/extensions`, `app/api/extensions/*`): 51 extensions (50 + All-in-One), all "Coming soon". An install link appears only for a listing added to `verifiedListings` in `lib/extension-marketplace.ts`. `lib/extension-catalog.json` is written by `extensions/scripts/release.mjs` (branch `release/extensions-free-beta`).
@@ -228,4 +230,6 @@ Font Generator (/font-generator), Spell Checker (/spell-checker), World Clock (/
   - Chat with PDF and PDF Summarizer: same AI switch as the chatbot; "coming soon" and `noindex` until it is on. They have an hourly limit and do not use the 20 chatbot replies.
 - Extension detail pages: `/extensions/<slug>`, one per extension, `noindex` until a verified store link exists.
 - Database: `sql/schema.sql` adds 12 tables and changes no existing one. Run `npm run db:init` once on the production database. Before that, the new reports say "Not set up yet" and the rest of the site is unaffected.
+- Known limit, the same before this release: Remove Background finds no clear foreground in `tests/fixtures/objects/electronics.jpg` (laptop close-up). The tool says so and keeps the image unchanged. Code, worker and models were not changed.
+- Directory: 122 tools (121 before, plus the Presentation Generator).
 - Shared files: `lib/browser-engine.ts`, `CatalogWorkspace`, `ToolProcessor` (limits and batch), `app/page.tsx` (chatbot section), `lib/analytics.ts` (failure counts), `Header`, `Footer`, `MobileNavigation`, `AuthForm` (return to an extension page after signing in), `lib/site-pages.ts` (privacy text).

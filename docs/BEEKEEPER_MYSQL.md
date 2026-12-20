@@ -28,4 +28,6 @@ To manually assign an existing account as an administrator, authenticate that it
 UPDATE users SET role='admin' WHERE email='your-real-owner-email@example.com';
 ```
 
+The administrator then signs in at the private address described in `docs/ADMIN_PORTAL.md`.
+
 Never put administrator creation functionality on a public registration page.

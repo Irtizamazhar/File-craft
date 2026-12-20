@@ -15,6 +15,6 @@
 .swatch span{width:26px;height:26px;border-radius:50%;border:1px solid #d5d9e2;flex:none}
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0}
 .legend div{border:1px solid #ece4ea;border-radius:12px;padding:12px;background:#fcfcfe}
-.legend dt{font-weight:750;color:#151d30;font-size:14px}
+.legend dt{font-weight:600;color:#151d30;font-size:14px}
 .legend dd{margin:4px 0 0;font-size:13px;color:#4f5669}
 @media(prefers-reduced-motion:reduce){.hint,.close{transition:none}}

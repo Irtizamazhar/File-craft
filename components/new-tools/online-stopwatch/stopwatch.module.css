@@ -1,6 +1,6 @@
 /* Online Stopwatch. Scoped to this tool; palette matches components/everyday-tools/tools.module.css. */
 .display{display:grid;place-items:center;gap:6px;padding:clamp(16px,4vw,32px) 8px;border:1px solid #f3d5dc;background:#fffbfc;border-radius:16px;text-align:center}
-.digits{font-size:clamp(2rem,9.5vw,4rem);font-weight:850;letter-spacing:-.03em;color:#151d30;font-variant-numeric:tabular-nums;line-height:1.05;overflow-wrap:anywhere}
+.digits{font-size:clamp(2rem,9.5vw,4rem);font-weight:700;letter-spacing:-.01em;color:#151d30;font-variant-numeric:tabular-nums;line-height:1.05;overflow-wrap:anywhere}
 .lapNow{font-size:14px;color:#4f5669;font-variant-numeric:tabular-nums}
 .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .controls>*{flex:1 1 120px;max-width:200px}
@@ -13,7 +13,7 @@
 .table tr:last-child td{border-bottom:0}
 .fast td{background:#effaf2}
 .slow td{background:#fff3f5}
-.badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:2px 8px}
+.badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:2px 8px}
 .fast .badge{background:#d8f1df;color:#14632f}
 .slow .badge{background:#fbdbe2;color:#8f1d36}
 @media(max-width:400px){.table th,.table td{padding:8px}}

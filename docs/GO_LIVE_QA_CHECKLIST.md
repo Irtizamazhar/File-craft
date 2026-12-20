@@ -13,7 +13,7 @@
 - [ ] Register/log in/log out with real test user; records appear in Beekeeper.
 - [ ] Wrong password is rejected, and another account cannot access protected history.
 - [ ] Contact form saves records and does not expose other messages.
-- [ ] Admin role assigned via SQL allows `/admin` read access; ordinary users cannot access admin API.
+- [ ] Admin role assigned via SQL allows the private admin portal (docs/ADMIN_PORTAL.md); ordinary users cannot access it or the admin API, and `/admin` answers 404.
 
 ## Real file conversions
 

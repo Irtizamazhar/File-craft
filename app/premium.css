@@ -5,7 +5,7 @@
   --premium-muted: #515970;
   --premium-line: #e8dfe9;
 }
-.premium-home h2 { font-size: clamp(1.85rem, 3.5vw, 2.8rem); line-height: 1.12; letter-spacing: -.045em; }
+.premium-home h2 { font-size: clamp(1.85rem, 3.5vw, 2.8rem); line-height: 1.12; letter-spacing: -.02em; }
 .home-section { padding-block: clamp(42px, 6vw, 86px); }
 .premium-home .section-heading { margin-bottom: clamp(20px, 3vw, 32px); }
 .home-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -29,7 +29,7 @@
 .feature-edit-pdf { --feature-bg: #fff0f3; --feature-ink: #a82749; --feature-sheet: #ffd1dd; }
 .feature-file-compressor, .feature-compress-pdf { --feature-bg: #eaf7f0; --feature-ink: #226443; --feature-sheet: #cbeadb; }
 .feature-merge-pdf { --feature-bg: #edf3ff; --feature-ink: #2e5199; --feature-sheet: #d7e5ff; }
-.feature-copy h3 { font-size: clamp(1.12rem, 2vw, 1.48rem); letter-spacing: -.035em; }
+.feature-copy h3 { font-size: clamp(1.12rem, 2vw, 1.48rem); letter-spacing: -.01em; }
 .feature-copy p { font-size: .875rem; line-height: 1.5; }
 .feature-arrow {
   display: grid; place-items: center; width: 34px; height: 34px; margin-top: 13px;
@@ -75,7 +75,7 @@
 .home-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
 .home-steps li { padding: 23px; border: 1px solid var(--premium-line); border-radius: 18px; background: white; }
 .home-step-illustration { height: 76px; margin-bottom: 16px; border-radius: 11px; background: #f5efff; color: #663caa; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
-.home-step-illustration span { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #fff; font-weight: 750; }
+.home-step-illustration span { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #fff; font-weight: 600; }
 .home-benefits { display: grid; grid-template-columns: .72fr 1.28fr; gap: 36px; }
 .home-benefits h2 { margin: 0 0 14px; }
 .home-benefit-list { display: grid; gap: 13px; }
@@ -128,7 +128,7 @@
 .directory-sidebar button { font-size: .875rem; }
 .directory-result-heading { flex-wrap: wrap; justify-content: flex-start; }
 .directory-result-heading>span { margin-left: auto; font-size: .875rem; }
-.directory-reset { min-height: 44px; background: #fff; border: 1px solid var(--premium-line); border-radius: 10px; padding: 0 10px; color: #a82749; font-weight: 650; }
+.directory-reset { min-height: 44px; background: #fff; border: 1px solid var(--premium-line); border-radius: 10px; padding: 0 10px; color: #a82749; font-weight: 600; }
 .directory-tool-card { min-height: 140px; border-radius: 18px; }
 .directory-tool-card p { font-size: .875rem; }
 .directory-tool-card h3, .feature-copy h3 { overflow-wrap: anywhere; }
@@ -151,13 +151,9 @@
 .premium-home :focus-visible, .tools-directory :focus-visible, .footer :focus-visible { outline: 3px solid #7346ad; outline-offset: 3px; }
 /* One focus ring for the whole search box, not a second box around the text field. */
 .directory-search input:focus-visible { outline: none !important; }
-.footer-grid { grid-template-columns: 1.35fr repeat(5,minmax(0,1fr)); gap: 22px; }
-.footer-grid h2 { font-size: .92rem; margin: 0 0 10px; }
-.footer-grid > div:not(:first-child) a { display: flex; align-items: center; width: fit-content; min-height: 44px; }
 
 @media(max-width: 1100px) {
   .home-popular-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .footer-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media(max-width: 900px) {
   .featured-directory-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -186,7 +182,7 @@
   .directory-tool-card p { font-size: .8125rem; }
   .directory-tool-card .directory-card-arrow { top: 18px; right: 12px; }
   .directory-result-heading h2 { max-width: none; }
-  .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
 }
 @media(max-width: 370px) {
   .directory-tool-card { min-height: 105px; }

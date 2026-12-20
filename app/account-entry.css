@@ -20,7 +20,7 @@
 .account-entry-form { min-width: 0; padding: clamp(26px, 5vw, 65px); align-self: center; }
 .account-entry-form>.brand { width: fit-content; font-size: 29px; }
 .account-entry-form>.brand .brand-mark { width: 25px; height: 29px; }
-.account-entry h1 { margin: 26px 0 9px; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.06; letter-spacing: -.055em; }
+.account-entry h1 { margin: 26px 0 9px; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; letter-spacing: -.02em; }
 .account-entry-intro { margin: 0 0 24px; color: var(--entry-muted); font-size: 1rem; line-height: 1.55; }
 .entry-form, .entry-recovery { display: grid; gap: 14px; }
 .entry-field { display: grid; gap: 6px; min-width: 0; }
@@ -60,7 +60,7 @@
 .entry-consent { display: grid; grid-template-columns: 22px minmax(0,1fr); align-items: start; gap: 10px; color: var(--entry-muted); font-size: .9rem; }
 .entry-consent input { width: 19px; height: 19px; margin: 2px 0 0; accent-color: #b52b48; }
 .entry-consent label { cursor: pointer; }
-.entry-consent a, .entry-forgot, .entry-switch a, .entry-back, .entry-recovery-link { color: var(--entry-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.entry-consent a, .entry-forgot, .entry-switch a, .entry-back, .entry-recovery-link { color: var(--entry-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .entry-forgot { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; margin-block: -7px -5px; font-size: .9rem; }
 .entry-submit { width: 100%; min-height: 49px; justify-content: center; }
 .entry-feedback { display: flex; gap: 10px; align-items: flex-start; padding: 11px; border: 1px solid #f0c5cf; border-radius: 10px; background: #fff1f4; color: #9f2541; }
@@ -68,7 +68,7 @@
 .entry-switch { margin: 17px 0 0; color: var(--entry-muted); font-size: .92rem; }
 /* "Continue with Google" below the email form */
 .entry-google { display: grid; gap: 14px; margin-top: 18px; }
-.entry-google-button { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 49px; padding: 0 16px; border: 1px solid #d6d9e0; border-radius: 10px; background: #fff; color: #1f1f1f; font-weight: 650; font-size: 1rem; text-decoration: none; transition: background .15s, border-color .15s; }
+.entry-google-button { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 49px; padding: 0 16px; border: 1px solid #d6d9e0; border-radius: 10px; background: #fff; color: #1f1f1f; font-weight: 600; font-size: 1rem; text-decoration: none; transition: background .15s, border-color .15s; }
 .entry-google-button:hover { background: #f7f8fa; border-color: #c4c8d1; }
 .entry-google-button:focus-visible { outline: 3px solid #7346ad; outline-offset: 2px; }
 .entry-google-button[aria-disabled] { opacity: .6; cursor: progress; }
@@ -88,7 +88,7 @@
   text-align: center;
   background: radial-gradient(ellipse at 82% 24%,#e3d5ff,transparent 62%),linear-gradient(145deg,#fff8fa,#eee7ff);
 }
-.account-entry-aside p { margin: 12px 0 6px; font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.17; font-weight: 800; letter-spacing: -.04em; }
+.account-entry-aside p { margin: 12px 0 6px; font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.17; font-weight: 700; letter-spacing: -.01em; }
 .account-entry-aside>span { max-width: 34ch; color: #555269; font-size: .95rem; }
 .account-illustration { position: relative; width: min(100%,350px); height: 270px; isolation: isolate; }
 .account-illustration::before { content: ''; position: absolute; inset: 15% 1% 5%; border-radius: 43% 53% 35% 56%; background: #d8c4fb80; transform: rotate(-14deg); z-index: -1; }

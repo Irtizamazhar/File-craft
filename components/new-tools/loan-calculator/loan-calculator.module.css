@@ -13,5 +13,5 @@
 .table th,.table td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #f1f2f6}
 .table th:first-child{text-align:left}
 .table thead th{position:sticky;top:0;background:#fafbfc;font-size:13px;color:#263046;z-index:1}
-.table tbody th{font-weight:650;color:#263046}
+.table tbody th{font-weight:600;color:#263046}
 .table small{font-weight:500;color:#5b6475;margin-left:4px}

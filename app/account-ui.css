@@ -27,7 +27,7 @@ html[data-session=paid] .acct-skeleton>.acct-sk-a{display:none}
 /* No auto margin on computers: like the signed-out header, the nav sits centred between the logo and the buttons. */
 .acct-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
 
-.acct-upgrade{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:11px;background:linear-gradient(120deg,#ef4459,#c0233a);color:#fff!important;font-size:14px;font-weight:750;white-space:nowrap;box-shadow:0 8px 18px rgba(220,47,69,.24)}
+.acct-upgrade{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:11px;background:linear-gradient(120deg,#ef4459,#c0233a);color:#fff!important;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 8px 18px rgba(220,47,69,.24)}
 .acct-upgrade:hover{filter:brightness(1.06)}
 
 .acct-bell{position:relative}
@@ -43,12 +43,12 @@ html[data-session=paid] .acct-skeleton>.acct-sk-a{display:none}
 .acct-trigger{display:flex;align-items:center;gap:10px;height:48px;padding:4px 12px 4px 4px;border:1px solid #f6d3da;border-radius:999px;background:#fff6f7;font:inherit;color:#141526;cursor:pointer}
 .acct-trigger:hover,.acct-menu.is-open .acct-trigger{background:#fdecef}
 .acct-trigger-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
-.acct-trigger-text b{font-size:14px;font-weight:750}
+.acct-trigger-text b{font-size:14px;font-weight:600}
 .acct-trigger-text small{font-size:12px;color:#5a5e70}
 .acct-chevron{flex-shrink:0;color:#6b6f82;transition:transform .18s ease}
 .acct-menu.is-open .acct-chevron{transform:rotate(180deg)}
 
-.acct-avatar{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#ef4459,#7c5cff);color:#fff;font-weight:800;line-height:1;user-select:none}
+.acct-avatar{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#ef4459,#7c5cff);color:#fff;font-weight:700;line-height:1;user-select:none}
 .acct-avatar-sm{width:32px;height:32px;font-size:14px}
 .acct-avatar-md{width:38px;height:38px;font-size:16px}
 .acct-avatar-lg{width:56px;height:56px;font-size:22px}
@@ -62,15 +62,15 @@ html[data-session=paid] .acct-skeleton>.acct-sk-a{display:none}
 .acct-panel-head>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .acct-panel-head>div>b{font-size:15px;color:#141526;overflow-wrap:anywhere}
 .acct-panel-head>div>span{font-size:13px;color:#5a5e70;overflow-wrap:anywhere}
-.acct-pill{display:inline-block;align-self:flex-start;margin-top:5px;padding:2px 9px;border:1px solid #f3a8b4;border-radius:999px;background:#fff;color:#dc2f45;font-size:11px;font-style:normal;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.acct-pill{display:inline-block;align-self:flex-start;margin-top:5px;padding:2px 9px;border:1px solid #f3a8b4;border-radius:999px;background:#fff;color:#dc2f45;font-size:11px;font-style:normal;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 .acct-upgrade-wide{display:none}
 .acct-items{padding:8px}
-.acct-items [role=menuitem]{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:9px 10px;border:0;border-radius:10px;background:none;font:inherit;font-size:14.5px;font-weight:550;color:#141526;text-align:left;cursor:pointer}
+.acct-items [role=menuitem]{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:9px 10px;border:0;border-radius:10px;background:none;font:inherit;font-size:14.5px;font-weight:500;color:#141526;text-align:left;cursor:pointer}
 .acct-items [role=menuitem] svg{flex-shrink:0;color:#6b6f82}
 .acct-items [role=menuitem]:hover,.acct-items [role=menuitem]:focus-visible,.acct-items [role=menuitem].is-current{background:#f5f4f8}
 .acct-items [role=menuitem]:focus-visible{outline:2px solid #7346ad;outline-offset:-2px}
 .acct-items [role=menuitem]:disabled{cursor:progress;opacity:.7}
-.acct-tag{margin-left:auto;padding:2px 8px;border-radius:999px;background:#f1edff;color:#5b3fd8;font-size:11.5px;font-weight:750}/* darker than the #7c5cff token so the small text keeps 4.5:1 contrast */
+.acct-tag{margin-left:auto;padding:2px 8px;border-radius:999px;background:#f1edff;color:#5b3fd8;font-size:11.5px;font-weight:600}/* darker than the #7c5cff token so the small text keeps 4.5:1 contrast */
 .acct-divider{height:1px;margin:6px 8px;background:#ececf2}
 .acct-items .acct-signout,.acct-items .acct-signout svg{color:#dc2f45}
 .acct-overlay{position:fixed;inset:0;z-index:35;background:rgba(20,21,38,.45);animation:acct-fade .15s ease-out}
@@ -105,7 +105,7 @@ html[data-session=paid] .acct-skeleton>.acct-sk-a{display:none}
   .acct-menu{position:static}
   .acct-panel{left:0;right:0;top:100%;width:auto;max-height:calc(100dvh - 70px);overflow-y:auto;border-width:0 0 1px;border-radius:0 0 22px 22px;box-shadow:0 24px 50px rgba(20,21,38,.22)}
   .acct-panel-head{padding:20px 18px}
-  .acct-upgrade-wide{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:16px 16px 6px;border-radius:13px;background:linear-gradient(120deg,#ef4459,#c0233a);color:#fff;font-size:16px;font-weight:800;box-shadow:0 10px 22px rgba(220,47,69,.25)}
+  .acct-upgrade-wide{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:16px 16px 6px;border-radius:13px;background:linear-gradient(120deg,#ef4459,#c0233a);color:#fff;font-size:16px;font-weight:600;box-shadow:0 10px 22px rgba(220,47,69,.25)}
   .acct-items{padding:6px 10px 14px}
   .acct-items [role=menuitem]{min-height:48px;font-size:16px}
 }
@@ -115,20 +115,20 @@ html[data-session=paid] .acct-skeleton>.acct-sk-a{display:none}
 .dash-page{min-height:calc(100vh - 78px);padding:28px 0 56px;background:#fbf8fa}
 .dash-wrap{display:flex;flex-direction:column;gap:22px;width:min(1320px,calc(100% - 48px));margin:0 auto}
 .dash-card{padding:22px 24px;background:#fff;border:1px solid #ececf2;border-radius:20px;box-shadow:0 1px 2px rgba(20,21,38,.03)}
-.dash-card h2{margin:0;font-size:18px;font-weight:800;color:#141526;letter-spacing:-.01em}
+.dash-card h2{margin:0;font-size:18px;font-weight:700;color:#141526;letter-spacing:-.01em}
 .dash-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.dash-link{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 0;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:#dc2f45;cursor:pointer;text-decoration:none}
+.dash-link{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:#dc2f45;cursor:pointer;text-decoration:none}
 .dash-link:hover{color:#b4233c;text-decoration:underline}
 .dash-muted{margin:12px 0 0;font-size:13.5px;color:#6b6f82}
 
 .dash-welcome{display:flex;align-items:center;gap:22px;padding:28px 30px;background:linear-gradient(105deg,#fff 0%,#fff 48%,#fdf0f3 78%,#f6f0ff 100%)}
 .dash-welcome .acct-avatar-lg{width:76px;height:76px;font-size:30px;box-shadow:0 10px 26px rgba(124,92,255,.25)}
 .dash-hero-text{flex:1;min-width:0}
-.dash-eyebrow{display:block;margin-bottom:4px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#dc2f45}
-.dash-welcome h1{margin:0 0 6px;font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em;color:#141526}
+.dash-eyebrow{display:block;margin-bottom:4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#dc2f45}
+.dash-welcome h1{margin:0 0 6px;font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.01em;color:#141526}
 .dash-welcome p{margin:0;font-size:15px;color:#6b6f82}
 .dash-hero-actions{display:flex;flex-shrink:0;gap:12px}
-.dash-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:750;text-decoration:none;white-space:nowrap}
+.dash-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap}
 .dash-btn-outline{border:1px solid #e3e2ea;background:#fff;color:#141526}
 .dash-btn-outline:hover{background:#f7f6fa}
 .dash-btn-dark{background:#141526;color:#fff}
@@ -138,7 +138,7 @@ html[data-session=paid] .acct-skeleton>.acct-sk-a{display:none}
 
 .dash-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
 .dash-stat{display:flex;align-items:center;gap:16px;padding:20px 22px}
-.dash-stat strong{display:block;font-size:26px;font-weight:800;line-height:1.1;color:#141526}
+.dash-stat strong{display:block;font-size:26px;font-weight:700;line-height:1.1;color:#141526}
 .dash-stat div>span{font-size:14px;color:#6b6f82}
 .dash-tile{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:48px;height:48px;border-radius:14px}
 .dash-tone-red{background:#fdecef;color:#dc2f45}
@@ -155,9 +155,9 @@ html[data-session=paid] .acct-skeleton>.acct-sk-a{display:none}
 .dash-shortcut{position:relative;min-width:0}
 .dash-shortcut>a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 14px;border:1px solid #ececf2;border-radius:16px;background:#fff;color:#141526;text-decoration:none;transition:border-color .15s,box-shadow .15s}
 .dash-shortcut>a:hover{border-color:#f3b8c2;box-shadow:0 8px 20px rgba(220,47,69,.08)}
-.dash-shortcut b{margin-top:10px;font-size:15px;font-weight:750}
+.dash-shortcut b{margin-top:10px;font-size:15px;font-weight:600}
 .dash-shortcut small{overflow:hidden;font-size:13px;color:#6b6f82;white-space:nowrap;text-overflow:ellipsis}
-.dash-badge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;border-radius:11px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.dash-badge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;border-radius:11px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
 .dash-star{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:10px;background:none;color:#c4c6d0;cursor:pointer}
 .dash-star svg{fill:currentColor}
 .dash-star:hover{background:#fff4e0;color:#d97706}

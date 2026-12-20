@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import './globals.css';
 import './design-system.css';
 import './advanced.css';
@@ -15,6 +16,12 @@ import {
   adsEnabled,adsensePublisher,googleVerification,officialBusinessAddress,officialBusinessTelephone,
   officialContactEmail,officialProfileUrls,sitePublic,siteUrl,
 } from '@/lib/site';
+
+// Self-hosted Inter (variable, SIL OFL 1.1, see public/licenses/Inter-Variable-OFL.txt). Generated family names keep it apart from the
+// "Inter" that document tools load or name themselves. The extended Latin file is fetched only when a page needs it.
+const inter=localFont({src:'./fonts/inter-latin.woff2',weight:'100 900',display:'swap',variable:'--font-inter',adjustFontFallback:'Arial'});
+const interExt=localFont({src:'./fonts/inter-latin-ext.woff2',weight:'100 900',display:'swap',variable:'--font-inter-ext',preload:false,adjustFontFallback:false,
+  declarations:[{prop:'unicode-range',value:'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF'}]});
 
 const organization={
   '@context':'https://schema.org','@type':'Organization','@id':editgooOrganizationId,
@@ -49,7 +56,7 @@ export const metadata: Metadata = {
   ...(googleVerification ? { verification: {google:googleVerification} } : {})
 };
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="en" suppressHydrationWarning><head>
+  return <html lang="en" className={inter.variable+' '+interExt.variable} suppressHydrationWarning><head>
     {/* Before first paint: shape the header's loading placeholder like the last session (see lib/session-client.ts), so the nav does not move. */}
     <script dangerouslySetInnerHTML={{__html:"try{var s=localStorage.getItem('editgoo:session');if(s)document.documentElement.dataset.session=s}catch(e){}"}}/>
     <JsonLd data={organization}/>

@@ -26,7 +26,7 @@
 .zoom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
 .zoom input{width:100%;min-height:44px}
 .tip{color:#4f5669;font-size:.9rem;margin:0;line-height:1.55}
-.success{display:flex;gap:8px;align-items:center;padding:10px;border-radius:10px;background:#e7f7ed;color:#145532;font-weight:750}
+.success{display:flex;gap:8px;align-items:center;padding:10px;border-radius:10px;background:#e7f7ed;color:#145532;font-weight:600}
 .success svg{flex:none}
 .raw{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:12px;border:1px solid #e3e6ef;border-radius:10px;background:#fbfbfd;max-height:280px;overflow:auto;color:#151d30}
 .fields{margin:0;display:grid;gap:6px}

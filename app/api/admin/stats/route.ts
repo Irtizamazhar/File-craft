@@ -1,8 +1,8 @@
 import {NextRequest,NextResponse} from 'next/server';
 import type {RowDataPacket} from 'mysql2';
-import {currentUser} from '@/lib/auth';
+import {adminDenied,adminUser} from '@/lib/admin/session';
 import {database} from '@/lib/db';
-import {failJson,unexpected} from '@/lib/http';
+import {unexpected} from '@/lib/http';
 import {chatbotsEnabled} from '@/lib/chatbot/server/ai';
 import {dailyReplyLimit} from '@/lib/chatbot/server/usage';
 
@@ -42,8 +42,7 @@ const chatbotReport=()=>optional(async()=>{
 
 export async function GET(req:NextRequest){
   try{
-    const user=await currentUser(req);
-    if(user?.role!=='admin')return failJson('Admin access required.',403);
+    if(!await adminUser(req))return adminDenied();
     const db=database();
     const [[totals]]=await db.query<RowDataPacket[]>(`SELECT
       (SELECT COUNT(*) FROM users) AS users,
@@ -66,6 +65,6 @@ export async function GET(req:NextRequest){
       dailyActive:Number(active.daily),monthlyActive:Number(active.monthly),
       popular:tools.map(row=>({tool:String(row.tool),count:Number(row.count)})),
       trend:trend.map(row=>({day:String(row.day),count:Number(row.count)})),
-    },{headers:{'Cache-Control':'private, no-store'}});
+    },{headers:{'Cache-Control':'private, no-store','X-Robots-Tag':'noindex'}});
   }catch(error){return unexpected(error)}
 }

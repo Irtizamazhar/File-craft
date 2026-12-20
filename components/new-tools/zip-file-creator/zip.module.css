@@ -3,7 +3,7 @@
 .item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid #ece4ea;border-radius:12px;padding:8px 10px;background:#fff}
 .item[data-dup=true]{border-color:#f1dc9f;background:#fffdf5}
 .item input[type=checkbox]{width:20px;height:20px;accent-color:#d52e43;cursor:pointer}
-.path{font-size:14px;font-weight:650;color:#151d30;margin:0;overflow-wrap:anywhere}
+.path{font-size:14px;font-weight:600;color:#151d30;margin:0;overflow-wrap:anywhere}
 .path span{color:#7a8193;font-weight:500}
 .meta{font-size:12px;color:#5b6475;margin:2px 0 0}
 .actions{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}

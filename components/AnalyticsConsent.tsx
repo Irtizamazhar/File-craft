@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
+import {SlidersHorizontal} from 'lucide-react';
 import {useEffect,useRef,useState} from 'react';
 import {analyticsId,analyticsPreference,applyAnalyticsChoice,readAnalyticsChoice,saveAnalyticsChoice,setAnalyticsPath,type AnalyticsChoice} from '@/lib/analytics';
 import styles from './analytics-consent.module.css';
@@ -82,6 +83,6 @@ export default function AnalyticsConsent({paths}:{paths:string[]}){
         </>}
       </div>
     </section>}
-    <button type="button" className={styles.manage} ref={trigger} aria-expanded={settings} onClick={openSettings}>Cookie settings</button>
+    <button type="button" className={styles.manage} ref={trigger} aria-expanded={settings} onClick={openSettings}><SlidersHorizontal size={17} aria-hidden="true"/>Cookie settings</button>
   </>;
 }

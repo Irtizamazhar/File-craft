@@ -6,11 +6,11 @@
 .progress{fill:none;stroke:#e0374c;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
 .done .progress{stroke:#16813b}
 .time{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:2px;text-align:center}
-.digits{font-size:clamp(2.4rem,11vw,3.6rem);font-weight:850;letter-spacing:-.04em;color:#151d30;font-variant-numeric:tabular-nums;line-height:1}
+.digits{font-size:clamp(2.4rem,11vw,3.6rem);font-weight:700;letter-spacing:-.01em;color:#151d30;font-variant-numeric:tabular-nums;line-height:1}
 .state{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a3203a}
 .done .state{color:#16813b}
 .inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.inputs input{text-align:center;font-size:clamp(1.2rem,4vw,1.5rem);font-weight:750;font-variant-numeric:tabular-nums}
+.inputs input{text-align:center;font-size:clamp(1.2rem,4vw,1.5rem);font-weight:600;font-variant-numeric:tabular-nums}
 .presets{display:flex;flex-wrap:wrap;gap:8px}
 .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .controls>*{flex:1 1 140px;max-width:220px}

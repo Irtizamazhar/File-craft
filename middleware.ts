@@ -1,4 +1,5 @@
 import {NextResponse,type NextRequest} from 'next/server';
+import {adminRewrite} from './lib/admin/path';
 import {prefersMarkdown} from './lib/markdown-accept';
 import {publicMarkdownResponse} from './lib/public-markdown';
 import {directoryTools} from './lib/directory';
@@ -23,6 +24,8 @@ export function middleware(request:NextRequest){
   if(PROBE_PREFIX.test(path)||PROBE_EXTENSION.test(path)){
     return new NextResponse('Not found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
   }
+  const admin=adminRewrite(path);
+  if(admin)return NextResponse.rewrite(new URL(admin,request.url));
   if(!markdownPaths.has(path))return NextResponse.next();
   const flightRequest=request.headers.has('x-editgoo-flight')||request.nextUrl.searchParams.has('_rsc')||
     request.headers.has('rsc')||request.headers.has('next-router-state-tree');

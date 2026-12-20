@@ -13,13 +13,13 @@
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row>*{min-width:0}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
-.heading{font-size:18px;margin:0;letter-spacing:-.02em;color:#151d30}
+.heading{font-size:18px;margin:0;letter-spacing:-.01em;color:#151d30}
 .muted{color:#5b6475;font-size:14px;margin:0}
 .small{font-size:13px;color:#5b6475;margin:0}
 
 /* ---------- form controls ---------- */
 .field{display:grid;gap:6px;min-width:0}
-.field>span,.label{font-size:14px;font-weight:650;color:#263046}
+.field>span,.label{font-size:14px;font-weight:600;color:#263046}
 .input,.select,.textarea{width:100%;min-height:46px;border:1px solid #d5d9e2;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff;color:#151d30;min-width:0}
 .input:hover,.select:hover,.textarea:hover{border-color:#b9bfcc}
 .input[aria-invalid=true],.textarea[aria-invalid=true]{border-color:#c4304d}
@@ -39,7 +39,7 @@
 
 /* segmented choices (unit switches, presets, QR types) */
 .choices{display:flex;flex-wrap:wrap;gap:8px}
-.choice{border:1px solid #e3d6dc;background:#fff;border-radius:999px;padding:8px 14px;min-height:42px;font-size:14px;font-weight:650;color:#384152;cursor:pointer}
+.choice{border:1px solid #e3d6dc;background:#fff;border-radius:999px;padding:8px 14px;min-height:42px;font-size:14px;font-weight:600;color:#384152;cursor:pointer}
 .choice:hover{border-color:#d9a6b3;color:#a3203a}
 .choice[aria-pressed=true],.choice[aria-checked=true]{background:#fff0f3;border-color:#e0374c;color:#a3203a}
 .choice:disabled{opacity:.55;cursor:not-allowed}
@@ -47,7 +47,7 @@
 /* buttons that extend the site .btn classes */
 .button{min-height:44px;padding:11px 18px;font-size:14px}
 .buttonSmall{min-height:38px;padding:8px 13px;font-size:13px}
-.linkButton{background:none;border:0;padding:6px 8px;min-height:36px;border-radius:8px;font:inherit;font-size:14px;font-weight:650;color:#b4233c;cursor:pointer}
+.linkButton{background:none;border:0;padding:6px 8px;min-height:36px;border-radius:8px;font:inherit;font-size:14px;font-weight:600;color:#b4233c;cursor:pointer}
 .linkButton:hover{background:#fdecef}
 .linkButton:disabled{color:#9aa0ab;background:none;cursor:not-allowed}
 
@@ -62,10 +62,10 @@
 /* ---------- results ---------- */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0}
 .stat{border:1px solid #ece4ea;border-radius:14px;padding:14px;background:#fcfcfe;min-width:0}
-.stat dt{font-size:13px;font-weight:650;color:#5b6475}
-.stat dd{margin:6px 0 0;font-size:clamp(1.25rem,3vw,1.75rem);font-weight:800;letter-spacing:-.03em;color:#151d30;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat dt{font-size:13px;font-weight:600;color:#5b6475}
+.stat dd{margin:6px 0 0;font-size:clamp(1.25rem,3vw,1.75rem);font-weight:700;letter-spacing:-.01em;color:#151d30;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .result{border:1px solid #f3d5dc;background:#fffbfc;border-radius:16px;padding:18px;display:grid;gap:8px;min-width:0}
-.resultValue{font-size:clamp(1.9rem,6vw,3rem);font-weight:850;letter-spacing:-.045em;line-height:1.05;color:#151d30;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.resultValue{font-size:clamp(1.9rem,6vw,3rem);font-weight:700;letter-spacing:-.02em;line-height:1.05;color:#151d30;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .resultLabel{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a3203a}
 .explain{font-size:14px;color:#4f5669;margin:0;overflow-wrap:anywhere}
 
@@ -85,7 +85,7 @@
 .drop:hover{border-color:#e48c9c}
 .dragging{border-color:#e0374c;background:#fff0f3}
 .drop svg{color:#e0374c}
-.drop h2{font-size:20px;margin:4px 0 0;color:#151d30;letter-spacing:-.02em}
+.drop h2{font-size:20px;margin:4px 0 0;color:#151d30;letter-spacing:-.01em}
 .drop p{margin:0;font-size:13px;color:#5b6475;max-width:460px}
 .files{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .file{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid #ece4ea;border-radius:14px;padding:10px;background:#fff}

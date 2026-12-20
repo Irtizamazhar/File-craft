@@ -65,7 +65,7 @@
 .expression:focus { outline: none; }
 .expression::placeholder { color: var(--muted); }
 .preview,
-.answer { color: var(--ink); font-size: 24px; font-weight: 750; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.answer { color: var(--ink); font-size: 24px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .preview { overflow-wrap: anywhere; }
 .flag { color: #a80e35; font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
 .primary,
@@ -125,7 +125,7 @@
 .entryButton { min-height: 44px; min-width: 0; padding: 4px 0; border: 0; background: none; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
 .entryButton:hover .entryExpr { color: #a80e35; }
 .entryExpr { display: block; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
-.entryResult { display: block; font-size: 17px; font-weight: 750; overflow-wrap: anywhere; }
+.entryResult { display: block; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
 .keyboardHint { display: none; }
 @media (max-width: 899px) {
   section:has(> :global(.container) > .workspace) {

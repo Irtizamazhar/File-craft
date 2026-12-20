@@ -66,8 +66,8 @@
     "luxon": "3.7.2",
     "mammoth": "^1.13.0",
     "mediabunny": "1.66.0",
-    "mysql2": "^3.24.6",
-    "next": "^15.5.29",
+    "mysql2": "^3.26.5",
+    "next": "^15.5.31",
     "nspell": "2.1.5",
     "onnxruntime-web": "^1.31.1",
     "pdf-lib": "1.17.1",
@@ -95,7 +95,11 @@
   },
   "overrides": {
     "postcss": "^8.5.23",
-    "exceljs": {"unzipper": "0.12.5"},
-    "pptxgenjs": {"image-size": "2.4.0"}
+    "exceljs": {
+      "unzipper": "0.12.5"
+    },
+    "pptxgenjs": {
+      "image-size": "2.4.0"
+    }
   }
 }

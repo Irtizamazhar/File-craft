@@ -9,9 +9,10 @@ import {canvasToBlob,createCanvas,decodeImage,useObjectUrls} from './client-util
 import FileDrop from './FileDrop';
 import styles from './tools.module.css';
 
-const MAX_BYTES=25*1024*1024;
-/** Input limits keep the work and the output canvas within what browsers handle comfortably. */
-const MAX_INPUT={upscale:{2:2_000_000,4:1_000_000},enhance:{1:2_000_000,2:1_000_000}} as const;
+const MAX_BYTES=50*1024*1024;
+/** Input limits. The image is processed in tiles, so more pixels mostly take more time; the largest result (4x of
+ *  2 MP = 32 MP) stays far below browser canvas limits. */
+const MAX_INPUT={upscale:{2:4_000_000,4:2_000_000},enhance:{1:4_000_000,2:2_000_000}} as const;
 type Variant='upscale'|'enhance';
 type Source={file:File;url:string;width:number;height:number;pixels:Uint8ClampedArray;hasAlpha:boolean};
 
@@ -39,7 +40,7 @@ export default function AiImageTool({variant}:{variant:Variant}){
     if(!file)return;
     try{
       if(!file.size)throw Error('This file is empty.');
-      if(file.size>MAX_BYTES)throw Error('Choose an image up to 25 MB.');
+      if(file.size>MAX_BYTES)throw Error(`Choose an image up to ${MAX_BYTES/1048576} MB.`);
       const kind=sniffImage(await readHeader(file));
       if(kind!=='jpeg'&&kind!=='png'&&kind!=='webp')throw Error('Choose a JPG, PNG or WebP image.');
       const image=await decodeImage(file);
@@ -101,7 +102,7 @@ export default function AiImageTool({variant}:{variant:Variant}){
   function cancel(){worker.current?.terminate();worker.current=null;setBusy(null)}
 
   if(!source)return <div className={styles.stack}>
-    <FileDrop accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" title={upscale?'Choose an image to upscale':'Choose a photo to enhance'} hint="JPG, PNG or WebP, up to 25 MB. The AI runs on your device; the image is never uploaded." button="Choose image" inputLabel={upscale?'Choose an image to upscale':'Choose a photo to enhance'} paste onFiles={files=>void choose(files)}/>
+    <FileDrop accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" title={upscale?'Choose an image to upscale':'Choose a photo to enhance'} hint={`JPG, PNG or WebP, up to ${MAX_BYTES/1048576} MB. The AI runs on your device; the image is never uploaded.`} button="Choose image" inputLabel={upscale?'Choose an image to upscale':'Choose a photo to enhance'} paste onFiles={files=>void choose(files)}/>
     {problem&&<p className={styles.error} role="alert">{problem}</p>}
   </div>;
 

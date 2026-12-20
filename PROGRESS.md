@@ -211,3 +211,21 @@ Font Generator (/font-generator), Spell Checker (/spell-checker), World Clock (/
 - Shared files (additions only): `lib/browser-engine.ts` (`ProcessedFile` gains an optional `warnings`; the `docx-to-pdf` line passes them), `components/tool-workspace/CatalogWorkspace.tsx` (shows the notes in the result box, `data-conversion-notes`), `app/tools/[slug]/page.tsx` (docx-to-pdf notice text only). `lib/unicode-text-pdf.ts` (Text to PDF) is unchanged.
 - Fonts: `public/fonts/NotoSansSymbols-Regular.ttf` and `public/fonts/NotoSansSymbols2-Regular.ttf` (Google Noto, SIL Open Font License 1.1, licence in `public/licenses/NotoSansSymbols-OFL.txt`), loaded only when a document needs them. No new npm packages.
 - Tests: `tests/word-to-pdf.test.mjs` (13 tests on 8 generated DOCX fixtures, including the U+F0B7 case) and `tests/browser/word-to-pdf.spec.ts` (5 tests) pass. 21 real Word files convert without errors. Lint, typecheck and the production build pass.
+
+## Free public beta release (2026-12-20, owner request)
+- Pricing: the public pages describe the free beta only. There is no checkout, billing route or payment script on `main`. Paid work stays on the `paid-tools` branch.
+- Markdown: `Accept: text/markdown` on public pages is answered through `middleware.ts` and `app/api/public-markdown`, checked through `server.cjs`. `scripts/check-agent-readiness.mjs` checks Markdown, MCP and WebMCP; build with the same site URL as `EDITGOO_VALIDATION_ORIGIN`.
+- AI Chatbot Builder (`/ai-chatbot-builder`): switched off unless `EDITGOO_CHATBOT_ENABLED=true` and `OLLAMA_URL` are set. Until then the page says "coming soon", is `noindex` and its API answers 503. It is not in the sitemap or directory.
+  - Allowance: 20 successful AI replies per account per UTC day, shared by all of the account's chatbots and embedded widgets. A reply is reserved in `chatbot_replies` while the `users` row is locked; a failed reply is released. Test chats count too, and deleting a chatbot does not reset the count.
+  - When it goes live, remove "(coming soon)" from `components/Footer.tsx`.
+- Chrome extensions (`/extensions`, `app/api/extensions/*`): 51 extensions (50 + All-in-One), all "Coming soon". An install link appears only for a listing added to `verifiedListings` in `lib/extension-marketplace.ts`. `lib/extension-catalog.json` is written by `extensions/scripts/release.mjs` (branch `release/extensions-free-beta`).
+- Admin report: failed tool runs, extension activations and days of use, chatbot totals and AI replies. Only names, dates and totals are stored; no file names, error text, questions, answers or browsing data.
+- Former paid features, now free for everyone with no account needed unless stated:
+  - Catalog tools: 30 files, 50 MB per file, 200 MB per task, and batch runs for single-file tools (`lib/plan-limits.ts`, `components/tool-workspace/`). File Compressor, Remove Background, Edit PDF and the homepage upload keep their own limits.
+  - AI Image Upscaler and AI Photo Enhancer: 50 MB files; the pixel limits follow browser memory.
+  - Presentation Generator (`/presentation-generator`): new public page, runs in the browser, all templates and exports. It is the only URL added to the sitemap.
+  - Saved settings (`app/api/presets`, `tool_presets`): signed-in accounts; the buttons stay hidden until the table exists.
+  - Chat with PDF and PDF Summarizer: same AI switch as the chatbot; "coming soon" and `noindex` until it is on. They have an hourly limit and do not use the 20 chatbot replies.
+- Extension detail pages: `/extensions/<slug>`, one per extension, `noindex` until a verified store link exists.
+- Database: `sql/schema.sql` adds 12 tables and changes no existing one. Run `npm run db:init` once on the production database. Before that, the new reports say "Not set up yet" and the rest of the site is unaffected.
+- Shared files: `lib/browser-engine.ts`, `CatalogWorkspace`, `ToolProcessor` (limits and batch), `app/page.tsx` (chatbot section), `lib/analytics.ts` (failure counts), `Header`, `Footer`, `MobileNavigation`, `AuthForm` (return to an extension page after signing in), `lib/site-pages.ts` (privacy text).

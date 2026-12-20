@@ -1,9 +1,9 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
 import Link from 'next/link';
-import {ArrowRight,CircleCheck,FileText,Flame,Lock,Settings,Wrench,Zap} from 'lucide-react';
+import {ArrowRight,CircleCheck,FileText,Flame,Lock,Settings,Wrench} from 'lucide-react';
 import {request} from '@/lib/api';
-import {firstName,isPaid,useSession,type SessionUser} from '@/lib/session-client';
+import {firstName,useSession,type SessionUser} from '@/lib/session-client';
 import {activityLabel,relativeTime,toolBadge,toolName} from '@/lib/tool-meta';
 import Avatar from '@/components/header/Avatar';
 import SavedTools from '@/components/SavedTools';
@@ -11,9 +11,6 @@ import AccountSettings from '@/components/AccountSettings';
 
 type Activity={id:string;tool:string;status:string;createdAt:string};
 type Stats={total:number;tools:number;days:string[]};
-// TODO(usage limits): no daily task limit is enforced anywhere yet; this number is only shown on the dashboard.
-// Replace it with the plan's real limit when one exists (or hide the bar).
-const DAILY_TASKS=50;
 // TODO(savings): compression savings are not recorded per user yet, so "MB saved" shows 0 until they are.
 const SAVED_MB=0;
 
@@ -39,7 +36,7 @@ function SignedInDashboard({user}:{user:SessionUser}){
   useEffect(()=>{request<{jobs:Activity[];stats?:Stats}>('/activity').then(r=>{setJobs(r.jobs);setStats(r.stats??null)}).catch(e=>{setJobs([]);setError((e as Error).message)})},[]);
   const today=useMemo(()=>{if(!jobs)return 0;const start=new Date();start.setHours(0,0,0,0);return jobs.filter(j=>new Date(j.createdAt)>=start).length},[jobs]);
 
-  const paid=isPaid(user),plan=user.planName||'Free';
+  const plan=user.planName||'Free';
   const statCards:[string,string|number,string,typeof FileText][]=[
     ['red',stats?.total??jobs?.length??0,'Files processed',FileText],
     ['violet',stats?.tools??new Set(jobs?.map(j=>j.tool)).size,'Tools used',Wrench],
@@ -48,7 +45,6 @@ function SignedInDashboard({user}:{user:SessionUser}){
   ];
   const shown=all?jobs??[]:(jobs??[]).slice(0,5);
   const memberSince=user.memberSince?new Date(user.memberSince).toLocaleDateString('en-US',{month:'short',year:'numeric'}):'—';
-  const used=Math.min(today,DAILY_TASKS);
 
   return <div className="dash-page"><div className="dash-wrap">
     <section className="dash-card dash-welcome" aria-labelledby="dash-greeting">
@@ -91,14 +87,8 @@ function SignedInDashboard({user}:{user:SessionUser}){
       <div className="dash-col">
         <section className="dash-card" aria-labelledby="usage-title">
           <h2 id="usage-title">Daily usage</h2>
-          <div className="dash-usage-row"><span>Tasks today</span><b>{today} / {DAILY_TASKS}</b></div>
-          <div className="dash-meter" role="progressbar" aria-label="Tasks today" aria-valuemin={0} aria-valuemax={DAILY_TASKS} aria-valuenow={used}><i style={{width:(used/DAILY_TASKS*100)+'%'}}/></div>
-          <div className="dash-usage-row dash-muted"><span>Resets at midnight</span><span>{Math.round(used/DAILY_TASKS*100)}%</span></div>
-          {!paid&&<div className="dash-pro">
-            <b><Zap size={17} aria-hidden="true"/>Editgoo Pro</b>
-            <p>Unlimited tasks, bigger files, batch processing and no ads.</p>
-            <Link href="/pricing" className="dash-btn dash-btn-light">Upgrade now</Link>
-          </div>}
+          <div className="dash-usage-row"><span>Tasks today</span><b>{today}</b></div>
+          <p className="dash-muted">All available website tools are free during the beta, with no daily task limit.</p>
           <p className="dash-note"><Lock size={14} aria-hidden="true"/>Your files are deleted automatically after processing.</p>
         </section>
         <section className="dash-card" id="profile" aria-labelledby="account-title">

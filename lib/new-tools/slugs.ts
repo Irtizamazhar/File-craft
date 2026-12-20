@@ -51,5 +51,6 @@ export const newToolSlugs:readonly string[]=[
   'currency-converter',
   'what-is-my-ip',
   'website-outage-checker',
-  'dns-checker'
+  'dns-checker',
+  'presentation-generator'
 ];

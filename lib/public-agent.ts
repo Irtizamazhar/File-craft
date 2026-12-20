@@ -27,7 +27,7 @@ export const publicTools={
   list_tools:tool('List public tools and canonical URLs, optionally filtered by category.',{category:categoryField}),
   get_tool_details:tool('Look up the public description and limitations of a tool by slug.',{slug:slugField},['slug']),
   get_supported_file_formats:tool('Show the input format hints defined by the tool registry.',{slug:slugField},['slug']),
-  get_pricing:tool('Read the public USD pricing preview and billing intervals.'),
+  get_pricing:tool('Read public free-beta pricing and checkout availability.'),
   get_help:tool('Find public help and support links.'),
   get_business_information:tool('Read the public organization details and support links.'),
   get_policy_information:tool('Find public privacy, terms, cookies and refund pages.'),

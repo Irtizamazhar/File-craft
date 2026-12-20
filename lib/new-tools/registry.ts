@@ -81,7 +81,9 @@ export const newTools:readonly NewTool[]=[
   tool('currency-converter','Currency Converter','Utilities',6,'Convert between more than 160 world currencies, including PKR, AED and SAR, with the latest mid-market exchange rates.','currency exchange rate money forex usd eur gbp pkr inr aed sar rupee dirham riyal dollar convert'),
   tool('what-is-my-ip','What Is My IP','Utilities',6,'See the public IP address your connection uses, whether it is IPv4 or IPv6, and copy it in one click.','my ip address public ip ipv4 ipv6 network internet lookup'),
   tool('website-outage-checker','Website Outage Checker','Utilities',6,'Check if a website is up or down right now and see its HTTP status code and response time.','is it down website status uptime outage server up down http response time'),
-  tool('dns-checker','DNS Checker','Utilities',6,'Look up the A, AAAA, CNAME, MX, TXT and NS records of a domain through public DNS-over-HTTPS resolvers.','dns lookup records a aaaa cname mx txt ns domain nameserver propagation')
+  tool('dns-checker','DNS Checker','Utilities',6,'Look up the A, AAAA, CNAME, MX, TXT and NS records of a domain through public DNS-over-HTTPS resolvers.','dns lookup records a aaaa cname mx txt ns domain nameserver propagation'),
+  // Added 2026-12-20 (built on 2026-12-09)
+  tool('presentation-generator','Presentation Generator','PowerPoint',6,'Turn a topic into a ready-made slide deck with speaker notes, then edit it and export PPTX or PDF.','slides presentation deck generator outline topic speaker notes templates pptx powerpoint auto generate')
 ];
 
 export function newTool(slug:string){

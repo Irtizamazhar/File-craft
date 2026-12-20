@@ -1,5 +1,6 @@
 import {NextResponse,type NextRequest} from 'next/server';
 import {prefersMarkdown} from './lib/markdown-accept';
+import {publicMarkdownResponse} from './lib/public-markdown';
 import {directoryTools} from './lib/directory';
 import {guides} from './lib/guides';
 import {catalogSections,contentPages} from './lib/site-pages';
@@ -23,10 +24,11 @@ export function middleware(request:NextRequest){
     return new NextResponse('Not found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
   }
   if(!markdownPaths.has(path))return NextResponse.next();
-  if(request.method==='GET'&&!request.headers.has('rsc')&&!request.headers.has('next-router-state-tree')&&prefersMarkdown(request.headers.get('accept'))){
-    const route=new URL('/api/public-markdown',request.url);
-    route.searchParams.set('path',path);
-    return NextResponse.rewrite(route,{headers:{Vary:'Accept'}});
+  const flightRequest=request.headers.has('x-editgoo-flight')||request.nextUrl.searchParams.has('_rsc')||
+    request.headers.has('rsc')||request.headers.has('next-router-state-tree');
+  if(request.method==='GET'&&!flightRequest&&prefersMarkdown(request.headers.get('accept'))){
+    // Return the selected representation without forwarding the path through a proxy rewrite.
+    return publicMarkdownResponse(path);
   }
   return NextResponse.next({headers:{'X-Editgoo-Negotiated':'1'}});
 }

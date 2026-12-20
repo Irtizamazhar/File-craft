@@ -22,6 +22,12 @@ const app=next({dev:false,hostname,port});
 const handle=app.getRequestHandler();
 app.prepare().then(()=>{
   createServer({ServerResponse:EditgooResponse},(request,response)=>{
+    // Next may strip Flight headers and its transport query before middleware runs.
+    const flightRequest=request.headers.rsc||request.headers['next-router-state-tree']||
+      request.headers['next-router-prefetch']||request.headers['next-router-segment-prefetch']||
+      /[?&]_rsc(?:[=&]|$)/.test(request.url??'');
+    if(flightRequest)request.headers['x-editgoo-flight']='1';
+    else delete request.headers['x-editgoo-flight'];
     handle(request,response).catch(error=>{
       console.error(error);
       if(response.headersSent)response.destroy();

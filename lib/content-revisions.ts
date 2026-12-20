@@ -11,8 +11,12 @@ const phaseSevenBToolSeo='2026-12-03';
 const phaseEightToolSeo='2026-12-04';
 const phaseTenAToolSeo='2026-12-07';
 const phaseElevenBToolSeo='2026-12-09';
+const freeBetaUpdate='2026-12-20';
 
 export const contentRevisions:Readonly<Partial<Record<string,string>>>={
+  '/presentation-generator':freeBetaUpdate,
+  '/ai-image-upscaler':freeBetaUpdate,
+  '/ai-photo-enhancer':freeBetaUpdate,
   '/tools/extract-pdf-pages':'2026-12-10',
   '/tools/remove-blank-pages':'2026-12-10',
   '/tools/pdf-to-text':'2026-12-10',

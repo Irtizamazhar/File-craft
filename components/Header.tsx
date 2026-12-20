@@ -4,11 +4,11 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import {usePathname} from 'next/navigation';
 import {useCallback,useEffect,useRef,useState,type PointerEvent} from 'react';
-import {Menu,X,ChevronDown,ArrowRight,Zap} from 'lucide-react';
+import {Menu,X,ChevronDown,ArrowRight} from 'lucide-react';
 import Brand from './Brand';
 import AccountMenu from './header/AccountMenu';
 import NotificationBell from './header/NotificationBell';
-import {isPaid,useSession} from '@/lib/session-client';
+import {useSession} from '@/lib/session-client';
 
 const MobileNavigation=dynamic(()=>import('./header/MobileNavigation'),{ssr:false});
 
@@ -148,6 +148,7 @@ export default function Header(){
           </div>;
         })}
         <Link className={pathname==='/features'?'current':''} href="/features">Features</Link>
+        <Link className={pathname.startsWith('/extensions')?'current':''} href="/extensions">Extensions</Link>
         <Link className={pathname==='/pricing'?'current':''} href="/pricing">Pricing</Link>
         {session.status==='guest'&&<div className="mobile-auth"><Link href="/login">Log in</Link><Link href="/register" className="btn btn-primary">Get started</Link></div>}
       </nav>
@@ -158,7 +159,6 @@ export default function Header(){
       </div>}
       {session.status==='guest'&&<div className="nav-actions"><Link href="/login" className="nav-login">Log in</Link><Link href="/register" className="btn btn-primary btn-nav">Get started</Link></div>}
       {user&&<div className="acct-actions">
-        {!isPaid(user)&&<Link href="/pricing" className="acct-upgrade"><Zap size={15} aria-hidden="true"/><span className="acct-upgrade-label">Upgrade</span></Link>}
         <NotificationBell/>
         {menuButton}
         <AccountMenu user={user} onOpen={dismiss}/>

@@ -11,7 +11,7 @@ const faqs:[string,string][]=[
   ['Is this genuine AI enhancement?','Yes. The photo is processed by Real-ESRGAN, a restoration and super-resolution network, running in your browser. The result is then scaled back to the size you choose, so you get a cleaner image at the original size or at 2×. It is not a sharpening or contrast filter.'],
   ['What do the settings do?','Noise reduction chooses between two versions of the model: Light keeps more natural texture and grain, Strong removes more noise, and Balanced combines both. Enhancement strength blends the AI result with your original, so you can tone the effect down.'],
   ['Which photos work best?','Phone photos taken in low light, compressed images from messaging apps and the web, old scans and slightly soft pictures. Heavily blurred or very small images improve less, and faces or small text can look different from the real thing.'],
-  ['How large can my photo be?','Up to 2 megapixels at the original size, or 1 megapixel when you also enlarge it to 2×. Larger photos can be cropped first.'],
+  ['How large can my photo be?','Up to 4 megapixels at the original size, or 2 megapixels when you also enlarge it to 2×. Larger photos can be cropped first.'],
   ['Is my photo uploaded?','No. The model (about 5 MB per version) is downloaded once and your photo is enhanced on your device.']
 ];
 
@@ -37,7 +37,7 @@ export default function Page(){
     aside={<>
       <h2>At a glance</h2>
       <p>Removes noise, blur and JPEG blocks.</p>
-      <p>Up to 2 MP at the original size.</p>
+      <p>Up to 4 MP at the original size.</p>
       <p>Your photo stays on your device.</p>
       <Link href="/ai-image-upscaler">Upscale an image →</Link>
     </>}>

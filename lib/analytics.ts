@@ -149,7 +149,23 @@ export function setAnalyticsPath(path:string,extraPaths:readonly string[]){
   syncAnalytics();
 }
 
+/** Signed-in accounts only, like /api/activity: the server adds one to that tool's daily total and keeps nothing else. */
+function reportFailure(tool:string){
+  try{if(!localStorage.getItem('editgoo:session'))return}catch{return}
+  void fetch('/api/tool-failure',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool}),keepalive:true}).catch(()=>{});
+}
+
 export function beginToolAnalytics(tool:string){
+  const finish=beginConsentedAnalytics(tool);
+  let reported=false;
+  return (outcome:'completed'|'failed')=>{
+    if(outcome==='failed'&&!reported)reportFailure(tool);
+    reported=true;
+    finish(outcome);
+  };
+}
+
+function beginConsentedAnalytics(tool:string):(outcome:'completed'|'failed')=>void{
   const path=toolPaths.get(tool);
   if(choice!=='granted'||!path||path!==pathname||path!==window.location.pathname)return ()=>{};
   const version=consentVersion;

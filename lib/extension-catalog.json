@@ -1,0 +1,760 @@
+[
+  {
+    "slug": "01-full-page-screenshot",
+    "name": "Full Page Screenshot – Screen Capture & Editor",
+    "short": "Editgoo Screenshot",
+    "description": "Full page screenshot tool: capture the visible screen, a selected area or the whole page, mark it up and save as PNG, JPG or PDF.",
+    "category": "Quick tools",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "02-ad-blocker",
+    "name": "Ad Blocker – Block Ads, Pop-ups & Trackers",
+    "short": "Editgoo Ad Blocker",
+    "description": "Ad blocker that stops known ad, pop-under and tracker domains with Chrome's built-in blocking, with per-site on/off and counts.",
+    "category": "Privacy & control",
+    "version": "1.1.0",
+    "permissions": [
+      "declarativeNetRequest",
+      "storage",
+      "activeTab",
+      "scripting",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "03-dark-mode",
+    "name": "Dark Mode – Dark Theme for Every Website",
+    "short": "Editgoo Dark Mode",
+    "description": "Dark mode for any website: a comfortable dark theme with brightness and contrast controls, per-site on/off and saved preferences.",
+    "category": "Browsing & accessibility",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "04-tab-manager",
+    "name": "Tab Manager – Organize, Group & Save Tabs",
+    "short": "Editgoo Tab Manager",
+    "description": "Tab Manager lists all your open tabs so you can search, sort, group and close them, and save tab groups to restore later.",
+    "category": "Tabs & browser",
+    "version": "1.1.0",
+    "permissions": [
+      "tabs",
+      "tabGroups",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "05-pdf-editor",
+    "name": "PDF Editor – Edit, Sign & Merge PDF Files",
+    "short": "Editgoo PDF Editor",
+    "description": "PDF editor that adds text, highlights, drawings and signatures, rotates, deletes and reorders pages and merges PDF files.",
+    "category": "Documents & media",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "06-quick-notes",
+    "name": "Quick Notes – Notepad in Your Browser",
+    "short": "Editgoo Quick Notes",
+    "description": "Quick notes in your browser: a simple notepad with tags, search, pinned notes and TXT or Markdown export.",
+    "category": "Productivity",
+    "version": "1.1.0",
+    "permissions": [
+      "storage",
+      "unlimitedStorage",
+      "contextMenus",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "07-password-generator",
+    "name": "Password Generator – Strong & Secure Passwords",
+    "short": "Editgoo Passwords",
+    "description": "Password generator that creates strong, random passwords on your device, with length options and a strength meter.",
+    "category": "Quick tools",
+    "version": "1.1.0",
+    "permissions": [
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "08-color-picker",
+    "name": "Color Picker – Eyedropper & Color Palette",
+    "short": "Editgoo Color Picker",
+    "description": "Color picker with an eyedropper for any web page, HEX, RGB and HSL codes, colour history and page palette extraction.",
+    "category": "Quick tools",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "09-volume-booster",
+    "name": "Volume Booster – Increase Sound up to 600%",
+    "short": "Editgoo Volume Booster",
+    "description": "Volume Booster raises or lowers the sound of one tab from 0% to 600%, with a soft limiter, mute buttons and a list of audio tabs.",
+    "category": "Tabs & browser",
+    "version": "1.1.0",
+    "permissions": [
+      "tabCapture",
+      "offscreen",
+      "tabs",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "10-case-converter",
+    "name": "Case Converter – Uppercase, Lowercase & Title Case",
+    "short": "Editgoo Case Converter",
+    "description": "Case converter for any text: switch to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case or kebab-case.",
+    "category": "Documents & media",
+    "version": "1.1.0",
+    "permissions": [
+      "contextMenus",
+      "activeTab",
+      "scripting",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "11-link-extractor",
+    "name": "Link Extractor – Grab All Links from a Page",
+    "short": "Editgoo Link Extractor",
+    "description": "Link extractor that lists every link on a page, filters internal and external links, and copies or exports them to CSV.",
+    "category": "Research & monitoring",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "12-qr-code-generator",
+    "name": "QR Code Generator – Create QR for Any Page",
+    "short": "Editgoo QR Code",
+    "description": "QR code generator for the current page, text, links, Wi-Fi and contacts, with custom colours, logo and PNG or SVG download.",
+    "category": "Quick tools",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "contextMenus",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "13-web-highlighter",
+    "name": "Web Highlighter – Highlight Text & Save Notes",
+    "short": "Editgoo Highlighter",
+    "description": "Highlight text on any web page in five colours, add notes, find highlights again on your next visit and export them.",
+    "category": "Productivity",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "contextMenus",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "14-multi-search",
+    "name": "Multi Search – Search Many Sites at Once",
+    "short": "Editgoo Multi Search",
+    "description": "Multi search tool: type one query and open results from several search engines and sites at once, each in its own tab.",
+    "category": "Productivity",
+    "version": "1.1.0",
+    "permissions": [
+      "storage",
+      "contextMenus",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "15-smooth-scroll",
+    "name": "Smooth Scroll & Auto Scroll",
+    "short": "Editgoo Smooth Scroll",
+    "description": "Smooth scroll for your mouse wheel with adjustable step and speed, plus hands-free auto scroll with a speed control.",
+    "category": "Browsing & accessibility",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "16-website-blocker",
+    "name": "Website Blocker & Focus Timer – Pomodoro",
+    "short": "Editgoo Site Blocker",
+    "description": "Website blocker with a schedule and Pomodoro focus timer. Block distracting sites and see a calm block page instead.",
+    "category": "Privacy & control",
+    "version": "1.1.0",
+    "permissions": [
+      "declarativeNetRequestWithHostAccess",
+      "storage",
+      "alarms",
+      "notifications",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "17-clean-print",
+    "name": "Clean Print – Print Web Pages Without Ads",
+    "short": "Editgoo Clean Print",
+    "description": "Clean print for web pages: remove ads, menus and clutter, delete any part with a click, then print or save as PDF.",
+    "category": "Documents & media",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "18-download-organizer",
+    "name": "Download Organizer – Auto Sort Downloads",
+    "short": "Editgoo Downloads",
+    "description": "Download organizer that auto sorts new downloads into folders by file type or website, with rename rules and a recent list.",
+    "category": "Privacy & control",
+    "version": "1.1.0",
+    "permissions": [
+      "downloads",
+      "downloads.open",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "19-snooze-tabs",
+    "name": "Snooze Tabs – Reopen Tabs Later",
+    "short": "Editgoo Snooze Tabs",
+    "description": "Snooze Tabs closes a tab for now and reopens it later today, tomorrow, next week or at any date and time you pick.",
+    "category": "Tabs & browser",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "storage",
+      "alarms",
+      "notifications",
+      "contextMenus",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "20-calculator",
+    "name": "Calculator – Scientific & Unit Converter",
+    "short": "Editgoo Calculator",
+    "description": "Scientific calculator with a percentage calculator, a unit converter and calculation history, right in your toolbar.",
+    "category": "Quick tools",
+    "version": "1.1.0",
+    "permissions": [
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "21-unit-price-calculator",
+    "name": "Unit Price Calculator – Compare Prices per Unit",
+    "short": "Editgoo Unit Price",
+    "description": "Unit price calculator that compares products by price per kg, litre or item, with prices read from shop pages or typed in.",
+    "category": "Research & monitoring",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "22-website-time-tracker",
+    "name": "Website Time Tracker – Screen Time & Limits",
+    "short": "Editgoo Time Tracker",
+    "description": "Website time tracker that shows your screen time per site with daily and weekly charts, plus optional daily limits.",
+    "category": "Research & monitoring",
+    "version": "1.1.0",
+    "permissions": [
+      "tabs",
+      "storage",
+      "alarms",
+      "idle",
+      "notifications",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "23-flashcards",
+    "name": "Flashcards – Study with Spaced Repetition",
+    "short": "Editgoo Flashcards",
+    "description": "Flashcards with spaced repetition: make cards from selected text, study with SM-2 scheduling and import or export CSV.",
+    "category": "Productivity",
+    "version": "1.1.0",
+    "permissions": [
+      "storage",
+      "unlimitedStorage",
+      "contextMenus",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "24-text-compare",
+    "name": "Text Compare – Find Differences Between Texts",
+    "short": "Editgoo Text Compare",
+    "description": "Text compare tool that finds the differences between two texts and highlights added and removed lines, words or characters.",
+    "category": "Documents & media",
+    "version": "1.1.0",
+    "permissions": [
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "25-split-screen",
+    "name": "Split Screen – View Two Tabs Side by Side",
+    "short": "Editgoo Split Screen",
+    "description": "Split Screen places two tabs side by side in two windows on your screen, with an adjustable width, swap and one-click restore.",
+    "category": "Tabs & browser",
+    "version": "1.1.0",
+    "permissions": [
+      "tabs",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "26-keyword-blocker",
+    "name": "Keyword Blocker – Hide Posts & News by Word",
+    "short": "Editgoo Keyword Blocker",
+    "description": "Keyword blocker that hides or blurs posts, news and comments containing words you choose, with per-site lists and controls.",
+    "category": "Browsing & accessibility",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "27-video-tools-youtube",
+    "name": "Video Speed, Loop & Hide Shorts for YouTube",
+    "short": "Editgoo Video Tools",
+    "description": "Video speed control up to 16x, loop, cinema mode, frame screenshots and options to hide Shorts, comments and recommendations.",
+    "category": "Browsing & accessibility",
+    "version": "1.1.0",
+    "permissions": [
+      "storage",
+      "alarms",
+      "https://www.youtube.com/*",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "28-broken-link-checker",
+    "name": "Broken Link Checker – Find Dead Links",
+    "short": "Editgoo Link Checker",
+    "description": "Broken link checker that tests every link on a page, finds dead and redirected links, and exports a CSV or HTML report.",
+    "category": "Research & monitoring",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "29-seo-meta-viewer",
+    "name": "SEO Meta Tags Viewer – Title, Headings & Schema",
+    "short": "Editgoo SEO Meta",
+    "description": "SEO meta tags viewer that shows the title, description, canonical, robots, headings, Open Graph, Twitter tags and schema.",
+    "category": "Research & monitoring",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "30-tab-muter",
+    "name": "Tab Muter – Mute Tabs & Control Sound",
+    "short": "Editgoo Tab Muter",
+    "description": "Tab Muter shows which tabs play sound and lets you mute tabs one by one, mute all but the current tab or auto-mute new tabs.",
+    "category": "Tabs & browser",
+    "version": "1.1.0",
+    "permissions": [
+      "tabs",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "31-sticky-notes",
+    "name": "Sticky Notes – Add Notes on Any Web Page",
+    "short": "Editgoo Sticky Notes",
+    "description": "Sticky notes for any web page: add, drag, resize and colour notes that stay on the page and are saved on your device.",
+    "category": "Productivity",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "32-image-resizer",
+    "name": "Image Resizer & Compressor – JPG, PNG, WebP",
+    "short": "Editgoo Image Resizer",
+    "description": "Image resizer and compressor that converts JPG, PNG and WebP on your device, with batch processing and right-click support.",
+    "category": "Quick tools",
+    "version": "1.1.0",
+    "permissions": [
+      "contextMenus",
+      "storage",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "33-video-trimmer",
+    "name": "Video Trimmer – Cut & Trim Videos in Browser",
+    "short": "Editgoo Video Trimmer",
+    "description": "Video trimmer that cuts a video file to the start and end points you choose and saves the trimmed clip, all on your device.",
+    "category": "Documents & media",
+    "version": "1.1.0",
+    "permissions": [
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "34-show-password",
+    "name": "Show Password – Reveal Hidden Passwords",
+    "short": "Editgoo Show Password",
+    "description": "Show password fields as plain text with one click or a small eye button, then hide them again. Nothing is read or saved.",
+    "category": "Privacy & control",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "35-url-redirector",
+    "name": "URL Redirector – Custom Redirect Rules",
+    "short": "Editgoo Redirector",
+    "description": "URL redirector to create custom redirect rules with exact URLs, wildcards, regex or domains, plus a tester and loop checks.",
+    "category": "Privacy & control",
+    "version": "1.1.0",
+    "permissions": [
+      "declarativeNetRequestWithHostAccess",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "36-duplicate-tab-closer",
+    "name": "Duplicate Tab Closer – Remove Duplicate Tabs",
+    "short": "Editgoo Duplicate Tabs",
+    "description": "Duplicate Tab Closer finds duplicate tabs, closes the extra copies in one click and can stop new duplicates from opening.",
+    "category": "Tabs & browser",
+    "version": "1.1.0",
+    "permissions": [
+      "tabs",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "notifications (optional)"
+    ]
+  },
+  {
+    "slug": "37-history-cleaner",
+    "name": "History Cleaner – Clear Browsing History",
+    "short": "Editgoo History Cleaner",
+    "description": "History cleaner to clear browsing history by site or time range, search and delete pages, keep chosen sites and auto clean.",
+    "category": "Privacy & control",
+    "version": "1.1.0",
+    "permissions": [
+      "storage",
+      "alarms",
+      "activeTab",
+      "https://www.editgoo.com/*",
+      "history (optional)"
+    ]
+  },
+  {
+    "slug": "38-page-customizer",
+    "name": "Page Customizer – Font Size, Width & Spacing",
+    "short": "Editgoo Page Customizer",
+    "description": "Page customizer for easier reading: change font size, line height, spacing, page width and font on any website, saved per site.",
+    "category": "Browsing & accessibility",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "39-link-preview",
+    "name": "Link Preview – See Links Before You Click",
+    "short": "Editgoo Link Preview",
+    "description": "Link preview on hover: see the page title, description, image and final destination of a link before you click it.",
+    "category": "Browsing & accessibility",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "40-form-filler",
+    "name": "Form Filler – Autofill Forms in One Click",
+    "short": "Editgoo Form Filler",
+    "description": "Form filler that autofills contact and address forms in one click from local profiles, never passwords or payment fields.",
+    "category": "Productivity",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "contextMenus",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "41-reader-mode",
+    "name": "Reader Mode – Distraction-Free Reading",
+    "short": "Editgoo Reader Mode",
+    "description": "Reader mode for distraction-free reading: a clean view of any article with font, size, width and theme controls.",
+    "category": "Documents & media",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "42-text-to-speech",
+    "name": "Text to Speech – Read Aloud Any Web Page",
+    "short": "Editgoo Read Aloud",
+    "description": "Text to speech that reads web pages or selected text aloud with Chrome voices, adjustable speed and pitch, and highlighting.",
+    "category": "Documents & media",
+    "version": "1.1.0",
+    "permissions": [
+      "tts",
+      "activeTab",
+      "scripting",
+      "contextMenus",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "43-page-zoom",
+    "name": "Page Zoom & Image Hover Zoom",
+    "short": "Editgoo Page Zoom",
+    "description": "Page Zoom remembers a zoom level for each site, adds zoom shortcuts and a default zoom, and enlarges images when you hover them.",
+    "category": "Tabs & browser",
+    "version": "1.1.0",
+    "permissions": [
+      "tabs",
+      "storage",
+      "activeTab",
+      "scripting",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "44-website-change-monitor",
+    "name": "Website Change Monitor – Page Change Alerts",
+    "short": "Editgoo Change Monitor",
+    "description": "Website change monitor that checks a page or one section on a schedule and alerts you with a word-by-word diff when it changes.",
+    "category": "Research & monitoring",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "alarms",
+      "notifications",
+      "offscreen",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "45-price-tracker",
+    "name": "Price Tracker – Price Drop Alerts",
+    "short": "Editgoo Price Tracker",
+    "description": "Price tracker that checks product pages on a schedule, keeps a price history and alerts you when a price drops.",
+    "category": "Research & monitoring",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "alarms",
+      "notifications",
+      "offscreen",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "46-session-manager",
+    "name": "Session Manager – Save & Restore Tabs",
+    "short": "Editgoo Sessions",
+    "description": "Session Manager saves your tabs and windows as named sessions, auto-saves them and restores them later with their tab groups.",
+    "category": "Tabs & browser",
+    "version": "1.1.0",
+    "permissions": [
+      "tabs",
+      "tabGroups",
+      "storage",
+      "unlimitedStorage",
+      "alarms",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "47-form-recovery",
+    "name": "Form Recovery – Autosave Typed Text",
+    "short": "Editgoo Form Recovery",
+    "description": "Autosaves text you type in ordinary web forms on your device and puts it back on request. Never saves passwords or card data.",
+    "category": "Productivity",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "48-cookie-manager",
+    "name": "Cookie Manager & Tracker Blocker",
+    "short": "Editgoo Cookie Manager",
+    "description": "Cookie manager to view and delete a site's cookies, block third-party trackers, keep trusted sites and clean cookies at start-up.",
+    "category": "Privacy & control",
+    "version": "1.1.0",
+    "permissions": [
+      "storage",
+      "declarativeNetRequest",
+      "activeTab",
+      "alarms",
+      "https://www.editgoo.com/*",
+      "cookies (optional)",
+      "browsingData (optional)",
+      "<all_urls> (optional)"
+    ]
+  },
+  {
+    "slug": "49-image-to-text-ocr",
+    "name": "Image to Text – OCR Text Extractor",
+    "short": "Editgoo OCR",
+    "description": "Image to text OCR that reads text from any part of a web page or an image file, offline in 7 languages, ready to copy or save.",
+    "category": "Quick tools",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "50-whatsapp-privacy-shield",
+    "name": "WhatsApp Privacy Shield – Blur Chats & Media",
+    "short": "Editgoo Privacy Shield",
+    "description": "Privacy shield for WhatsApp Web: blur chat messages, names, profile photos and media on your screen, and reveal them on hover.",
+    "category": "Browsing & accessibility",
+    "version": "1.1.0",
+    "permissions": [
+      "storage",
+      "alarms",
+      "https://web.whatsapp.com/*",
+      "https://www.editgoo.com/*"
+    ]
+  },
+  {
+    "slug": "all-in-one",
+    "name": "Editgoo All-in-One – Text, PDF, Image & QR Tools",
+    "short": "Editgoo All-in-One",
+    "description": "Text, unit, password, QR code, screenshot, image and PDF rotation tools in one popup, working on your device.",
+    "category": "Productivity",
+    "version": "1.1.0",
+    "permissions": [
+      "activeTab",
+      "storage",
+      "https://www.editgoo.com/*"
+    ]
+  }
+]

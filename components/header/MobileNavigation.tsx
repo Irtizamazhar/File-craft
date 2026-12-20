@@ -2,7 +2,7 @@
 
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
-import {ArrowLeft,ArrowRight,ArrowLeftRight,ChevronRight,Crop,Eraser,FileImage,FilePen,FileText,Files,Grid2X2,Image as ImageIcon,Layers,Maximize2,Minimize2,RotateCw,ScanText,Search,Sparkles,Split,Tag,Type,X,type LucideIcon} from 'lucide-react';
+import {ArrowLeft,ArrowRight,ArrowLeftRight,ChevronRight,Crop,Eraser,FileImage,FilePen,FileText,Files,Grid2X2,Image as ImageIcon,Layers,Maximize2,Minimize2,Puzzle,RotateCw,ScanText,Search,Sparkles,Split,Tag,Type,X,type LucideIcon} from 'lucide-react';
 import Brand from '../Brand';
 import {directoryTools,inDirectoryCategory,type DirectoryTool} from '@/lib/directory';
 import styles from './mobile-navigation.module.css';
@@ -163,6 +163,7 @@ export default function MobileNavigation({menus,guest,onDismiss}:{menus:Menu[];g
             <Link key={href} href={href} prefetch={false} onClick={onDismiss}>{href==='/document-tools'?<Files aria-hidden="true"/>:<ImageIcon aria-hidden="true"/>}{label}<ChevronRight aria-hidden="true"/></Link>)}
           <Link href="/features" prefetch={false} onClick={onDismiss}><Layers aria-hidden="true"/>Features<ChevronRight aria-hidden="true"/></Link>
           <Link href="/pricing" prefetch={false} onClick={onDismiss}><Tag aria-hidden="true"/>Pricing<ChevronRight aria-hidden="true"/></Link>
+          <Link href="/extensions" prefetch={false} onClick={onDismiss}><Puzzle aria-hidden="true"/>Extensions<ChevronRight aria-hidden="true"/></Link>
           {guest&&<div className={styles.auth}><Link href="/login" prefetch={false} onClick={onDismiss}>Log in</Link><Link href="/register" prefetch={false} onClick={onDismiss}>Get started</Link></div>}
         </nav>}
       </div>

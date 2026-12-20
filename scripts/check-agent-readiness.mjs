@@ -23,7 +23,10 @@ for(const [index,accept] of types.entries()){
   assert.equal(response.headers.get('x-editgoo-negotiated'),null);
   const body=await response.text();
   if(index===1||index===5){
-    assert.match(body,/# Editgoo/);
+    assert.match(body,/^# Editgoo/);
+    assert.equal(response.headers.get('x-middleware-rewrite'),null);
+    assert.match(vary,/rsc/i);
+    assert.equal(response.headers.get('x-content-type-options'),'nosniff');
   }else{
     assert.match(vary,/rsc/i);
     assert.match(body,/reference-hero/);
@@ -49,6 +52,12 @@ for(const path of ['/pricing','/terms','/privacy','/refund-policy','/pdf-tools',
     await page.text();
   }
 }
+const flight=await request('/?_rsc=readiness',{headers:{RSC:'1',Accept:'text/markdown'}});
+assert.equal(flight.status,200);
+assert.doesNotMatch(flight.headers.get('content-type')??'',/^text\/markdown/i);
+assert.match(flight.headers.get('cache-control'),/no-store/);
+assert.match(flight.headers.get('vary'),/rsc/i);
+await flight.arrayBuffer();
 const dashboard=await request('/dashboard',{headers:{Accept:'text/markdown'}});
 assert.doesNotMatch(dashboard.headers.get('content-type')??'',/text\/markdown/);
 for(const path of ['/robots.txt','/llms.txt','/ads.txt','/sitemap.xml'])console.log(path,(await request(path)).status);
@@ -121,14 +130,15 @@ try{
         assert.match(JSON.stringify(data.get_business_information),/Editgoo/);
         assert.match(JSON.stringify(data.get_policy_information),/refund-policy/);
         assert.match(JSON.stringify(data.get_help),/\/help/);
-        assert.match(JSON.stringify(data.get_pricing),/24\.99/);
+        assert.match(JSON.stringify(data.get_pricing),/Free Beta/);
         assert.match(JSON.stringify(data.list_tools),/merge-pdf/);
         assert.match(JSON.stringify(data.get_tool_details),/Merge PDF/);
         console.log('Native WebMCP',browser.version(),'executed',JSON.stringify(Object.keys(data)));
       }
       await page.goto(origin+'/pricing');
-      await page.getByRole('radio',{name:/3 Months/}).check();
-      for(const price of ['$9.99','$24.99'])await page.getByText(price,{exact:false}).first().waitFor();
+      await page.getByRole('heading',{name:'Editgoo Free Beta'}).waitFor();
+      await page.getByText('$0',{exact:true}).waitFor();
+      assert.equal(await page.getByRole('radio').count(),0);
       await page.screenshot({path:artifacts+'/pricing-'+label+'.png',fullPage:true});
       await page.goto(origin+'/refund-policy');
       await page.getByRole('heading',{name:'Refund Policy',exact:true}).waitFor();

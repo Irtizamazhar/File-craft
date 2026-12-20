@@ -22,7 +22,7 @@ export const dynamicParams=true;
 type Props={params:Promise<{section:string}>};
 
 const componentMeta:Record<string,{title:string;description:string}>={
-  pricing:{title:'Pricing',description:'Use Editgoo’s free tools or compare the upcoming Starter and Pro All-in-One monthly and three-month prices.'},
+  pricing:{title:'Pricing',description:'Use available Editgoo tools for free during beta.'},
   contact:{title:'Contact us',description:'Send the Editgoo team a question, suggestion or problem report.'},
   faq:{title:'Frequently asked questions',description:'Answers about Editgoo tools, file privacy, limits, accounts and output quality.'},
   blog:{title:'Guides',description:'Original Editgoo guides for working with PDFs and images, checking internet speed, practising typing and making QR codes.'},

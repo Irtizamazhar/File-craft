@@ -8,13 +8,7 @@ import {publicPricing} from './public-pricing';
 const link=(label:string,path:string)=>`[${label}](${path.startsWith('/')?publicLink(path):path})`;
 const toolLinks=(tools:typeof directoryTools)=>tools.map(tool=>'- '+link(tool.name,tool.path));
 const paragraphs=(...values:(string|undefined)[])=>values.filter(Boolean).join('\n\n');
-const money=(value:number)=>'$'+value.toFixed(2);
-const pricing=()=>paragraphs(
-  '## Pricing preview',
-  ...publicPricing.plans.map(plan=>plan.threeMonths===null?`- ${plan.name}: $0.`:
-    `- ${plan.name}: ${money(plan.monthly)} billed monthly or ${money(plan.threeMonths)} billed every three months.`),
-  'Live checkout is unavailable.',
-);
+const pricing=()=>paragraphs('## '+publicPricing.name,publicPricing.description,'$'+publicPricing.price+' during beta. No subscription checkout.');
 
 export function publicMarkdown(path:string):string|undefined{
   const id=path.slice(1);
@@ -24,7 +18,8 @@ export function publicMarkdown(path:string):string|undefined{
     pricing(), '## More from Editgoo',
     ['/tools','/pdf-tools','/image-tools','/document-tools','/convert-tools','/blog','/help','/pricing','/terms','/privacy','/refund-policy','/contact'].map(path=>'- '+link(path.slice(1).replaceAll('-',' '),path)).join('\n'),
   );
-  if(id==='pricing')return paragraphs('# Choose your Editgoo plan',pricing(),link('Refund Policy','/refund-policy'),link('Contact','/contact'));
+  if(id==='pricing')return paragraphs('# '+publicPricing.name,publicPricing.description,
+    '$'+publicPricing.price+' during beta. No subscription checkout.',link('Refund Policy','/refund-policy'),link('Contact','/contact'));
   if(id==='tools')return paragraphs('# All tools',toolLinks(directoryTools).join('\n'));
   if(id==='blog')return paragraphs('# Editgoo guides',guides.map(guide=>'- '+link(guide.title,'/guides/'+guide.slug)).join('\n'));
   if(Object.hasOwn(contentPages,id)){
@@ -43,4 +38,13 @@ export function publicMarkdown(path:string):string|undefined{
   ]), '## Related tools',toolLinks(directoryTools.filter(tool=>guide.related.includes(tool.slug))).join('\n'));
   const tool=directoryTools.find(tool=>tool.path===path);
   if(tool)return paragraphs('# '+tool.name,tool.description,tool.accept&&'Accepted input: '+tool.accept,tool.notice??undefined,link('Open '+tool.name,path));
+}
+
+export function publicMarkdownResponse(path:string|null){
+  const body=path&&path.length<=180?publicMarkdown(path):undefined;
+  const headers={'Cache-Control':'no-store','Vary':'Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch'};
+  if(!body)return new Response(null,{status:404,headers});
+  return new Response(body+'\n',{headers:{
+    ...headers,'Content-Type':'text/markdown; charset=utf-8','X-Robots-Tag':'noindex',
+  }});
 }

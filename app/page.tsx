@@ -15,6 +15,8 @@ import JsonLd from '@/components/JsonLd';
 import {editgooOrganizationId,editgooWebSiteId} from '@/lib/seo';
 import {siteUrl} from '@/lib/site';
 import HomeWebMcp from '@/components/HomeWebMcp';
+import {chatbotsEnabled} from '@/lib/chatbot/server/ai';
+import {dailyReplyLimit} from '@/lib/chatbot/server/usage';
 import {homeDescription} from '@/lib/site-pages';
 
 export const metadata={
@@ -54,6 +56,7 @@ const benefits=[
 const homeGuides=guides.filter(guide=>['how-to-compress-pdf-without-losing-readability','merge-pdf-files-in-the-right-order','how-to-remove-an-image-background'].includes(guide.slug));
 
 export default function Home(){
+  const chatbot=chatbotsEnabled();
   return <>
     <JsonLd data={[
       {
@@ -138,6 +141,15 @@ export default function Home(){
           <p>Edit supported text objects and pages, remove image backgrounds, or reduce the size of supported PDFs, images and Office files.</p>
           <div className="workspace-links"><Link className="btn btn-primary" href="/edit-pdf">Edit PDF</Link><Link className="btn btn-outline" href="/remove-background">Remove Background</Link><Link className="inline-link" href="/file-compressor">File Compressor <ArrowRight size={17}/></Link></div>
         </div>
+      </section>
+
+      <section className="home-section container home-benefits">
+        <div>
+          <h2>Build a chatbot for your website</h2>
+          <Link className="inline-link" href="/ai-chatbot-builder">{chatbot?'Open the AI Chatbot Builder':'About the AI Chatbot Builder'} <ArrowRight size={17}/></Link>
+        </div>
+        <p>{chatbot?`Create a chatbot that answers from your own documents, test it, then embed it on your site. It is free with an Editgoo account, with ${dailyReplyLimit()} AI replies a day.`
+          :'Coming soon: a free builder for chatbots that answer from your own documents. It will open once its AI service is connected and checked.'}</p>
       </section>
 
       <Pricing preview/>

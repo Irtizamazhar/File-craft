@@ -3,9 +3,9 @@ import {useEffect,useRef,useState,type KeyboardEvent as ReactKeyboardEvent} from
 import {createPortal} from 'react-dom';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
-import {Bookmark,ChevronDown,CreditCard,History,LayoutGrid,LifeBuoy,LogOut,Settings,UserRound,Zap} from 'lucide-react';
+import {Bookmark,ChevronDown,CreditCard,History,LayoutGrid,LifeBuoy,LogOut,Settings,UserRound} from 'lucide-react';
 import Avatar from './Avatar';
-import {firstName,isPaid,signOut,type SessionUser} from '@/lib/session-client';
+import {firstName,signOut,type SessionUser} from '@/lib/session-client';
 
 const PHONE='(max-width: 760px)';
 const ITEMS:[string,string,typeof LayoutGrid][]=[
@@ -26,7 +26,7 @@ export default function AccountMenu({user,onOpen}:{user:SessionUser;onOpen?:()=>
   const wrap=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null),menu=useRef<HTMLDivElement>(null);
   const focusOnOpen=useRef<'first'|'last'|null>(null);
   const pathname=usePathname();
-  const paid=isPaid(user),plan=user.planName||'Free';
+  const plan=user.planName||'Free';
   const items=()=>Array.from(menu.current?.querySelectorAll<HTMLElement>('[role="menuitem"]')??[]);
 
   useEffect(()=>{setOpen(false)},[pathname]);
@@ -71,11 +71,10 @@ export default function AccountMenu({user,onOpen}:{user:SessionUser;onOpen?:()=>
         <Avatar name={user.name} size="lg"/>
         <div><b>{user.name}</b><span>{user.email}</span><em className="acct-pill">{plan} plan</em></div>
       </div>
-      {!paid&&<Link className="acct-upgrade-wide" href="/pricing" onClick={()=>setOpen(false)}><Zap size={17} aria-hidden="true"/>Upgrade to Pro</Link>}
       <div id="account-menu" ref={menu} role="menu" aria-label="Account" className="acct-items" onKeyDown={menuKeys}>
         {ITEMS.map(([label,href,Icon])=><Link key={label} role="menuitem" href={href} className={pathname==='/dashboard'&&href==='/dashboard'?'is-current':''} onClick={()=>setOpen(false)}>
           <Icon size={18} aria-hidden="true"/>{label}</Link>)}
-        <Link role="menuitem" href="/pricing" onClick={()=>setOpen(false)}><CreditCard size={18} aria-hidden="true"/>Plan &amp; billing{!paid&&<span className="acct-tag">Go Pro</span>}</Link>
+        <Link role="menuitem" href="/pricing" onClick={()=>setOpen(false)}><CreditCard size={18} aria-hidden="true"/>Free beta information</Link>
         <div className="acct-divider" role="separator"/>
         <Link role="menuitem" href="/contact" onClick={()=>setOpen(false)}><LifeBuoy size={18} aria-hidden="true"/>Help &amp; support</Link>
         <button role="menuitem" type="button" className="acct-signout" disabled={leaving} onClick={()=>void leave()}><LogOut size={18} aria-hidden="true"/>{leaving?'Signing out…':'Sign out'}</button>

@@ -106,7 +106,10 @@ export default function AuthForm({type}:{type:'login'|'register'}){
     try{
       await request('/auth/'+type,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       announceSession();// the header switches to the signed-in view without a reload
-      router.replace('/dashboard');
+      // Only these pages can ask for the visitor back; anything else goes to the dashboard.
+      const asked=new URLSearchParams(location.search).get('next')??'';
+      const next=new URL(URL.canParse(asked,location.origin)?asked:'/dashboard',location.origin);
+      router.replace(next.origin===location.origin&&['/extensions','/ai-chatbot-builder'].includes(next.pathname)?next.pathname+next.search:'/dashboard');
       router.refresh();
     }catch(failure){
       setError(failure instanceof Error?failure.message:'Try again in a moment.');

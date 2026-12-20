@@ -8,7 +8,7 @@ export const metadata=toolMetadata(slug,'AI Image Upscaler - Enlarge Photos 2x o
 
 const faqs:[string,string][]=[
   ['Is this real AI upscaling?','Yes. The image is processed by Real-ESRGAN, a neural network trained to rebuild detail when enlarging photos, running in your browser with ONNX Runtime. It is not a simple resize: edges stay sharp and blur, noise and JPEG blocks are reduced instead of being enlarged.'],
-  ['How large can my image be?','For 2× upscaling, images up to 2 megapixels (for example 1600 × 1200); for 4×, up to 1 megapixel (for example 1000 × 1000). These limits keep processing time and memory reasonable in a browser.'],
+  ['How large can my image be?','For 2× upscaling, images up to 4 megapixels (for example 2400 × 1600); for 4×, up to 2 megapixels (for example 1600 × 1200). These limits keep processing time and memory reasonable in a browser.'],
   ['How long does it take?','On computers with a supported graphics card it usually takes a few seconds. Without one, the AI runs on the processor and a 1-megapixel image can take one to a few minutes. Progress is shown while it works.'],
   ['Can AI recover details that are not in the photo?','No tool can recover information that was never captured. The model predicts plausible fine detail and texture, which looks natural for most photos, but small text, faces and fine patterns may differ from reality. Check important images carefully.'],
   ['Is my image uploaded?','No. The AI model is downloaded to your browser (about 5 MB, cached afterwards) and your image is processed on your device.'],
@@ -41,7 +41,7 @@ export default function Page(){
     </>}
     aside={<>
       <h2>At a glance</h2>
-      <p>2× up to 2 MP, 4× up to 1 MP.</p>
+      <p>2× up to 4 MP, 4× up to 2 MP.</p>
       <p>Real-ESRGAN, BSD 3-Clause.</p>
       <p>Your image stays on your device.</p>
       <Link href="/ai-photo-enhancer">Enhance a photo →</Link>

@@ -1,60 +1,88 @@
-import {createHash,randomBytes} from 'node:crypto';
+import {createHmac,randomBytes,scrypt as derive,timingSafeEqual} from 'node:crypto';
+import {promisify} from 'node:util';
 import {NextResponse,type NextRequest} from 'next/server';
-import type {ResultSetHeader,RowDataPacket} from 'mysql2';
-import {database} from '@/lib/db';
 import {validOrigin} from '@/lib/auth';
 import {adminPath} from './path';
 
-// Admin sessions live in the existing sessions table, but their tokens are hashed with their own prefix. A customer
-// session token is therefore never a valid admin token, an admin token is never a valid customer token, and a password
-// change still ends both. No database change is needed.
 export const ADMIN_COOKIE='editgoo_admin';
-const IDLE_MINUTES=30,MAX_HOURS=8;
-const hash=(token:string)=>createHash('sha256').update('editgoo-admin:'+token).digest('hex');
-const newToken=()=>randomBytes(32).toString('hex');
-const tokenOf=(req:NextRequest)=>{const token=req.cookies.get(ADMIN_COOKIE)?.value;return token&&/^[a-f0-9]{64}$/.test(token)?token:null};
-const EXPIRY=`LEAST(DATE_ADD(UTC_TIMESTAMP(),INTERVAL ${IDLE_MINUTES} MINUTE),DATE_ADD(created_at,INTERVAL ${MAX_HOURS} HOUR))`;
+const idleTimeout=30*60_000;
+const sessionLimit=8*60*60_000;
+const scrypt=promisify(derive);
+const sessions=new Map<string,{expires:number;idleUntil:number}>();
 
-export type AdminUser={id:string;name:string;email:string};
-
-/** The signed-in administrator: a live admin session AND an active account that still has the admin role. Extends the idle limit. */
-export async function adminUser(req:NextRequest):Promise<AdminUser|null>{
-  const token=tokenOf(req);
-  if(!token)return null;
-  const [rows]=await database().execute<RowDataPacket[]>(`SELECT u.id,u.name,u.email FROM sessions s JOIN users u ON u.id=s.user_id
-    WHERE s.token_hash=? AND s.expires_at>UTC_TIMESTAMP() AND u.active=1 AND u.role='admin' LIMIT 1`,[hash(token)]);
-  if(!rows.length)return null;
-  await database().execute(`UPDATE sessions SET expires_at=${EXPIRY} WHERE token_hash=? AND expires_at>UTC_TIMESTAMP()`,[hash(token)]);
-  return rows[0] as AdminUser;
+function configuration(){
+  const email=process.env.EDITGOO_ADMIN_EMAIL?.trim().toLowerCase();
+  const passwordHash=process.env.EDITGOO_ADMIN_PASSWORD_HASH;
+  const secret=process.env.EDITGOO_ADMIN_SESSION_SECRET;
+  const path=adminPath();
+  if(!email||email.length>190||!/^\S+@\S+$/.test(email)||!passwordHash||!secret||!path)return null;
+  if(!/^scrypt:[a-f0-9]{32}:[a-f0-9]{128}$/.test(passwordHash)||!/^[a-f0-9]{64}$/.test(secret))return null;
+  const [,salt,hash]=passwordHash.split(':');
+  return {email,salt,hash,secret,path,passwordHash};
 }
 
-export async function startAdminSession(userId:string){
-  const token=newToken();
-  await database().execute(`INSERT INTO sessions (token_hash,user_id,created_at,expires_at)
-    VALUES (?,?,UTC_TIMESTAMP(),DATE_ADD(UTC_TIMESTAMP(),INTERVAL ${IDLE_MINUTES} MINUTE))`,[hash(token),userId]);
-  return token;
+export async function verifyAdminCredentials(email:string,password:string){
+  const config=configuration();
+  if(!config)return false;
+  const derived=await scrypt(password,config.salt,64) as Buffer;
+  return timingSafeEqual(derived,Buffer.from(config.hash,'hex'))&&email===config.email;
 }
 
-/** Gives the session a new token; the old one stops working at once. The eight-hour limit keeps counting from sign-in. */
-export async function rotateAdminSession(req:NextRequest){
-  const old=tokenOf(req);
-  if(!old)return null;
-  const token=newToken();
-  const [result]=await database().execute<ResultSetHeader>('UPDATE sessions SET token_hash=? WHERE token_hash=? AND expires_at>UTC_TIMESTAMP()',[hash(token),hash(old)]);
-  return result.affectedRows===1?token:null;
+function signature(id:string,expires:number,config:NonNullable<ReturnType<typeof configuration>>){
+  return createHmac('sha256',Buffer.from(config.secret,'hex'))
+    .update(JSON.stringify(['editgoo-admin-v1',config.email,config.path,config.passwordHash,id,expires]))
+    .digest('hex');
 }
 
-export async function endAdminSession(req:NextRequest){
-  const token=tokenOf(req);
-  if(token)await database().execute('DELETE FROM sessions WHERE token_hash=?',[hash(token)]);
+function activeSession(req:NextRequest){
+  const config=configuration();
+  const token=req.cookies.get(ADMIN_COOKIE)?.value;
+  const match=token?.match(/^([a-f0-9]{64})\.(\d{13})\.([a-f0-9]{64})$/);
+  if(!config||!match)return null;
+  const [,id,time,mac]=match;
+  const expires=Number(time),now=Date.now(),session=sessions.get(id);
+  if(!session||session.expires!==expires||session.idleUntil<=now||expires<=now)return null;
+  if(!timingSafeEqual(Buffer.from(mac,'hex'),Buffer.from(signature(id,expires,config),'hex')))return null;
+  return {id,session,config};
 }
 
-/** A browser-session cookie, sent only to the private path itself. An empty token removes it. */
+export function adminUser(req:NextRequest){
+  const active=activeSession(req);
+  if(!active)return null;
+  active.session.idleUntil=Math.min(Date.now()+idleTimeout,active.session.expires);
+  return {name:active.config.email};
+}
+
+export function startAdminSession(expires=Date.now()+sessionLimit){
+  const config=configuration();
+  if(!config)return null;
+  const now=Date.now();
+  for(const [id,session] of sessions)if(session.idleUntil<=now)sessions.delete(id);
+  if(sessions.size>=64){
+    const oldest=sessions.keys().next().value;
+    if(oldest)sessions.delete(oldest);
+  }
+  const id=randomBytes(32).toString('hex');
+  sessions.set(id,{expires,idleUntil:Math.min(expires,now+idleTimeout)});
+  return id+'.'+expires+'.'+signature(id,expires,config);
+}
+
+export function rotateAdminSession(req:NextRequest){
+  const active=activeSession(req);
+  if(!active)return null;
+  sessions.delete(active.id);
+  return startAdminSession(active.session.expires);
+}
+
+export function endAdminSession(req:NextRequest){
+  const active=activeSession(req);
+  if(active)sessions.delete(active.id);
+}
+
 export function setAdminCookie(res:NextResponse,token:string){
   res.cookies.set(ADMIN_COOKIE,token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'strict',path:'/'+adminPath(),...(token?{}:{maxAge:0})});
 }
 
-/** CSRF: the exact site origin must be stated, and the custom header cannot be sent by another site without CORS approval. */
 export const sameSiteRequest=(req:NextRequest)=>!!req.headers.get('origin')&&validOrigin(req)&&req.headers.get('x-editgoo-admin')==='1';
 
 export const adminDenied=()=>NextResponse.json({error:'Admin access required.'},{status:403,headers:{'Cache-Control':'private, no-store','X-Robots-Tag':'noindex'}});

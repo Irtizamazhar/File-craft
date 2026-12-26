@@ -1,13 +1,10 @@
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {NextRequest,NextResponse} from 'next/server';
-import type {RowDataPacket} from 'mysql2';
-import {passwordHash,passwordVerify} from '@/lib/auth';
-import {database} from '@/lib/db';
 import {failJson,handleError,readJson,unexpected} from '@/lib/http';
 import {throttle} from '@/lib/rate';
 import {adminPath} from '@/lib/admin/path';
 import {dashboardPage,loginPage} from '@/lib/admin/pages';
-import {adminUser,endAdminSession,rotateAdminSession,sameSiteRequest,setAdminCookie,startAdminSession} from '@/lib/admin/session';
+import {adminUser,endAdminSession,rotateAdminSession,sameSiteRequest,setAdminCookie,startAdminSession,verifyAdminCredentials} from '@/lib/admin/session';
 
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
@@ -49,9 +46,6 @@ export async function GET(req:NextRequest,context:Context){
   }catch(error){return secure(unexpected(error))}
 }
 
-// Checked when there is no such administrator, so a wrong email takes as long as a wrong password.
-let decoy:ReturnType<typeof passwordHash>|undefined;
-
 async function signIn(req:NextRequest){
   const ip=req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'unknown';
   const busy=()=>failJson('Too many sign-in attempts. Try again in 15 minutes.',429);
@@ -60,16 +54,15 @@ async function signIn(req:NextRequest){
   if(!email||email.length>190||!password||password.length>128)return failJson(WRONG,401);
   // Forwarded addresses can be rotated; the account cannot.
   if(throttle('admin-login-email:'+email,8,WINDOW))return busy();
-  const [rows]=await database().execute<RowDataPacket[]>("SELECT id,password_hash,password_salt FROM users WHERE email=? AND active=1 AND role='admin' LIMIT 1",[email]);
-  const user=rows[0],stored=user?{hash:user.password_hash,salt:user.password_salt}:await (decoy??=passwordHash(randomBytes(32).toString('hex')));
-  const matches=await passwordVerify(password,stored.salt,stored.hash);
-  if(!user||!matches){
+  if(!await verifyAdminCredentials(email,password)){
     console.warn('Editgoo admin sign-in refused.');
     return failJson(WRONG,401);
   }
   await endAdminSession(req);
   const res=NextResponse.json({ok:true});
-  setAdminCookie(res,await startAdminSession(user.id));
+  const token=startAdminSession();
+  if(!token)return failJson(WRONG,401);
+  setAdminCookie(res,token);
   return res;
 }
 

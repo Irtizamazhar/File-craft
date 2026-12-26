@@ -11,21 +11,8 @@ The old `/admin` page is gone and answers 404. It does not point to the new addr
 
 ## Set up on Hostinger
 
-1. On your own computer run `node scripts/admin-setup.mjs path` and keep the value in a password manager.
-2. In hPanel open the Node.js app, then **Environment variables**, and add `EDITGOO_ADMIN_PATH` with that value (32 letters and digits, no slash).
-3. Redeploy or restart the app, then open the sign-in address above.
-4. Sign in with the email and password of an existing account whose `role` is `admin`. Accounts and passwords are unchanged.
+Supply the existing `EDITGOO_ADMIN_PATH` along with `EDITGOO_ADMIN_EMAIL`, `EDITGOO_ADMIN_PASSWORD_HASH`, and `EDITGOO_ADMIN_SESSION_SECRET` in the server environment. The hash format is `scrypt:<32 hex salt characters>:<128 hex hash characters>`. Use a random 32-byte session secret encoded as 64 hex characters.
 
-An administrator who has only used "Continue with Google" has no known password. Run `node scripts/admin-setup.mjs password` and run the one `UPDATE` it prints in phpMyAdmin.
+Sign in with the configured administrator email and password. The separate admin cookie is HttpOnly, Secure in production, SameSite Strict, and scoped to the private path. Sessions expire after 30 minutes of inactivity or eight hours, whichever comes first. The running Node process holds active session IDs for immediate logout and rotation. Restarting it clears its sessions. In a multi-worker deployment, requests for a session must reach the same worker.
 
-## How it is protected
-
-- The private address is only an extra barrier. Every page and report also needs a live admin session and an active account that still has the admin role, checked in the database on each request.
-- Admin sessions use the existing `sessions` table with a separate token hash, so no database change is needed. A customer session never opens the portal, and an admin session is not a customer session.
-- The `editgoo_admin` cookie is Secure, HttpOnly and SameSite=Strict, and is sent only to the private path. It ends after 30 minutes without activity and always after 8 hours. The token changes at sign-in and each time the dashboard is opened. Changing the account password ends all sessions.
-- Sign-in and sign-out need the exact site origin and a custom header (CSRF protection). Sign-in is limited to 8 attempts per address and per account in 15 minutes, per server process.
-- Answers are `no-store` and `noindex`, with a strict content security policy and no public scripts, ads or analytics.
-
-## Change the address
-
-Set a new `EDITGOO_ADMIN_PATH` and restart. The old address stops working at once and administrators sign in again.
+Admin sign-in and authorization use the server configuration and signed sessions. Report data continues to come from MySQL. Sign-in and logout require the exact site origin and the custom admin request header.

@@ -8,7 +8,6 @@ import {throttle} from '@/lib/rate';
 import {adminPath} from '@/lib/admin/path';
 import {dashboardPage,loginPage} from '@/lib/admin/pages';
 import {adminUser,endAdminSession,rotateAdminSession,sameSiteRequest,setAdminCookie,startAdminSession} from '@/lib/admin/session';
-import {totpAccept,totpRequired,totpSecret} from '@/lib/admin/totp';
 
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
@@ -41,10 +40,10 @@ export async function GET(req:NextRequest,context:Context){
   if(action!=='login'&&action!=='dashboard')return secure(notFound());
   try{
     const admin=await adminUser(req);
-    if(action==='login')return secure(admin?go('dashboard'):html(nonce=>loginPage(nonce,totpRequired())));
+    if(action==='login')return secure(admin?go('dashboard'):html(nonce=>loginPage(nonce)));
     const token=admin&&await rotateAdminSession(req);
     if(!admin||!token)return secure(go('login'));
-    const res=html(nonce=>dashboardPage(nonce,admin.name,totpRequired()));
+    const res=html(nonce=>dashboardPage(nonce,admin.name));
     setAdminCookie(res,token);
     return secure(res);
   }catch(error){return secure(unexpected(error))}
@@ -61,14 +60,10 @@ async function signIn(req:NextRequest){
   if(!email||email.length>190||!password||password.length>128)return failJson(WRONG,401);
   // Forwarded addresses can be rotated; the account cannot.
   if(throttle('admin-login-email:'+email,8,WINDOW))return busy();
-  if(totpRequired()&&!totpSecret()){
-    console.error('Editgoo admin sign-in is closed: EDITGOO_ADMIN_TOTP_SECRET is not a valid base32 secret.');
-    return failJson('Sign-in is not available. Check the server configuration.',503);
-  }
   const [rows]=await database().execute<RowDataPacket[]>("SELECT id,password_hash,password_salt FROM users WHERE email=? AND active=1 AND role='admin' LIMIT 1",[email]);
   const user=rows[0],stored=user?{hash:user.password_hash,salt:user.password_salt}:await (decoy??=passwordHash(randomBytes(32).toString('hex')));
   const matches=await passwordVerify(password,stored.salt,stored.hash);
-  if(!user||!matches||(totpRequired()&&!totpAccept(user.id,String(body.code||'')))){
+  if(!user||!matches){
     console.warn('Editgoo admin sign-in refused.');
     return failJson(WRONG,401);
   }

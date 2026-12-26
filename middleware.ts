@@ -21,7 +21,7 @@ const PROBE_EXTENSION=/\.(?:php\d?|phtml|asp|aspx|jsp|cgi|pl|sql|bak|old|swp|ini
 
 export function middleware(request:NextRequest){
   const path=request.nextUrl.pathname;
-  if(PROBE_PREFIX.test(path)||PROBE_EXTENSION.test(path)){
+  if(path==='/admin'||path.startsWith('/admin/')||PROBE_PREFIX.test(path)||PROBE_EXTENSION.test(path)){
     return new NextResponse('Not found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
   }
   const admin=adminRewrite(path);

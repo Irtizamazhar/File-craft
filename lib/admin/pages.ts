@@ -27,7 +27,7 @@ const document=(title:string,nonce:string,style:string,body:string,script:string
 <body>${body}<script nonce="${nonce}">${script}</script></body></html>`;
 const mark='<div class="mark"><img src="/brand/editgoo-icon.png" alt=""><img src="/brand/editgoo-wordmark.png" alt="Editgoo"></div>';
 
-export const loginPage=(nonce:string,code:boolean)=>document('Administrator sign-in',nonce,`
+export const loginPage=(nonce:string)=>document('Administrator sign-in',nonce,`
 body{display:grid;min-height:100vh;place-items:center;padding:20px}
 main{width:min(420px,100%);padding:34px 32px;border:1px solid #e2e5eb;border-radius:18px;background:#fff;box-shadow:0 14px 40px #151d3012}
 h1{margin-top:26px}main>p{margin-top:6px;color:#525a6d;font-size:.9375rem}
@@ -38,7 +38,6 @@ input:focus-visible{outline-offset:0}form button{width:100%;min-height:48px}
 `,`<main>${mark}<h1>Administrator sign-in</h1><p>Authorised administrators only.</p>
 <form id="form" method="post"><label>Email<input name="email" type="email" autocomplete="username" maxlength="190" required autofocus></label>
 <label>Password<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
-${code?'<label>Authenticator code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required></label>':''}
 <p class="error" id="error" role="alert" hidden></p><button class="primary" id="send">Sign in</button></form></main>`,`
 var form=document.getElementById('form'),error=document.getElementById('error'),send=document.getElementById('send');
 form.addEventListener('submit',function(event){
@@ -46,18 +45,17 @@ form.addEventListener('submit',function(event){
   fetch('login',{method:'POST',headers:{'Content-Type':'application/json','X-Editgoo-Admin':'1'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
     .then(function(res){return res.ok?location.replace('dashboard'):res.json().then(function(data){throw Error(data.error)})})
     .catch(function(e){error.textContent=e instanceof TypeError||!e.message?'Could not reach the server. Please try again.':e.message;error.hidden=false;send.disabled=false;send.textContent='Sign in';
-      form.password.value='';if(form.code)form.code.value='';form.password.focus()});
+      form.password.value='';form.password.focus()});
 });
 `);
 
-export const dashboardPage=(nonce:string,name:string,code:boolean)=>document('Editgoo administration',nonce,`
+export const dashboardPage=(nonce:string,name:string)=>document('Editgoo administration',nonce,`
 header{border-bottom:1px solid #e2e5eb;background:#fff}
 .wrap{width:min(1200px,calc(100% - 40px));margin-inline:auto}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-height:72px;padding-block:12px}
 .who{margin-left:auto;color:#525a6d;font-size:.9375rem;overflow-wrap:anywhere}
 main{padding-block:30px 60px}.lead{margin-top:6px;color:#525a6d}
 .bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:22px}
-.note{margin-bottom:18px;padding:11px 14px;border:1px solid #ecd9a6;border-radius:10px;background:#fffaeb;color:#6b4c08;font-size:.9375rem}
 .totals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:22px}
 .totals div{padding:18px;border:1px solid #e2e5eb;border-radius:14px;background:#fff}
 .totals strong{display:block;font-size:1.75rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}.totals span{color:#525a6d;font-size:.875rem}
@@ -73,7 +71,6 @@ td:not(:first-child){font-variant-numeric:tabular-nums}.tool{text-transform:capi
 @media(max-width:520px){.wrap{width:calc(100% - 28px)}.totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.totals div{padding:14px}.who{order:3;width:100%;margin:0}header button{margin-left:auto}th,td{padding-inline:14px}}
 `,`<header><div class="wrap">${mark}<span class="who">${esc(name)}</span><button class="plain" id="out" type="button">Sign out</button></div></header>
 <main class="wrap"><div class="bar"><div><h1>Service overview</h1><p class="lead">Live MySQL account and client-reported activity counts; no user document contents.</p></div><button class="plain" id="again" type="button">Refresh</button></div>
-${code?'':'<p class="note">Two-step sign-in is off. Set EDITGOO_ADMIN_TOTP_SECRET on the server to require an authenticator code.</p>'}
 <p class="error" id="error" role="alert" hidden></p><p id="loading" role="status">Loading reports…</p><div id="view"></div></main>`,`
 var view=document.getElementById('view'),error=document.getElementById('error'),loading=document.getElementById('loading'),again=document.getElementById('again'),out=document.getElementById('out');
 function el(tag,text,name){var node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(name)node.className=name;return node}

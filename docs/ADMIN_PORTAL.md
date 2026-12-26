@@ -18,15 +18,6 @@ The old `/admin` page is gone and answers 404. It does not point to the new addr
 
 An administrator who has only used "Continue with Google" has no known password. Run `node scripts/admin-setup.mjs password` and run the one `UPDATE` it prints in phpMyAdmin.
 
-## Two-step sign-in (optional, recommended)
-
-Do this after the normal sign-in works.
-
-1. Run `node scripts/admin-setup.mjs totp` and add the key to an authenticator app.
-2. Add `EDITGOO_ADMIN_TOTP_SECRET` in Hostinger and restart the app. The sign-in page then asks for the six-digit code.
-
-If the phone is lost, remove the variable and restart. One key is shared by all administrators.
-
 ## How it is protected
 
 - The private address is only an extra barrier. Every page and report also needs a live admin session and an active account that still has the admin role, checked in the database on each request.
